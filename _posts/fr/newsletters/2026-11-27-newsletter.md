@@ -16,7 +16,7 @@ populaires.
 ## Nouvelles
 
 - **Divulgation d'une vulnérabilité de sévérité moyenne dans Bitcoin Core :** Greg Sanders a [publié][sanders adv ml] sur la liste de
-  diffusion Bitcoin-Dev un avis de sécurité [security advisory][core orphan inv stall] de Bitcoin Core pour une vulnérabilité qui permettait
+  diffusion Bitcoin-Dev un [avis de sécurité][core orphan inv stall] de Bitcoin Core pour une vulnérabilité qui permettait
   à un pair d'empêcher temporairement un nœud de traiter des blocs et des transactions. Elle affecte toutes les versions 29.x, les 30.x
   avant [30.5][core 30.5], et les 31.x avant [31.3][core 31.3]. La version 32.1 inclut déjà le correctif. La série 29.x a atteint sa fin de
   vie et ne recevra pas de correctif, ses utilisateurs doivent donc passer à une version maintenue.
