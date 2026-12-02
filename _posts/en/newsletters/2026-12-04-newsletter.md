@@ -81,6 +81,48 @@ infrastructure software.
   classifications, since some uncounted outputs are classified as
   `UNDETERMINED`.
 
+- **Linking addresses to nodes through wallet rebroadcast:** Abubakar Sadiq
+  Ismail [posted][ismail rebroadcast] to Delving Bitcoin about an attack,
+  brainstormed with Pol Espinasa, that uses Bitcoin Core's wallet rebroadcast
+  to link an address to the IP address of the node whose wallet tracks it. A
+  node does not normally announce a transaction already in its mempool to a
+  newly connected peer, but Bitcoin Core's wallet re-announces unconfirmed
+  transactions it sent or received every 12 to 36 hours. An attacker pays a
+  small amount to a target address at a feerate unlikely to confirm quickly,
+  so the wallet tracking that address later rebroadcasts the payment. The
+  attacker then connects a new peer to each candidate node and sees which one
+  announces it. The leak has been known since 2014 (see [Bitcoin Core #3828][]
+  and [Newsletter #64][news64 rebroadcast]). Ismail's regtest simulation
+  identified the correct node in 30 of 30 attempts, and he estimated the cost
+  at about 300 to 570 sat per transaction.
+
+  Ismail noted that the attack works against any Bitcoin Core wallet,
+  including watch-only wallets and those used by software such as Sparrow,
+  Specter Desktop, Liana, JoinMarket, and Eclair. He also noted that the
+  rebroadcast does not use [private broadcast][topic transaction origin
+  privacy], even for a transaction first sent that way, and that a node with
+  both [Tor][topic anonymity networks] and clearnet peers reveals its clearnet
+  IP address.
+
+  Setting `-walletbroadcast=0` stops the rebroadcast but also disables the
+  wallet's initial broadcast of its own transactions. Three open PRs propose
+  narrower changes. They are not mutually exclusive, but developers disagree
+  about whether the wallet should stop rebroadcasting transactions it
+  receives. [Bitcoin Core #36482][] by Ava Chow only rebroadcasts a
+  transaction that was not already in the node's mempool. Martin Zumsande
+  [replied][zumsande rebroadcast] that an attacker could still use
+  [replacements][topic rbf] to remove the planted transaction from mempools
+  while leaving it valid for the wallet to rebroadcast. Zumsande suggested
+  adding his [Bitcoin Core #36398][], which stops the wallet from
+  rebroadcasting transactions that do not spend its own inputs or re-adding
+  them to the node's mempool, and Chow's [Bitcoin Core #36481][], which adds a
+  `rebroadcastwallettx` RPC and GUI action so that receivers can rebroadcast
+  manually. Chow had earlier [objected][chow rebroadcast] to Zumsande's PR,
+  arguing that rebroadcasting received transactions helps them confirm and
+  that [CPFP][topic cpfp] fee bumping requires the parent to be in the node's
+  mempool. Chow suggested instead having nodes also rebroadcast transactions
+  unrelated to their wallets (see [Newsletter #148][news148 rebroadcast]).
+
 FIXME:bitschmidty
 
 ## Changing consensus
@@ -113,7 +155,7 @@ FIXME:Gustavojfe
 
 {% include snippets/recap-ad.md when="2026-12-08 17:30" %}
 {% include references.md %}
-{% include linkers/issues.md v=2 issues="2294" %}
+{% include linkers/issues.md v=2 issues="2294,3828,36482,36398,36481" %}
 [lh stark]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070
 [news269 zerosync]: /en/newsletters/2023/09/20/#stark-header-chain-verifier-demo
 [lh stark fix]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/4
@@ -123,3 +165,8 @@ FIXME:Gustavojfe
 [lh stark hash]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/6
 [exposed del]: https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088
 [exposed repo]: https://github.com/duncan0k/btc-exposure-index
+[ismail rebroadcast]: https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123
+[news64 rebroadcast]: /en/newsletters/2019/09/18/#bitcoin-core-rebroadcasting-logic
+[zumsande rebroadcast]: https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123/2
+[chow rebroadcast]: https://github.com/bitcoin/bitcoin/pull/36398#issuecomment-5936779475
+[news148 rebroadcast]: /en/newsletters/2021/05/12/#bitcoin-core-pr-review-club

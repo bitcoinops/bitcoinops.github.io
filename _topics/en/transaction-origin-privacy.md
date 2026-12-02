@@ -61,6 +61,9 @@ optech_mentions:
   - title: "Bitcoin Core #36277 completes private broadcast attempts even after the transaction propagates"
     url: /en/newsletters/2026/10/09/#bitcoin-core-36277
 
+  - title: "Bitcoin Core wallet rebroadcast can reveal the IP address of the node tracking an address"
+    url: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Anonymity networks

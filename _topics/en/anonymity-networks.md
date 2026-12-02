@@ -130,6 +130,9 @@ optech_mentions:
   - title: "Bitcoin Core #36757 ignores a Tor or I2P peer's view of the node's address to fix a privacy leak"
     url: /en/newsletters/2026/11/20/#bitcoin-core-36757
 
+  - title: "Wallet rebroadcast reveals the clearnet IP address of nodes with both Tor and clearnet peers"
+    url: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Dandelion
