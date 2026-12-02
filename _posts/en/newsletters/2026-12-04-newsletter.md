@@ -53,6 +53,34 @@ infrastructure software.
   allow per-coin inclusion and exclusion proofs and checking a snapshot in
   chunks.
 
+- **Census of exposed outputs:** duncan0k [posted][exposed del] to Delving
+  Bitcoin a census of the UTXO set at block 975,019 that counts the value held
+  in outputs whose public key or script has already been published onchain. This
+  census follows the author's proposal for a draft BIP362 ([BIPs #2294][]) that
+  defines a classification for exposed outputs in four levels:
+  `EXPOSED_AT_REST`, which identifies long exposure as described in [BIP360][],
+  `EXPOSED_ON_SPEND`, which identifies short exposure as described in the same
+  BIP, `NOT_EXPOSED`, which identifies outputs that require a valid post-quantum
+  signature on every spending path, and `UNDETERMINED`, which identifies those
+  outputs for which the script semantics could not be inferred.
+
+  The census took into consideration all the UTXOs up to block height 975,019.
+  According to the research, 35.6% of the value of the UTXO set sits in outputs
+  whose public key or script is already public, for a total of 7,164,754.12 BTC.
+  Of these, 1,937,232.46 BTC sits in P2TR, P2PK, and bare multisig outputs,
+  whose plain public keys are in the outputs, while the rest is in P2PKH,
+  P2WPKH, P2SH and P2WSH outputs, which count because their keys or scripts were
+  published onchain. These numbers were found by taking the various hashes in
+  the UTXO set and comparing them with every script or key published onchain, up
+  to the specified block height. For more information about the methods adopted,
+  readers can refer to the [repository][exposed repo].
+
+  duncan0k pointed out that the census's count differs from the
+  `EXPOSED_AT_REST` classification expressed in BIP362. He also stated that the
+  count of uncounted outputs does not match the draft's `EXPOSED_ON_SPEND`
+  classifications, since some uncounted outputs are classified as
+  `UNDETERMINED`.
+
 FIXME:bitschmidty
 
 ## Changing consensus
@@ -85,7 +113,7 @@ FIXME:Gustavojfe
 
 {% include snippets/recap-ad.md when="2026-12-08 17:30" %}
 {% include references.md %}
-{% include linkers/issues.md v=2 issues="" %}
+{% include linkers/issues.md v=2 issues="2294" %}
 [lh stark]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070
 [news269 zerosync]: /en/newsletters/2023/09/20/#stark-header-chain-verifier-demo
 [lh stark fix]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/4
@@ -93,3 +121,5 @@ FIXME:Gustavojfe
 [towns stark]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/3
 [towns stark hash]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/5
 [lh stark hash]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/6
+[exposed del]: https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088
+[exposed repo]: https://github.com/duncan0k/btc-exposure-index
