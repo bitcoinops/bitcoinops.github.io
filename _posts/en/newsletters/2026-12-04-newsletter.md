@@ -355,7 +355,31 @@ _New releases and release candidates for popular Bitcoin infrastructure
 projects.  Please consider upgrading to new releases or helping to test
 release candidates._
 
-FIXME:Gustavojfe
+- [Eclair 0.14.7][] and [0.14.8][Eclair 0.14.8] are security releases for this
+  LN node implementation. Version 0.14.7 fixes the [splicing][topic splicing]
+  bugs described in the notable code section below. It also fixes bugs where
+  invalid data sent by another node could leave an incoming [HTLC][topic htlc]
+  unanswered until the upstream peer force closed the channel, or make Eclair
+  force close a channel itself. Other fixes limit the memory used by early
+  `announcement_signatures` messages and stop a payer from using a [blinded
+  path][topic rv routing] with negative fees to make an Eclair node that pays
+  into that path send more downstream than it received. Version 0.14.8 fixes a
+  crash in the HTLC cleanup process that Eclair runs after a restart and an
+  exception when decrypting [attribution data][topic attributable failures] for
+  paths longer than 20 hops. It also requires Bitcoin Core 32.x, which must be
+  upgraded before Eclair. The releases credit Erick Cestari, Matt Corallo, and
+  tcp-raw for [responsible disclosures][topic responsible disclosures] and
+  strongly recommend upgrading because malicious nodes could exploit some of the
+  fixed bugs. See the release notes for [0.14.7][eclair 0.14.7 notes] and
+  [0.14.8][eclair 0.14.8 notes] for details.
+
+- [Core Lightning 26.12rc3][] is the latest release candidate for the next major
+  version of this popular LN node implementation, following the candidate
+  described in [Newsletter #432][news432 cln rc1]. Starting with this version,
+  the project publishes one static, [reproducibly built][topic reproducible
+  builds] binary per architecture instead of separate binaries for each Linux
+  distribution. It also includes the two Core Lightning changes described in the
+  notable code section below.
 
 ## Notable code and documentation changes
 
@@ -368,11 +392,153 @@ Proposals (BIPs)][bips repo], [Lightning BOLTs][bolts repo],
 [Lightning BLIPs][blips repo], [Bitcoin Inquisition][bitcoin inquisition
 repo], and [BINANAs][binana repo]._
 
-FIXME:Gustavojfe
+- [Bitcoin Core #34193][] fixes a bug where a failed migration of a legacy
+  wallet to a [descriptor][topic descriptors] wallet could stop the node and
+  leave a partially migrated wallet. Previously, migration deleted the original
+  Berkeley DB (BDB) wallet file before writing the new SQLite database. If a
+  write failed, it triggered an assertion that stopped Bitcoin Core. The user
+  then had to restore the wallet manually from the backup that migration creates
+  automatically. Bitcoin Core now writes the new database in a temporary
+  directory and replaces the original file only after the new database is
+  complete. If writing fails, the original file is left untouched and migration
+  returns an error instead of stopping the node. If a later step fails, Bitcoin
+  Core restores the backup automatically. An earlier migration bug could delete
+  the wallet directory when a migration failed (see [Newsletter #387][news387
+  migration]).
+
+- [Bitcoin Core #36895][] reduces the memory used by transaction
+  [witnesses][topic segwit] by storing each witness stack as a single serialized
+  allocation instead of a separate allocation for every stack element.
+  Previously, each element carried its own allocation overhead, so a transaction
+  built with many tiny witness elements could occupy far more memory than its
+  weight suggests. Ordinary transactions have only a few elements per input and
+  benefit less. The author reports that the worst-case memory used by
+  transactions kept in memory drops from roughly 28 to 1.6 bytes per weight
+  unit. This lets the mempool hold more transactions within its `-maxmempool`
+  limit. Accessing an individual element now requires parsing the witness from
+  its start, and the author reports worst-case blocks taking 50 to 70 ms longer
+  to validate.
+
+- [Core Lightning #9684][] fixes a bug where nodes with more than two eligible
+  [peer storage][topic peer storage] peers stopped updating the channel backups
+  stored with those peers. Core Lightning sends an encrypted backup of all its
+  channels to each peer when the peer connects. After channel openings,
+  closings, and commitment revocations, it also sends an updated copy to two
+  randomly selected peers (see [Newsletter #355][news355 storage]). Previously,
+  the selection loop tested the number of eligible peers instead of the number
+  already selected, so it selected no peers when more than two were eligible and
+  these updates were never sent. Each peer's backup was therefore only as recent
+  as that peer's last connection, and channels opened since then were missing
+  from it. Core Lightning now selects two of the eligible peers at random. The
+  bug affected releases since 25.05.
+
+- [Core Lightning #9380][] adds two RPCs that give the `askrene` pathfinding
+  plugin (see [Newsletter #316][news316 askrene]) information about channel
+  liquidity. `askrene-channel-observation` records whether a payment attempt of
+  a given amount through a channel failed, was accepted, or succeeded. Unlike
+  the fixed bounds previously recorded with `askrene-inform-channel`, bounds
+  learned from observations are relaxed when newer observations contradict them.
+  The second RPC, `askrene-constrain-channel`, sets hard bounds that are never
+  relaxed. `xpay` now reports observations automatically, and
+  `askrene-inform-channel` is deprecated. This extends the use of successful
+  payments described in [Newsletter #418][news418 impressions].
+
+- [Eclair #3438][] and [#3444][eclair #3444] fix two [splicing][topic splicing]
+  bugs that a malicious channel peer could exploit. The first fixes the handling
+  of a `splice_init` or `tx_init_rbf` message sent without first requesting
+  [quiescence][topic channel commitment upgrades]. Eclair replied with
+  `tx_abort` but then treated the channel as quiescent without a timeout, so it
+  stopped signing, leaving a newly relayed [HTLC][topic htlc] unsigned until the
+  peer acknowledged the abort. By delaying that acknowledgment, the peer could
+  keep the HTLC unsigned past its upstream expiry and then fulfill it after the
+  upstream HTLC had been refunded onchain. Eclair now disconnects such a peer,
+  which lets it fail the HTLC back upstream (see [Newsletter #421][news421
+  eclair] for related hardening). The second fixes a case where a peer aborted a
+  splice and then renegotiated the same splice transaction. A commitment signed
+  during the first attempt, although later revoked, could still be broadcast
+  once that transaction confirmed, but Eclair deleted its HTLC data on
+  confirmation. It needs that data to claim HTLC outputs when [penalizing][topic
+  ln-penalty] a revoked commitment. Eclair now deletes only the HTLC data of
+  commitments that predate the funding transaction that the splice spends.
+
+- [LDK #5741][] fixes another case where a forwarding node could lose funds when
+  restarting with an older `ChannelManager` state than its `ChannelMonitor` (see
+  Newsletters [#392][news392 ldk holding] and [#426][news426 ldk stale]). This
+  happens when the node stops after the monitor has saved new channel updates
+  but before the manager is saved again. On restart, LDK force closes the
+  affected channels. Previously, it also failed back upstream every [HTLC][topic
+  htlc] that the older manager held in its holding cell, the queue of updates
+  not yet sent to the downstream peer. However, the newer monitor could show
+  that some of those HTLCs had since been committed downstream. The downstream
+  peer could then claim them onchain after LDK had refunded the upstream peer.
+  For payments the node sent itself, LDK could report a failure, which could
+  prompt a retry that pays twice. LDK now leaves HTLCs known to the monitor for
+  the monitor to resolve.
+
+- [LDK #5745][] fixes a bug where a one-block reorg could make LDK stop
+  rebroadcasting and [fee bumping][topic rbf] two kinds of onchain transactions.
+  LDK tracks each transaction it needs confirmed, tagged with the height of the
+  block containing the output it spends. If a reorg removes that block, LDK
+  drops the transaction because the output may no longer exist. Previously, two
+  transactions were instead tagged with the chain tip at the time they were
+  created. The first is the commitment transaction LDK broadcasts when force
+  closing a channel, which spends the funding output. The second is an HTLC
+  claim using a [preimage][topic htlc] learned after the commitment confirmed,
+  which spends a commitment output. A reorg of only the tip block could then
+  make LDK drop either transaction even though the output it spends remained
+  confirmed. LDK now tags both with the height where that output confirmed.
+
+- [LDK #5731][] fixes a bug where an `update_fee` message from the channel
+  opener could make LDK forget the feerate of a fee update already included in a
+  commitment. [BOLT2][] allows the opener to send a new fee update before an
+  earlier one has been fully committed (see [Newsletter #418][news418 lnd fee]
+  for a related LND change). Previously, LDK stored only one pending fee update,
+  so the newer one replaced the committed one before LDK had finished applying
+  it. LDK then kept using the feerate from before both updates and could produce
+  signatures that an honest peer rejects, causing the channel to fail. On
+  non-[anchor][topic anchor outputs] channels, a malicious opener could also use
+  the mismatch to push LDK's exposure to [trimmed HTLCs][topic trimmed htlc]
+  past its configured limit (see [Newsletter #162][news162 dust]). LDK now
+  tracks announced and committed fee updates separately.
+
+- [LND #11422][] stops LND from opening or accepting new channels that use the
+  static remote key commitment format (see [Newsletter #67][news67 static remote
+  key]). Automatic channel type negotiation now requires both peers to support
+  [anchor outputs][topic anchor outputs] and fails otherwise, instead of falling
+  back to static remote key. Existing static remote key channels are unaffected.
+  The `protocol.no-anchors` configuration option no longer has any effect, so a
+  node that set it now advertises anchor support. The release notes warn that
+  applications using LDK with anchor negotiation disabled, the default in LDK
+  0.2.8, cannot open new channels with an LND node that includes this change.
+  LND previously stopped opening new legacy channels (see
+  [Newsletter #425][news425 lnd legacy]), and Eclair removed support for both
+  formats last year (see [Newsletter #378][news378 eclair legacy]).
+
+- [LND #11632][] implements the text rules added to [BOLT1][] by
+  [BOLTs #1341][], which prohibit control characters, format characters, and a
+  few other Unicode categories in text fields such as node aliases and invoice
+  descriptions. LND now rejects [BOLT11][] invoices whose descriptions contain
+  such characters, including newlines and the zero-width joiners used in some
+  emoji. A reviewer noted that some other implementations still create
+  descriptions containing newlines. LND also no longer creates invoices with
+  newline descriptions, and it fails to start if the configured node alias
+  breaks the rules. The PR also limits a cache of premature gossip messages by
+  size rather than message count, since any connected peer could previously fill
+  it with hundreds of megabytes.
+
+- [BTCPay Server #7874][] fixes a bug that could allow a pull payment to be paid
+  twice over Lightning (see [Newsletter #207][news207 pull] for Lightning pull
+  payments). When reconciling in-progress Lightning payouts, BTCPay Server
+  canceled any payout that had no [proof of payment][topic proof of payment]
+  recorded. If BTCPay Server crashed after sending a payment but before saving
+  its proof, the payout could be canceled even though it had been paid.
+  Canceling a payout releases its amount back to the pull payment, where the
+  receiver could claim it again. BTCPay Server now leaves such payouts in
+  progress for the merchant to resolve.
 
 {% include snippets/recap-ad.md when="2026-12-08 17:30" %}
 {% include references.md %}
-{% include linkers/issues.md v=2 issues="2294,3828,36482,36398,36481,36721" %}
+{% include linkers/issues.md v=2 issues="2294,3828,36482,36398,36481,36721,34193,36895,9684,9380,3438,3444,5741,5745,5731,11422,11632,1341,7874" %}
 [lh stark]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070
 [news269 zerosync]: /en/newsletters/2023/09/20/#stark-header-chain-verifier-demo
 [lh stark fix]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/4
@@ -423,3 +589,25 @@ FIXME:Gustavojfe
 [c delving naest]: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/2
 [jn delving naest]: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/4
 [nz delving naest reply]: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/5
+[Eclair 0.14.7]: https://github.com/ACINQ/eclair/releases/tag/v0.14.7
+[Eclair 0.14.8]: https://github.com/ACINQ/eclair/releases/tag/v0.14.8
+[eclair 0.14.7 notes]: https://github.com/ACINQ/eclair/blob/v0.14.7/docs/release-notes/eclair-v0.14.7.md
+[eclair 0.14.8 notes]: https://github.com/ACINQ/eclair/blob/v0.14.8/docs/release-notes/eclair-v0.14.8.md
+[Core Lightning 26.12rc3]: https://github.com/ElementsProject/lightning/releases/tag/v26.12rc3
+[LDK #5741]: https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5741
+[news432 cln rc1]: /en/newsletters/2026/11/20/#core-lightning-26-12rc1
+[news387 migration]: /en/newsletters/2026/01/09/#bitcoin-core-wallet-migration-bug
+[news355 storage]: /en/newsletters/2025/05/23/#core-lightning-8140
+[news418 impressions]: /en/newsletters/2026/08/14/#core-lightning-9150
+[news421 eclair]: /en/newsletters/2026/09/04/#eclair-3366
+[news426 ldk stale]: /en/newsletters/2026/10/09/#ldk-5046
+[news316 askrene]: /en/newsletters/2024/08/16/#core-lightning-7517
+[news392 ldk holding]: /en/newsletters/2026/02/13/#ldk-4303
+[LDK #5745]: https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5745
+[LDK #5731]: https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5731
+[news418 lnd fee]: /en/newsletters/2026/08/14/#lnd-11023
+[news162 dust]: /en/newsletters/2021/08/18/#rust-lightning-1009
+[news67 static remote key]: /en/newsletters/2019/10/09/#lnd-3365
+[news425 lnd legacy]: /en/newsletters/2026/10/02/#lnd-11212
+[news378 eclair legacy]: /en/newsletters/2025/10/31/#eclair-3173
+[news207 pull]: /en/newsletters/2022/07/06/#btcpay-server-3709
