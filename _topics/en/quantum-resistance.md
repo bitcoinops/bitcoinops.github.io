@@ -196,6 +196,27 @@ optech_mentions:
   - title: "QSAVE: five draft BIPs for a no-burn post-quantum transition with a second spending factor"
     url: /en/newsletters/2026/11/06/#qsave-for-unmigrated-coins
 
+  - title: "Joint statement from nine developers prioritizing post-quantum signatures"
+    url: /en/newsletters/2026/12/04/#joint-statement-on-post-quantum-signature-prioritization
+
+  - title: "Census of BTC held in outputs whose key or script is already onchain"
+    url: /en/newsletters/2026/12/04/#census-of-exposed-outputs
+
+  - title: "Quantum landmines and auctions for quantum-vulnerable legacy coins"
+    url: /en/newsletters/2026/12/04/#quantum-landmines-and-vulnerable-coin-auctions
+
+  - title: "Post-quantum recovery framework for outputs whose owners did not prepare"
+    url: /en/newsletters/2026/12/04/#post-quantum-recovery-framework
+
+  - title: "First security analysis of the SHRINCS hash-based signature scheme"
+    url: /en/newsletters/2026/12/04/#shrincs-security-analysis
+
+  - title: "Handling post-quantum signatures larger than the 520-byte stack element limit"
+    url: /en/newsletters/2026/12/04/#post-quantum-signatures-on-the-stack
+
+  - title: "NAEST: FAEST-based signatures with viewing keys and stealth addresses"
+    url: /en/newsletters/2026/12/04/#naest-for-watch-only-wallets-and-stealth-addresses
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Taproot

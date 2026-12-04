@@ -113,6 +113,9 @@ optech_mentions:
   - title: "Riard's summary of BIP54 status and the remaining steps before activation"
     url: /en/newsletters/2026/11/06/#continued-discussion-of-bip54
 
+  - title: "Mainnet measurements of BIP54's timestamp rule and libbitcoin's BIP54 implementation"
+    url: /en/newsletters/2026/12/04/#continued-discussion-of-bip54
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
  - title: Soft fork activation

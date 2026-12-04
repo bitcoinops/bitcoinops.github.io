@@ -82,6 +82,9 @@ optech_mentions:
   - title: "Draft BIP proposed for sharing UTXO set over P2P for assumeUTXO bootstrapping"
     url: /en/newsletters/2026/05/15/#bip-proposal-for-utxo-set-sharing-over-p2p-network
 
+  - title: "STARK proof of the UTXO set built on Bitcoin Core's height 935,000 assumeUTXO snapshot"
+    url: /en/newsletters/2026/12/04/#stark-proof-of-the-utxo-set-at-block-972-500
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: "Bitcoin Core issue #15605: AssumeUTXO discussion"

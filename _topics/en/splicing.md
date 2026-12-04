@@ -125,6 +125,9 @@ optech_mentions:
   - title: "Core Lightning #9508 monitors pending splice funding outputs, force-closes on tx_abort after signing"
     url: /en/newsletters/2026/09/25/#core-lightning-9508
 
+  - title: "Eclair #3438 and #3444 fix two splicing bugs exploitable by a malicious channel peer"
+    url: /en/newsletters/2026/12/04/#eclair-3438
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Interactive transaction construction protocol
