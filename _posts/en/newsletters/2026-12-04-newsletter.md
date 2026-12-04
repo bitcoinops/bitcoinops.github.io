@@ -18,6 +18,28 @@ infrastructure software.
 
 ## News
 
+- **Joint statement on post-quantum signature prioritization:** Pieter Wuille
+  [posted][pq statement] to Delving Bitcoin a statement signed by nine
+  developers saying that they are making the availability of
+  [post-quantum][topic quantum resistance] signatures in Bitcoin their top
+  priority. The signers are Antoine Poinsot, Cory Fields, Greg Sanders, Jonas
+  Nick, Matt Corallo, Michael Ford, Mark "Murch" Erhardt, Pieter Wuille, and Tim
+  Ruffing. They signed as individuals and wrote that they do not speak for any
+  organization or project.
+
+  The signers intend to draft a set of proposals by the end of January 2027 that
+  would let users transact safely on Bitcoin without relying only on elliptic
+  curve cryptography. The proposals will include a post-quantum signature
+  scheme, its integration into Bitcoin Script, and at least one new output type.
+  The statement says this builds on existing draft BIPs for post-quantum
+  signatures and on extensive discussion of upgrade paths (see Newsletters
+  [#421][news421 shrincs] and [#425][news425 pqout]).
+
+  The statement attributes the higher priority and faster timeline to recent
+  events, including "the discoveries referred to by the US government on
+  December 2nd." The signers wrote that they are not aware of any concrete
+  attacks and have no non-public information.
+
 - **STARK proof of the UTXO set at block 972,500:** l-henri [posted][lh stark]
   to Delving Bitcoin about a 1.6 MB STARK proof of the UTXO set after block
   972,500 that a browser verifies in about half a second. A STARK is a
@@ -122,8 +144,6 @@ infrastructure software.
   that [CPFP][topic cpfp] fee bumping requires the parent to be in the node's
   mempool. Chow suggested instead having nodes also rebroadcast transactions
   unrelated to their wallets (see [Newsletter #148][news148 rebroadcast]).
-
-FIXME:bitschmidty
 
 ## Changing consensus
 
@@ -539,6 +559,8 @@ repo], and [BINANAs][binana repo]._
 {% include snippets/recap-ad.md when="2026-12-08 17:30" %}
 {% include references.md %}
 {% include linkers/issues.md v=2 issues="2294,3828,36482,36398,36481,36721,34193,36895,9684,9380,3438,3444,5741,5745,5731,11422,11632,1341,7874" %}
+[pq statement]: https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166
+[news425 pqout]: /en/newsletters/2026/10/02/#continued-discussion-of-pqc-output-types
 [lh stark]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070
 [news269 zerosync]: /en/newsletters/2023/09/20/#stark-header-chain-verifier-demo
 [lh stark fix]: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/4
