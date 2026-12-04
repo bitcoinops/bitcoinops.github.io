@@ -42,7 +42,7 @@ infrastructure software.
   disclosed][topic responsible disclosures] by Sanders, and independently
   reported by stutxo in August. Because it was classified as easily
   discoverable (see [Newsletter #429][news429 policy]), the advisory was
-  published alongside 30.5 and 31.3.
+  published alongside 30.5 and 31.3. {% assign timestamp="16:58" %}
 
 - **Disclosure of a DoS vulnerability in CLN:** Nishant Bansal [posted][cln
   vuln del] to Delving Bitcoin the [responsible disclosure][topic responsible
@@ -82,7 +82,7 @@ infrastructure software.
     no duplicates were added to the map. Unlike the first variant, the node
     then crashes on every restart without further action from the attacker,
     until it is upgraded. This specific attack vector affected only versions
-    [25.05][cln 25.05] and higher.
+    [25.05][cln 25.05] and higher. {% assign timestamp="0:44" %}
 
 - **Discussion on refreshing BIP editors:** Mark "Murch" Erhardt
   [posted][erhardt bip editors] to the Bitcoin-Dev mailing list to resurface
@@ -97,7 +97,7 @@ infrastructure software.
   term, such as 12 to 24 months. Following the post, several people
   volunteered, and current editor Olaoluwa Osuntokun indicated he plans to
   step down at the end of the year. Discussion was ongoing at the time of
-  writing.
+  writing. {% assign timestamp="25:56" %}
 
 ## Selected Q&A from Bitcoin Stack Exchange
 
@@ -116,14 +116,14 @@ answers posted since our last update.*
   does not allow malleable scripts (see
   [Newsletter #230][news230 malleable]). One branch of the asker's policy
   could be satisfied by just revealing a preimage after 144 blocks, which is
-  inherently malleable because it involves no signatures.
+  inherently malleable because it involves no signatures. {% assign timestamp="41:56" %}
 
 - [How can I repair corrupted undo data (rev*.dat checksum mismatch) without a full reindex?]({{bse}}131107)
   P22 describes rebuilding damaged undo records on a node with `-txindex`. A
   block's undo data is the list of outputs its inputs spent, so each record
   can be reconstructed byte for byte and written back in place.
   `-reindex-chainstate` does not help because Bitcoin Core only writes undo
-  data for a block that has no undo position yet.
+  data for a block that has no undo position yet. {% assign timestamp="44:38" %}
 
 - [Why does no Bitcoin opcode push data about the spending transaction onto the stack?]({{bse}}131130)
   LearnBitcoin answers that a soft fork redefining an `OP_NOP` opcode can
@@ -133,7 +133,7 @@ answers posted since our last update.*
   [Tapscript][topic tapscript] added `OP_SUCCESSx` opcodes that may also
   write to the stack (see [Newsletter #416][news416 success]), and the
   [covenant][topic covenants] proposals `OP_TXHASH` and `OP_TEMPLATEHASH` are
-  defined on them.
+  defined on them. {% assign timestamp="49:03" %}
 
 ## Releases and release candidates
 
@@ -143,7 +143,7 @@ release candidates._
 
 - [Bitcoin Core 31.3][] and [30.5][Bitcoin Core 30.5] are maintenance releases
   of the predominant full node implementation. Both fix the DoS vulnerability
-  described above.
+  described above. {% assign timestamp="53:28" %}
 
 ## Notable code and documentation changes
 
@@ -165,7 +165,7 @@ repo], and [BINANAs][binana repo]._
   sent to newly generated addresses. Users who want to encrypt their wallet
   should instead create an encrypted wallet by supplying the `passphrase`
   argument to `createwallet` (see [Newsletter #47][news47 createwallet]).
-  Existing encrypted wallets remain supported.
+  Existing encrypted wallets remain supported. {% assign timestamp="53:50" %}
 
 - [BIPs #2301][] adds draft [BIP333][], which allows peers using [v2 P2P
   transport][topic v2 p2p transport] to choose their own one-byte message type
@@ -173,7 +173,7 @@ repo], and [BINANAs][binana repo]._
   [BIP324][] currently assigns one-byte IDs through a fixed table, requiring
   coordination to add new entries. The proposed `set324alias` message enables
   each peer to announce its own aliases after the other peer advertises support
-  through [BIP434][].
+  through [BIP434][]. {% assign timestamp="58:07" %}
 
 - [Core Lightning #9718][] fixes a bug where a failed Bitcoin Core `gettxout`
   RPC call could be misinterpreted as an output being spent or absent. This
@@ -183,7 +183,7 @@ repo], and [BINANAs][binana repo]._
   transaction had already been broadcast. The `bcli` plugin now retries
   temporary connection and startup failures, and reports unsuccessful calls as
   errors. Only a successful response indicating no unspent output at the
-  requested outpoint is considered evidence that an output is unavailable.
+  requested outpoint is considered evidence that an output is unavailable. {% assign timestamp="1:00:09" %}
 
 - [LDK #5663][] fixes a potential loss of forwarded funds when saving channel
   recovery state asynchronously. After an incoming channel peer force closes,
@@ -197,7 +197,7 @@ repo], and [BINANAs][binana repo]._
   crashed before the preimage was saved and if the claim transaction failed to
   confirm before expiry, it could lose the incoming payment after paying the
   outgoing HTLC. LDK now persists and tracks these updates until their writes
-  complete.
+  complete. {% assign timestamp="1:02:18" %}
 
 - [LDK #5678][] fixes the [fee target][topic fee estimation] used for [penalty
   transactions][topic ln-penalty] when a peer broadcasts a revoked commitment
@@ -208,7 +208,7 @@ repo], and [BINANAs][binana repo]._
   remain unconfirmed despite [fee bumps][topic rbf] until the peer's
   [timelock][topic timelocks] expired, enabling the peer to spend the revoked
   funds. LDK now uses its urgent onchain sweep target whenever it identifies an
-  onchain counterparty commitment as revoked.
+  onchain counterparty commitment as revoked. {% assign timestamp="1:06:37" %}
 
 - [LND #11607][] fixes weight estimates for [penalty transactions][topic
   ln-penalty] spending [HTLC][topic htlc] outputs from revoked counterparty
@@ -219,7 +219,7 @@ repo], and [BINANAs][binana repo]._
   When targeting the [minimum relay feerate][topic default minimum transaction
   relay feerates], this could produce insufficient fees and mempool rejection.
   LND now matches estimates to the scripts being spent, including the
-  additional script bytes used by [anchor channels][topic anchor outputs].
+  additional script bytes used by [anchor channels][topic anchor outputs]. {% assign timestamp="1:08:59" %}
 
 - [LND #11247][] fixes historical chain scans that could miss confirmations or
   spends, leaving channels stuck opening or closing. LND shares scans between
@@ -231,7 +231,7 @@ repo], and [BINANAs][binana repo]._
   alongside cached progress. This complements the cache-key fix in [Newsletter
   #431][news431 hints]. Channels that remain stuck after upgrading may require
   restarting LND once with the `--height-hint-cache-query-disable` option and
-  then removing it after recovery.
+  then removing it after recovery. {% assign timestamp="1:10:04" %}
 
 - [LND #11268][] fixes a persistence bug that could cause an unnecessary force
   close after a disconnection. This could occur when the local initiator node
@@ -240,13 +240,13 @@ repo], and [BINANAs][binana repo]._
   connection then drops before LND receives the peer's next commitment
   signature, it may reconstruct the commitment with the old fee and reject the
   valid signature. The fix removes an early return in the database update that
-  skipped saving the acknowledged local updates.
+  skipped saving the acknowledged local updates. {% assign timestamp="1:12:12" %}
 
 - [Rust Bitcoin #7160][] adds [testnet5][topic testnet] ([BIP95][]) support,
   including the `TestnetVersion::V5` value, genesis block, chain identifier,
   proof-of-work parameters, and network message magic. It also updates network
   parsing and address handling to recognize testnet5. The genesis parameters
-  were covered in [Newsletter #432][news432 testnet5].
+  were covered in [Newsletter #432][news432 testnet5]. {% assign timestamp="1:15:23" %}
 
 - [BTCPay Server #7846][] adds support for connecting to Core Lightning 24.11
   or later through its built-in `clnrest` service (see [Newsletter
@@ -257,7 +257,7 @@ repo], and [BINANAs][binana repo]._
   certificate handling: the `allowinsecure`, `certthumbprint`, and
   `certfilepath` connection-string options are now ignored. Operators using
   external Lightning nodes with self-signed certificates must configure trust
-  in the environment running BTCPay Server.
+  in the environment running BTCPay Server. {% assign timestamp="1:16:29" %}
 
 - [BTCPay Server #7850][] and [#7851][btcpay server #7851] fix incorrect
   Lightning payout states. The first updates the LNDhub adapter to preserve
@@ -266,7 +266,7 @@ repo], and [BINANAs][binana repo]._
   current call sent nothing are now reported as failures; ambiguous outcomes
   remain unknown. The second marks a payout complete when a payment lookup
   confirms success after the send operation returned an error, preserving the
-  [payment proof][topic proof of payment].
+  [payment proof][topic proof of payment]. {% assign timestamp="1:18:48" %}
 
 {% include snippets/recap-ad.md when="2026-12-01 17:30" %}
 {% include references.md %}
