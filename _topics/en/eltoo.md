@@ -99,6 +99,9 @@ optech_mentions:
   - title: "Input-triggered transaction expiry"
     url: /en/newsletters/2026/08/07/#input-triggered-transaction-expiry
 
+  - title: "LN-Symmetry toy channel on signet using OP_TEMPLATEHASH, CSFS, and OP_INTERNALKEY"
+    url: /en/newsletters/2026/12/04/#ln-symmetry-channel-on-signet
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: SIGHASH_ANYPREVOUT
