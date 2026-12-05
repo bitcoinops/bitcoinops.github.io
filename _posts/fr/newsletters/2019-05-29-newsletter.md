@@ -197,7 +197,7 @@ de segwit.*
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/11-only-bech32.md %}
+{% include specials/bech32/fr/11-only-bech32.md %}
 
 **Correction du Bulletin #46 :** notre section à propos des codes QR bech32 affirmait incorrectement que les adresses bech32 utilisées dans
 des URI BIP21 avec des paramètres supplémentaires ne pouvaient pas utiliser le mode alphanumérique majuscule des QR. Nadav Ivgi nous a
@@ -306,11 +306,11 @@ l’auteur.
 [catenates]: https://en.wiktionary.org/wiki/catenate
 [clés publiques non compressées]: https://btcinformation.org/en/developer-guide#public-key-formats
 [ivgi tweet]: https://twitter.com/shesek/status/1131733590235131905
-[updated qr paragraph]: /en/bech32-sending-support/#qrcode-edit
+[updated qr paragraph]: /fr/bech32-sending-support/#qrcode-edit
 [optech twitter]: https://twitter.com/bitcoinoptech
 [optech contributors]: /en/about/#contributors
 [section spéciale de ce bulletin à propos de la proposition]: #proposition-dengagements-de-sorties-de-transaction
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #32]: /fr/newsletters/2019/02/05/#miniscript
 [le bulletin #18]: /fr/newsletters/2018/10/23/#deux-articles-publies-sur-l-ecdsa-multipartite-rapide
 [le bulletin #47]: /fr/newsletters/2019/05/21/#modes-de-sighash-anyprevout-proposes

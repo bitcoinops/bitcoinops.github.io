@@ -382,7 +382,7 @@ mais permet aux personnes que vous payez d'accéder à tous les multiples avanta
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/09-qrcode.md %}
+{% include specials/bech32/fr/09-qrcode.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -432,6 +432,6 @@ Toute erreur restante est la faute de l'auteur du bulletin.
 [scriptless scripts]: http://diyhpl.us/wiki/transcripts/layer2-summit/2018/scriptless-scripts/
 [discreet log contracts]: https://adiabat.github.io/dlc.pdf
 [implémentation d'exemple]: https://github.com/sipa/bitcoin/commits/taproot
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #3]: /fr/newsletters/2018/07/10/#nouvelle-en-vedette--proposition-de-bip-pour-les-signatures-schnorr
 [cve-2012-2459]: https://bitcointalk.org/?topic=102395

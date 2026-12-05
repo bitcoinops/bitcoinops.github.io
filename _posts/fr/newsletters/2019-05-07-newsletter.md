@@ -109,7 +109,7 @@ mais cela permet aux personnes que vous payez de profiter de l'ensemble des mult
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/08-upgradability.md %}
+{% include specials/bech32/fr/08-upgradability.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -149,7 +149,7 @@ wiki page for changes -->{% endcomment %}
 [taproot]: https://github.com/sipa/bips/blob/bip-schnorr/bip-taproot.mediawiki
 [tapscript]: https://github.com/sipa/bips/blob/bip-schnorr/bip-tapscript.mediawiki
 [tap ref]: https://github.com/sipa/bitcoin/commits/taproot
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #40]: /fr/newsletters/2019/04/02/#bitcoin-core-planifie-le-passage-aux-adresses-de-reception-bech32-par-defaut
 [descripteurs de script de sortie]: https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md
 [hwi]: https://github.com/bitcoin-core/HWI

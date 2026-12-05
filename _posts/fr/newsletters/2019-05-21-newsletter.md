@@ -88,7 +88,7 @@ segwit.*
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/10-snooze-lose.md %}
+{% include specials/bech32/fr/10-snooze-lose.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -131,7 +131,7 @@ wiki page for changes -->{% endcomment %}
 [mcf nonet]: https://diyhpl.us/wiki/transcripts/magicalcryptoconference/2019/bitcoin-without-internet/
 [mcf future ln]: https://diyhpl.us/wiki/transcripts/magicalcryptoconference/2019/ln-present-and-future-panel/
 [email bip-anyprevout]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-May/016929.html
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #34]: /fr/newsletters/2019/02/19/#discussion-sur-le-marquage-des-sorties-pour-activer-des-fonctionnalites-restreintes-lors-de-la-depense
 [le bulletin #39]: /fr/newsletters/2019/03/26/#proposition-de-transport-p2p-version-2
 [eltoo]: https://blockstream.com/eltoo.pdf
