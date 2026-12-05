@@ -63,12 +63,7 @@ rubrique hebdomadaire qui fournit des informations pour aider les développeurs 
 l'envoi vers bech32---la capacité de payer des adresses segwit natives. Cela [ne nécessite pas d'implémenter segwit][bech32 series]
 vous-même, mais cela permet aux personnes que vous payez d'accéder à l'ensemble des multiples avantages de segwit.*
 
-{% capture bech32_section %}{% include specials/bech32/03-python-ref.md %}{% endcapture %}
-{{ bech32_section
-  | replace: "/en/newsletters/", "/fr/newsletters/"
-  | replace: "/fr/newsletters/2019/03/19/#bech32-sending-support",
-             "/fr/newsletters/2019/03/19/#prise-en-charge-de-lenvoi-vers-bech32"
-}}
+{% include specials/bech32/fr/03-python-ref.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -134,5 +129,5 @@ branche 0.18 pour la publication en attente de la version 0.18.0.*
 [bech32 adoption]: https://en.bitcoin.it/wiki/Bech32_adoption
 [bolt2 delta]: https://github.com/lightningnetwork/lightning-rfc/blob/master/02-peer-protocol.md#cltv_expiry_delta-selection
 [p2p protocol encryption]: https://gist.github.com/jonasschnelli/c530ea8421b8d0e80c51486325587c52
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #22]: /fr/newsletters/2018/11/20/#surveiller-les-taux-de-frais

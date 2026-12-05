@@ -1,0 +1,13 @@
+{% auto_anchor %}
+Voici quelques-uns des principaux enseignements que nous tirons, à ce jour, de la création et de l’examen du [tableau de compatibilité][Compatibility Matrix].
+
+- **La plupart des outils permettent de payer des adresses bech32.** 74 % des portefeuilles et services étudiés peuvent envoyer vers des adresses segwit. Cette proportion reste en deçà de la prise en charge quasi universelle que nous espérons. Elle pourrait toutefois suffire pour que davantage de portefeuilles utilisent bientôt les adresses bech32 par défaut en réception.
+
+- **La prise en charge de P2WPKH peut aller de pair avec l’absence de P2WSH.** Lorsque nous avons commencé à tester les applications, nous pensions que l’envoi vers bech32 était une fonctionnalité que chaque outil prenait intégralement en charge ou dont il se passait. L’un des services testés envoie pourtant vers des adresses P2WPKH segwit natives (bech32) et refuse les adresses P2WSH bech32. Nous avons donc commencé à suivre séparément ces deux types d’adresses segwit version 0. Si vous développez un outil, prenez en charge les envois vers les deux types d’adresses.
+
+- **La longueur du champ d’adresse peut être bloquante.** Certains services prenaient peut-être en charge l’envoi vers bech32. En essayant de saisir une adresse bech32, nous avons constaté qu’ils la rejetaient parce qu’elle était trop longue ou que le champ refusait certains caractères en fin d’adresse. Pour rappel, selon le [BIP173][], la longueur des adresses bech32 du réseau principal de Bitcoin est toujours comprise entre 14 et 74 caractères inclus et son reste modulo 8 ne peut être ni 0, ni 3, ni 5.
+
+- **Les captures d’écran des champs de saisie sont consultables.** Nous avons documenté nos tentatives d’envoi vers des adresses bech32 et rassemblé de nombreuses captures. Les concepteurs d’interfaces peuvent les consulter pour repérer les bonnes pratiques à reprendre dans leur propre implémentation de l’envoi vers bech32 ou d’autres fonctions, comme RBF.
+
+- **Les adresses bech32 de monnaie rendue restent peu utilisées.** Comme l’envoi vers bech32 n’est pas encore universel, il est logique que les portefeuilles compatibles segwit génèrent par défaut des adresses de réception segwit encapsulées dans P2SH. Beaucoup de ces portefeuilles utilisent le même type d’adresse pour se rendre la monnaie. Dans certains cas, c’est un choix de confidentialité : Bitcoin Core essaie actuellement, par exemple, de faire correspondre le type de sortie de monnaie rendue à celui de la sortie de paiement. Dans la plupart des cas, c’est toutefois une occasion manquée de réduire encore les frais en se rendant la monnaie sur ses propres adresses bech32.
+{% endauto_anchor %}
