@@ -48,6 +48,9 @@ optech_mentions:
   - title: "LDK #3623 extends its peer storage support to provide automatic and encrypted peer backups"
     url: /en/newsletters/2025/06/20/#ldk-3623
 
+  - title: "Core Lightning #9684 fixes peer storage backups not updating with more than two peers"
+    url: /en/newsletters/2026/12/04/#core-lightning-9684
+
 ## Optional.  Same format as "primary_sources" above
 # see_also:
 #   - title:

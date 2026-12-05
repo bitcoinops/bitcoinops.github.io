@@ -182,6 +182,9 @@ optech_mentions:
   - title: "LDK #3608 doubles the expected max blocks required to confirm an HTLC due to `1 CSV` delay"
     url: /en/newsletters/2025/03/14/#ldk-3608
 
+  - title: "LND #11422 stops opening or accepting static remote key channels, requiring anchor outputs"
+    url: /en/newsletters/2026/12/04/#lnd-11422
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: CPFP carve-out
