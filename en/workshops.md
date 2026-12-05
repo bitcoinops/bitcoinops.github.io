@@ -6,12 +6,31 @@ redirect_from: /workshops
 ---
 
 Bitcoin Optech will run a series of workshops to bring Bitcoin engineers
-together to discuss approaches and challenges in implementing scaling
-technologies. Each workshop will be tailored to the member companies attending
-and the specific scaling challenges that they are facing.
+together to discuss approaches and challenges in implementing scaling and
+other Bitcoin technologies. Each workshop will be tailored to those
+attending and the specific challenges that they are facing.
 
 If you have any requests or suggestions for future workshop events, please
 [contact us][optech email].
+
+## Workshop #6 - Quantum-Resistant Wallets, Nashville, January 26-27 2027 {#quantum-wallet-workshop}
+
+Bitcoin Optech will hold a workshop on [quantum-resistant][topic quantum
+resistance] wallets in Nashville on January 26-27 2027.
+
+The workshop is for developers working on wallets, hardware wallets, and
+custody solutions. It follows a recent [joint statement][news434 pq statement]
+from nine developers who intend to draft proposals for post-quantum signatures
+in Bitcoin by the end of January 2027.
+
+If you would like to attend, please fill out the [interest form][workshop6
+form]. Materials from the workshop will be made public afterwards for those
+who cannot attend.
+
+#### Location
+
+The workshop will take place at [Bitcoin Park](https://bitcoinpark.com/) in
+Nashville, Tennessee.
 
 ## Workshops #3, #4 and #5 - Schnorr and Taproot Seminars {#taproot-workshop}
 
@@ -86,3 +105,5 @@ organization.
 {% include references.md %}
 
 [taproot workshop blog post]: /en/schorr-taproot-workshop/
+[news434 pq statement]: /en/newsletters/2026/12/04/#joint-statement-on-post-quantum-signature-prioritization
+[workshop6 form]: https://forms.gle/F7Z1ghszKK6wKsxs5
