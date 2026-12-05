@@ -163,8 +163,8 @@ _Une nouvelle section mensuelle résumant les propositions et discussions sur la
   ([BIP446][]), `OP_CHECKSIGFROMSTACK` ([CSFS][topic op_checksigfromstack]), et `OP_INTERNALKEY` ([BIP349][]). La feuille de mise à jour
   fait 10 octets, et le witness de mise à jour reste constant à 143 octets. Il a publié intentionnellement un ancien état, et une mise à
   jour plus récente l'a remplacé, en sautant l'état intermédiaire. Comme `OP_TEMPLATEHASH` place le hachage de gabarit de la transaction sur
-  la pile, CSFS peut vérifier une signature dessus sans que le witness fournisse le hachage. Il a noté qu'il ne s'agit que d'un canal jouet
-  : une clé et aucun HTLC.
+  la pile, CSFS peut vérifier une signature dessus sans que le witness fournisse le hachage. Il a noté qu'il ne s'agit que d'un canal
+  jouet : une clé et aucun HTLC.
 
 - **Mines quantiques et enchères de pièces vulnérables :** Cory Fields a [publié][cf ml landmines] sur la liste de diffusion Bitcoin-Dev ses
   expériences de pensée sur des règles [post-quantiques][topic quantum resistance] pour les sorties legacy, en laissant les mécanismes de
