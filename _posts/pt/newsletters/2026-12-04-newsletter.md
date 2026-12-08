@@ -438,7 +438,7 @@ ajudar a testar candidatos a lançamento._
   separados para cada distribuição Linux. Ela também inclui as duas mudanças do
   Core Lightning descritas na seção de código notável abaixo.
 
-## Alterações importantes de código e documentação
+## Mudanças notáveis em código e documentação
 
 _Mudanças recentes notáveis no [Bitcoin Core][bitcoin core repo], [Core
 Lightning][core lightning repo], [Eclair][eclair repo], [LDK][ldk repo],
