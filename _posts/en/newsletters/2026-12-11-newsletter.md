@@ -83,7 +83,31 @@ answers posted since our last update.*
 {% comment %}<!-- https://bitcoin.stackexchange.com/search?tab=votes&q=created%3a1m..%20is%3aanswer -->{% endcomment %}
 {% assign bse = "https://bitcoin.stackexchange.com/a/" %}
 
-FIXME:bitschmidty
+- [Should a miniscript inheritance policy use a relative or absolute timelock?]({{bse}}131127)
+  LearnBitcoin recommends a relative [timelock][topic timelocks] because
+  spending a UTXO back to the same [descriptor][topic descriptors] restarts
+  its timelock, whereas extending an absolute timelock requires moving all
+  funds to a new descriptor and giving it to each heir. They note that
+  [BIP68][] limits height-based relative timelocks to 65,535 blocks, about
+  455 days, and suggest using the owner's key as the
+  [taproot][topic taproot] internal key so that ordinary spends use the
+  keypath and do not reveal the inheritance script.
+
+- [Shamir seed backup: SLIP39 (Trezor) vs splitting a BIP39 seed into encrypted shares?]({{bse}}131155)
+  LearnBitcoin notes that [SLIP39][] is a standard with independent
+  implementations, and each share includes an identifier, threshold, index,
+  and checksum, so errors are detected before shares are combined. A custom
+  scheme depends on the tool that created it, and plain Shamir secret sharing
+  of [BIP39][] entropy returns a different seed without error when given a
+  wrong share.
+
+- [Is it possible to only accept incoming connections from full nodes?]({{bse}}131062)
+  LearnBitcoin answers that Bitcoin Core has no option to refuse inbound
+  peers by their service bits or user agent, both of which are chosen by the
+  peer. They add that Bitcoin Core by default disconnects any peer that
+  sends it a [bloom filter][topic transaction bloom filtering], so peers
+  with bitcoinj or Breadwallet user agents that stay connected are probably
+  network crawlers.
 
 ## Releases and release candidates
 
@@ -125,3 +149,4 @@ newsletter.  Regular publication will resume on Friday, January 1st.
 [exnode delving]: https://delvingbitcoin.org/t/exnode-a-bitcoin-full-node-in-elixir-otp/3144
 [roundtable delving]: https://delvingbitcoin.org/t/roundtable-a-protocol-for-multisig-coordination-over-public-nostr-relays/3451
 [roundtable repo]: https://github.com/cofund-org/roundtable
+[slip39]: https://github.com/satoshilabs/slips/blob/master/slip-0039.md
