@@ -19,6 +19,24 @@ notable changes to popular Bitcoin infrastructure software.
 
 ## News
 
+- **Draft BIP for canonical descriptors:** Craig Raw [posted][raw canon ml] to
+  the Bitcoin-Dev mailing list a [draft BIP][raw canon bip] defining a
+  canonical form for [output script descriptors][topic descriptors]. The
+  canonical form is a deterministic way of writing a descriptor, so that
+  copies differing only in how they are written produce the same string and
+  the same [BIP380][] checksum. Raw notes that users are routinely asked to
+  compare descriptors to check that a restored wallet matches the original or
+  that each participant in a multisig holds the same wallet. Today, two valid
+  copies of a descriptor can differ in the hardened derivation marker (`h` or
+  `'`), the case of hexadecimal (`deadbeef` or `DEADBEEF`), or the order of
+  the keys in `sortedmulti()` (which does not affect the scripts produced).
+
+  Canonicalization changes only the text and derives no keys. Its rules
+  include writing hardened derivation with `h` and hexadecimal in lowercase,
+  and sorting elements whose order carries no meaning, such as the keys of
+  `sortedmulti()` and `musig()`, by their canonical text. Parsers must
+  continue to accept descriptors in any valid form.
+
 FIXME:bitschmidty
 
 ## Changes to services and client software
@@ -139,6 +157,8 @@ newsletter.  Regular publication will resume on Friday, January 1st.
 {% include snippets/recap-ad.md when="2026-12-15 17:30" %}
 {% include references.md %}
 {% include linkers/issues.md v=2 issues="" %}
+[raw canon ml]: https://groups.google.com/g/bitcoindev/c/RAgajcn-gp4
+[raw canon bip]: https://github.com/craigraw/bips/blob/canonical-descriptor/bip-canonical-descriptor.md
 [ledger 2.6.0]: https://github.com/LedgerHQ/app-bitcoin-new/blob/master/CHANGELOG.md
 [ingala nonces]: https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/11
 [news292 musig2]: /en/newsletters/2024/03/06/#psbts-for-multiple-concurrent-musig2-signing-sessions
