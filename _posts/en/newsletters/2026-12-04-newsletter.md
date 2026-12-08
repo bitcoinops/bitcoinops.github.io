@@ -38,7 +38,7 @@ infrastructure software.
   The statement attributes the higher priority and faster timeline to recent
   events, including "the discoveries referred to by the US government on
   December 2nd." The signers wrote that they are not aware of any concrete
-  attacks and have no non-public information.
+  attacks and have no non-public information. {% assign timestamp="1:59" %}
 
 - **STARK proof of the UTXO set at block 972,500:** l-henri [posted][lh stark]
   to Delving Bitcoin about a 1.6 MB STARK proof of the UTXO set after block
@@ -73,7 +73,7 @@ infrastructure software.
   Towns also [asked][towns stark hash] whether Bitcoin Core should output a
   merklized hash of the UTXO set, which l-henri [replied][lh stark hash] would
   allow per-coin inclusion and exclusion proofs and checking a snapshot in
-  chunks.
+  chunks. {% assign timestamp="21:46" %}
 
 - **Census of exposed outputs:** duncan0k [posted][exposed del] to Delving
   Bitcoin a census of the UTXO set at block 975,019 that counts the value held
@@ -101,7 +101,7 @@ infrastructure software.
   `EXPOSED_AT_REST` classification expressed in BIP362. He also stated that the
   count of uncounted outputs does not match the draft's `EXPOSED_ON_SPEND`
   classifications, since some uncounted outputs are classified as
-  `UNDETERMINED`.
+  `UNDETERMINED`. {% assign timestamp="52:26" %}
 
 - **Linking addresses to nodes through wallet rebroadcast:** Abubakar Sadiq
   Ismail [posted][ismail rebroadcast] to Delving Bitcoin about an attack,
@@ -143,7 +143,7 @@ infrastructure software.
   arguing that rebroadcasting received transactions helps them confirm and
   that [CPFP][topic cpfp] fee bumping requires the parent to be in the node's
   mempool. Chow suggested instead having nodes also rebroadcast transactions
-  unrelated to their wallets (see [Newsletter #148][news148 rebroadcast]).
+  unrelated to their wallets (see [Newsletter #148][news148 rebroadcast]). {% assign timestamp="34:47" %}
 
 ## Changing consensus
 
@@ -178,7 +178,7 @@ Bitcoin's consensus rules._
   passes the rule for any previous block that node has accepted, as long as the
   two clocks agree. Bitcoin Core's block template is also already stricter: a
   retarget block's minimum time is the previous block's time minus 600 seconds,
-  the [BIP94][] value.
+  the [BIP94][] value. {% assign timestamp="1:00:30" %}
 
 - **Tapleaf 0xc2 and the Great Script Restoration:** Julian Moik and Rusty
   Russell [posted][ju ml gsr] to the Bitcoin-Dev mailing list an overview of
@@ -224,7 +224,7 @@ Bitcoin's consensus rules._
   `OP_MULTI`, which would make the next opcode take a variable number of
   stack items. A script could add up input amounts without a loop, and
   without an `OP_VAULT`-style deferred check. This overview
-  leaves that opcode as an open question.
+  leaves that opcode as an open question. {% assign timestamp="1:04:40" %}
 
 - **LN-Symmetry channel on signet:** AaronZhang [posted][az delving eltoo] to
   Delving Bitcoin a third run of the same toy Alice/Bob/Carol
@@ -237,7 +237,7 @@ Bitcoin's consensus rules._
   old state on purpose, and a newer update replaced it, skipping the state in
   between. Because `OP_TEMPLATEHASH` puts the transaction's template hash on the
   stack, CSFS can check a signature over it without the witness providing the
-  hash. He noted that this is just a toy channel: one key and no HTLCs.
+  hash. He noted that this is just a toy channel: one key and no HTLCs. {% assign timestamp="1:08:20" %}
 
 - **Quantum landmines and vulnerable-coin auctions:** Cory Fields [posted][cf ml
   landmines] to the Bitcoin-Dev mailing list about his thought experiments for
@@ -259,7 +259,7 @@ Bitcoin's consensus rules._
   [answered][ph ml landmines] that an auction without the owner's consent has
   confiscated the coins. Phlebas wrote that Fields's approach is preferable to
   [Hourglass][news395 hourglass] but adds needless complexity and can force
-  owners of legacy coins to reveal themselves.
+  owners of legacy coins to reveal themselves. {% assign timestamp="1:10:08" %}
 
 - **Post-quantum recovery framework:** Tadge Dryja [posted][td delving recovery]
   to Delving Bitcoin a framework for consensus changes that add spending
@@ -286,7 +286,7 @@ Bitcoin's consensus rules._
   headline, he counted 6,942,209 BTC, 34.5% of the 20,109,207 BTC unspent,
   in 47,351,492 outputs whose key or script is already onchain. He counted
   P2TR separately: the output key is onchain, while the internal key or
-  script tree is not until a scriptpath spend.
+  script tree is not until a scriptpath spend. {% assign timestamp="1:16:13" %}
 
 - **SHRINCS security analysis:** Mikhail Kudinov [posted][mk ml shrincs] to the
   Bitcoin-Dev mailing list, on the thread that carried the SHRINCS draft (see
@@ -304,7 +304,7 @@ Bitcoin's consensus rules._
   to 2^59.2 hash calculations. Those figures rest on three unproven assumptions,
   and he wrote that the drafts have not had enough outside review. Kev is
   writing a machine-checked version of the proof, [Security-Analysis #1][shrincs
-  lean].
+  lean]. {% assign timestamp="1:21:50" %}
 
 - **Post-quantum signatures on the stack:** Conduition [posted][c delving stack]
   to Delving Bitcoin about the 520-byte stack element limit and post-quantum
@@ -327,7 +327,7 @@ Bitcoin's consensus rules._
   consensus, wallets, and workflow as little as possible, from a later
   migration. For that initial phase he called chunking silly and opcode
   blacklisting enough, because realistic policies do not need to duplicate,
-  hash, or equality-check signatures.
+  hash, or equality-check signatures. {% assign timestamp="1:24:31" %}
 
 - **NAEST for watch-only wallets and stealth addresses:** nazirk [posted][nz
   delving naest] to Delving Bitcoin an introduction to NAEST, a way of running
@@ -367,7 +367,7 @@ Bitcoin's consensus rules._
   SHRINCS stateless signature. nazirk [agreed][nz delving naest reply] that
   NAEST's watch-only and stealth features do not carry over to SHRINCS's
   stateful signature, and wrote that a mature NAEST would warrant its own
-  proposal.
+  proposal. {% assign timestamp="43:08" %}
 
 ## Releases and release candidates
 
@@ -391,7 +391,7 @@ release candidates._
   tcp-raw for [responsible disclosures][topic responsible disclosures] and
   strongly recommend upgrading because malicious nodes could exploit some of the
   fixed bugs. See the release notes for [0.14.7][eclair 0.14.7 notes] and
-  [0.14.8][eclair 0.14.8 notes] for details.
+  [0.14.8][eclair 0.14.8 notes] for details. {% assign timestamp="1:30:14" %}
 
 - [Core Lightning 26.12rc3][] is the latest release candidate for the next major
   version of this popular LN node implementation, following the candidate
@@ -399,7 +399,7 @@ release candidates._
   the project publishes one static, [reproducibly built][topic reproducible
   builds] binary per architecture instead of separate binaries for each Linux
   distribution. It also includes the two Core Lightning changes described in the
-  notable code section below.
+  notable code section below. {% assign timestamp="1:32:17" %}
 
 ## Notable code and documentation changes
 
@@ -424,7 +424,7 @@ repo], and [BINANAs][binana repo]._
   returns an error instead of stopping the node. If a later step fails, Bitcoin
   Core restores the backup automatically. An earlier migration bug could delete
   the wallet directory when a migration failed (see [Newsletter #387][news387
-  migration]).
+  migration]). {% assign timestamp="1:33:09" %}
 
 - [Bitcoin Core #36895][] reduces the memory used by transaction
   [witnesses][topic segwit] by storing each witness stack as a single serialized
@@ -437,7 +437,7 @@ repo], and [BINANAs][binana repo]._
   unit. This lets the mempool hold more transactions within its `-maxmempool`
   limit. Accessing an individual element now requires parsing the witness from
   its start, and the author reports worst-case blocks taking 50 to 70 ms longer
-  to validate.
+  to validate. {% assign timestamp="1:35:44" %}
 
 - [Core Lightning #9684][] fixes a bug where nodes with more than two eligible
   [peer storage][topic peer storage] peers stopped updating the channel backups
@@ -450,7 +450,7 @@ repo], and [BINANAs][binana repo]._
   these updates were never sent. Each peer's backup was therefore only as recent
   as that peer's last connection, and channels opened since then were missing
   from it. Core Lightning now selects two of the eligible peers at random. The
-  bug affected releases since 25.05.
+  bug affected releases since 25.05. {% assign timestamp="1:37:45" %}
 
 - [Core Lightning #9380][] adds two RPCs that give the `askrene` pathfinding
   plugin (see [Newsletter #316][news316 askrene]) information about channel
@@ -461,7 +461,7 @@ repo], and [BINANAs][binana repo]._
   The second RPC, `askrene-constrain-channel`, sets hard bounds that are never
   relaxed. `xpay` now reports observations automatically, and
   `askrene-inform-channel` is deprecated. This extends the use of successful
-  payments described in [Newsletter #418][news418 impressions].
+  payments described in [Newsletter #418][news418 impressions]. {% assign timestamp="1:39:52" %}
 
 - [Eclair #3438][] and [#3444][eclair #3444] fix two [splicing][topic splicing]
   bugs that a malicious channel peer could exploit. The first fixes the handling
@@ -479,7 +479,7 @@ repo], and [BINANAs][binana repo]._
   once that transaction confirmed, but Eclair deleted its HTLC data on
   confirmation. It needs that data to claim HTLC outputs when [penalizing][topic
   ln-penalty] a revoked commitment. Eclair now deletes only the HTLC data of
-  commitments that predate the funding transaction that the splice spends.
+  commitments that predate the funding transaction that the splice spends. {% assign timestamp="1:42:08" %}
 
 - [LDK #5741][] fixes another case where a forwarding node could lose funds when
   restarting with an older `ChannelManager` state than its `ChannelMonitor` (see
@@ -493,7 +493,7 @@ repo], and [BINANAs][binana repo]._
   peer could then claim them onchain after LDK had refunded the upstream peer.
   For payments the node sent itself, LDK could report a failure, which could
   prompt a retry that pays twice. LDK now leaves HTLCs known to the monitor for
-  the monitor to resolve.
+  the monitor to resolve. {% assign timestamp="1:46:50" %}
 
 - [LDK #5745][] fixes a bug where a one-block reorg could make LDK stop
   rebroadcasting and [fee bumping][topic rbf] two kinds of onchain transactions.
@@ -506,7 +506,7 @@ repo], and [BINANAs][binana repo]._
   claim using a [preimage][topic htlc] learned after the commitment confirmed,
   which spends a commitment output. A reorg of only the tip block could then
   make LDK drop either transaction even though the output it spends remained
-  confirmed. LDK now tags both with the height where that output confirmed.
+  confirmed. LDK now tags both with the height where that output confirmed. {% assign timestamp="1:49:13" %}
 
 - [LDK #5731][] fixes a bug where an `update_fee` message from the channel
   opener could make LDK forget the feerate of a fee update already included in a
@@ -519,7 +519,7 @@ repo], and [BINANAs][binana repo]._
   non-[anchor][topic anchor outputs] channels, a malicious opener could also use
   the mismatch to push LDK's exposure to [trimmed HTLCs][topic trimmed htlc]
   past its configured limit (see [Newsletter #162][news162 dust]). LDK now
-  tracks announced and committed fee updates separately.
+  tracks announced and committed fee updates separately. {% assign timestamp="1:51:21" %}
 
 - [LND #11422][] stops LND from opening or accepting new channels that use the
   static remote key commitment format (see [Newsletter #67][news67 static remote
@@ -532,7 +532,7 @@ repo], and [BINANAs][binana repo]._
   0.2.8, cannot open new channels with an LND node that includes this change.
   LND previously stopped opening new legacy channels (see
   [Newsletter #425][news425 lnd legacy]), and Eclair removed support for both
-  formats last year (see [Newsletter #378][news378 eclair legacy]).
+  formats last year (see [Newsletter #378][news378 eclair legacy]). {% assign timestamp="1:53:14" %}
 
 - [LND #11632][] implements the text rules added to [BOLT1][] by
   [BOLTs #1341][], which prohibit control characters, format characters, and a
@@ -544,7 +544,7 @@ repo], and [BINANAs][binana repo]._
   newline descriptions, and it fails to start if the configured node alias
   breaks the rules. The PR also limits a cache of premature gossip messages by
   size rather than message count, since any connected peer could previously fill
-  it with hundreds of megabytes.
+  it with hundreds of megabytes. {% assign timestamp="1:55:32" %}
 
 - [BTCPay Server #7874][] fixes a bug that could allow a pull payment to be paid
   twice over Lightning (see [Newsletter #207][news207 pull] for Lightning pull
@@ -554,7 +554,7 @@ repo], and [BINANAs][binana repo]._
   its proof, the payout could be canceled even though it had been paid.
   Canceling a payout releases its amount back to the pull payment, where the
   receiver could claim it again. BTCPay Server now leaves such payouts in
-  progress for the merchant to resolve.
+  progress for the merchant to resolve. {% assign timestamp="1:57:32" %}
 
 {% include snippets/recap-ad.md when="2026-12-08 17:30" %}
 {% include references.md %}
