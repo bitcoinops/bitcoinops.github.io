@@ -26,7 +26,51 @@ FIXME:bitschmidty
 *In this monthly feature, we highlight interesting updates to Bitcoin
 wallets and services.*
 
-FIXME:bitschmidty
+- **Ledger Bitcoin app 2.6.0 adds BIP322 message signing:** Version
+  [2.6.0][ledger 2.6.0] of the Ledger Bitcoin app adds support for
+  [BIP322][topic generic signmessage] generic signed messages, including for
+  [proof of reserves][topic proof of reserves]. It also
+  [changes][ingala nonces] its [MuSig2][topic musig] signing sessions (see
+  [Newsletter #292][news292 musig2]) so that nonces can be generated before
+  the transaction is known.
+
+- **Passport Core firmware 2.4.0 adds miniscript support:**
+  [Version 2.4.0][passport 2.4.0] of the firmware for the Passport Core
+  hardware signing device adds support for registering native segwit
+  [miniscript][topic miniscript] wallet policies, including those used by
+  Liana, with each spending path shown in plain language for review. It also
+  adds [BIP322][topic generic signmessage] message signing for
+  [taproot][topic taproot] addresses.
+
+- **Sparrow 2.5.7 adds testnet5 support:** [Sparrow 2.5.7][sparrow 2.5.7]
+  adds support for [testnet5][topic testnet] and additional checks for
+  [PSBTs][topic psbt] with [silent payment][topic silent payments] outputs,
+  such as refusing them when an input spends a segwit version 2 or higher
+  output and always applying `SIGHASH_ALL` to their inputs.
+
+- **Floresta 0.10.0 adds SwiftSync:** [Floresta v0.10.0][floresta v0.10.0]
+  adds [SwiftSync][topic swiftsync] with [Utreexo][topic utreexo]
+  accumulator construction (see [Newsletter #423][news423 swiftsync]), which
+  reduces the data downloaded during initial synchronization when a hints
+  file is available. The release also adds support for connecting to onion
+  addresses, enables JSON-RPC authentication by default, and adds validation
+  checks including enforcement of BIP68 [relative timelocks][topic timelocks].
+
+- **Exnode announced:** Bruno Garcia [announced][exnode delving] exnode, an
+  experimental Bitcoin full node written in Elixir and built against
+  libbitcoinkernel from Bitcoin Core v32.1. Garcia described it as mostly
+  AI-generated and not production-ready, with the aim of experimenting with
+  and validating architectural decisions.
+
+- **RoundTable multisig coordination protocol announced:**
+  [RoundTable][roundtable delving] is a protocol for setting up and signing
+  with multisig wallets over Nostr relays without a coordinator server. Each
+  member's wallet rebuilds every spend from its own view of the chain before
+  signing. The [reference implementation][roundtable repo], a research
+  preview for test funds, supports P2WSH, [MuSig2][topic musig], and
+  [FROST][topic threshold signature] wallets. For MuSig2 and FROST, members
+  publish nonces in advance so that signers need not be online together, a
+  mechanism the announcement says needs more review.
 
 ## Selected Q&A from Bitcoin Stack Exchange
 
@@ -71,3 +115,13 @@ newsletter.  Regular publication will resume on Friday, January 1st.
 {% include snippets/recap-ad.md when="2026-12-15 17:30" %}
 {% include references.md %}
 {% include linkers/issues.md v=2 issues="" %}
+[ledger 2.6.0]: https://github.com/LedgerHQ/app-bitcoin-new/blob/master/CHANGELOG.md
+[ingala nonces]: https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/11
+[news292 musig2]: /en/newsletters/2024/03/06/#psbts-for-multiple-concurrent-musig2-signing-sessions
+[passport 2.4.0]: https://github.com/Foundation-Devices/passport2/releases/tag/v2.4.0
+[sparrow 2.5.7]: https://github.com/sparrowwallet/sparrow/releases/tag/2.5.7
+[floresta v0.10.0]: https://github.com/getfloresta/Floresta/releases/tag/v0.10.0
+[news423 swiftsync]: /en/newsletters/2026/09/18/#improvements-in-utreexo-initial-block-download
+[exnode delving]: https://delvingbitcoin.org/t/exnode-a-bitcoin-full-node-in-elixir-otp/3144
+[roundtable delving]: https://delvingbitcoin.org/t/roundtable-a-protocol-for-multisig-coordination-over-public-nostr-relays/3451
+[roundtable repo]: https://github.com/cofund-org/roundtable
