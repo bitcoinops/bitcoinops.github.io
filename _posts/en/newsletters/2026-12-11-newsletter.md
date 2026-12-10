@@ -37,6 +37,19 @@ notable changes to popular Bitcoin infrastructure software.
   `sortedmulti()` and `musig()`, by their canonical text. Parsers must
   continue to accept descriptors in any valid form.
 
+- **Draft BIP for signing device messages:** Pyth [posted][pyth sme ml] to the
+  Bitcoin-Dev mailing list a [draft BIP][pyth sme bip] based on an earlier
+  proposal for QR signing payloads (see [Newsletter #408][news408 qr]). It
+  defines a binary encoding for the messages exchanged between a wallet
+  coordinator and a hardware signing device when retrieving xpubs,
+  registering a [descriptor][topic descriptors], verifying addresses, and
+  signing [PSBTs][topic psbt]. According to Pyth, existing formats do not
+  cover [miniscript][topic miniscript], [BIP388][] wallet policies,
+  [MuSig2][topic musig], or [silent payments][topic silent payments]. The
+  encoding is no longer specific to QR codes and can be used over any
+  transport, such as USB or NFC. The draft has been assigned BIP377, and Pyth
+  is seeking feedback and review.
+
 FIXME:bitschmidty
 
 ## Changes to services and client software
@@ -159,6 +172,9 @@ newsletter.  Regular publication will resume on Friday, January 1st.
 {% include linkers/issues.md v=2 issues="" %}
 [raw canon ml]: https://groups.google.com/g/bitcoindev/c/RAgajcn-gp4
 [raw canon bip]: https://github.com/craigraw/bips/blob/canonical-descriptor/bip-canonical-descriptor.md
+[pyth sme ml]: https://groups.google.com/g/bitcoindev/c/gmHOr6JRJyU
+[pyth sme bip]: https://github.com/bitcoin/bips/pull/2353
+[news408 qr]: /en/newsletters/2026/06/05/#discussion-of-qr-signing-payloads-for-miniscript-wallets
 [ledger 2.6.0]: https://github.com/LedgerHQ/app-bitcoin-new/blob/master/CHANGELOG.md
 [ingala nonces]: https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/11
 [news292 musig2]: /en/newsletters/2024/03/06/#psbts-for-multiple-concurrent-musig2-signing-sessions
