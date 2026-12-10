@@ -50,6 +50,28 @@ notable changes to popular Bitcoin infrastructure software.
   transport, such as USB or NFC. The draft has been assigned BIP377, and Pyth
   is seeking feedback and review.
 
+- **Draft BIP for a local mining protocol:** mutatrum [posted][loc stratum del]
+  to Delving Bitcoin a proposal for a local mining protocol, called Stratum
+  Local, to mine directly through the Bitcoin Core mining IPC interface (see
+  [Newsletter #310][news310 ipc]) over a local area network (LAN). The proposal
+  comes with a [draft BIP][loc stratum draft git], which does not require a
+  consensus change, a [reference implementation][loc stratum ref git], and
+  clients for [Bitaxe][loc stratum bitaxe git] and [Avalon][loc stratum ava git]
+  miners, the latter experimental and untested on hardware.
+
+  According to the author, while every available mining protocol solves a
+  different problem, running a home miner over a LAN is still an open issue.
+  [Stratum v2][topic pooled mining], being built to work with untrusted links,
+  requires a Noise handshake to establish miner-to-pool sessions, which the
+  author argued is unnecessary when a miner connects to its own node.
+
+  The proposed setup requires running a small binary, called `sl-server`, which
+  connects to the Bitcoin Core mining IPC and listens for miners on TCP port
+  3332 (cleartext) or 4332 (TLS). The Stratum Local server decides the
+  boundaries within which a miner may operate. The Bitcoin Core node, on the
+  other hand, sets the parameters to follow: chain tip, mempool transaction
+  selection, total block reward, and reserved coinbase weight.
+
 FIXME:bitschmidty
 
 ## Changes to services and client software
@@ -186,3 +208,9 @@ newsletter.  Regular publication will resume on Friday, January 1st.
 [roundtable delving]: https://delvingbitcoin.org/t/roundtable-a-protocol-for-multisig-coordination-over-public-nostr-relays/3451
 [roundtable repo]: https://github.com/cofund-org/roundtable
 [slip39]: https://github.com/satoshilabs/slips/blob/master/slip-0039.md
+[loc stratum del]: https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146
+[news310 ipc]: /en/newsletters/2024/07/05/#bitcoin-core-30200
+[loc stratum draft git]: https://git.mutatrum.com/mutatrum/stratum-local/src/branch/master/spec/bip-stratum-local.md
+[loc stratum ref git]: https://git.mutatrum.com/mutatrum/stratum-local
+[loc stratum bitaxe git]: https://github.com/mutatrum/ESP-Miner/tree/stratum-local
+[loc stratum ava git]: https://github.com/mutatrum/canaan_sdk_for_linux/tree/stratum-local
