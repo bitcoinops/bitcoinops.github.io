@@ -60,7 +60,7 @@ implémenter la prise en charge de l'envoi vers bech32---la capacité de payer d
 d'implémenter segwit][bech32 series] vous-même, mais permet aux personnes que vous payez d'accéder à l'ensemble des multiples avantages de
 segwit.*
 
-{% include specials/bech32/02-stats.md %}
+{% include specials/bech32/fr/02-stats.md %}
 
 ## Questions et réponses sélectionnées de Bitcoin Stack Exchange
 
@@ -151,5 +151,5 @@ mettons en lumière certaines des questions et réponses les mieux votées publi
 [sqcrypto announced]: https://twitter.com/jack/status/1108487911802966017
 [taproot]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-January/015614.html
 [v2 transport]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-March/016806.html
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #10]: /fr/newsletters/2018/08/28/#pr-ouverte-pour-le-support-initial-de-bip151

@@ -656,10 +656,10 @@ rendent chacun le système meilleur sans le casser pour ceux qui sont déjà sat
 [anchor outputs]: /en/newsletters/2019/10/30/#ln-simplified-commitments
 [bech32 analysis]: /en/newsletters/2019/12/18/#analysis-of-bech32-error-detection
 [bech32 malleability issue]: https://github.com/sipa/bech32/issues/51
-[bech32 sending support]: /en/bech32-sending-support/
+[bech32 sending support]: /fr/bech32-sending-support/
 [bitcoin core 0.18]: /en/newsletters/2019/05/07/#bitcoin-core-0-18-0-released
 [bitcoin core 0.19]: /en/newsletters/2019/11/27/#bitcoin-core-0-19-released
-[brd]: /en/newsletters/2019/08/07/#bech32-sending-support
+[brd]: /fr/bech32-sending-support/#brd-field-report
 [breaking bitcoin]: /en/newsletters/2019/06/19/#breaking-bitcoin
 [btcpayserver.vault]: https://github.com/btcpayserver/BTCPayServer.Vault
 [btse]: /en/btse-exchange-operation/
