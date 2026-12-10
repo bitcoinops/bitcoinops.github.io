@@ -19,6 +19,81 @@ notable changes to popular Bitcoin infrastructure software.
 
 ## News
 
+- **Design for a Bitcoin cryptography upgrade:** Antoine Poinsot
+  [posted][ap crypto] to Delving Bitcoin a high-level design for a new output
+  type from a group of ten developers who intend to produce draft BIPs with
+  code. The post follows last week's statement from developers prioritizing
+  [post-quantum][topic quantum resistance] signatures (see
+  [Newsletter #434][news434 statement]), but the immediate concern is not
+  quantum computers. Anthropic and OpenAI [claimed][ai statement] that, while
+  testing unreleased AI models, their researchers had found weaknesses in the
+  mathematics underlying some widely used cryptography. They have not
+  published details and said the weaknesses are not an immediate threat to
+  the public. Poinsot wrote that confidence in the security of secp256k1
+  appears to be eroding and that the design is consistent with the actions
+  of [Google][chrome p256] and [Microsoft][edge p256], which each plan to
+  stop trusting certificate authority keys that use P-256, a different
+  256-bit curve, by March 15, 2027.
+
+  The output type commits to the root of a merkle tree of
+  [tapscript][topic tapscript]-like scripts, as in [BIP360][]
+  pay-to-merkle-root (P2MR), and has two leaf versions. The design calls
+  them post-quantum cryptography (PQC) leaves and elliptic curve cryptography
+  (ECC) leaves. PQC leaves require a signature from SHRINCS (see
+  [Newsletter #421][news421 shrincs]), a hash-based scheme designed to rely
+  only on the security of SHA256, either alone or together with a signature
+  for the NIST curve P-521. ECC leaves verify P-521 signatures without
+  SHRINCS, which preserves small signatures and [BIP32][topic bip32]-style
+  public key derivation for as long as elliptic curves remain secure.
+
+  As first posted, the design made no use of secp256k1. Early replies
+  objected, with James O'Beirne [saying][jo secp] that many users would be
+  wary of migrating without it. In response, Poinsot
+  [added][ap crypto update] options to both leaf versions that require a
+  secp256k1 signature in addition to the P-521 signature. There is still no
+  secp256k1-only spending path because the design aims to offer ways to
+  migrate away from secp256k1, and a path that relies on it alone would run
+  counter to that goal. Kevin Loaec and others [continued][kl alone] to ask
+  for one.
+
+  ECC leaves may be disabled by a later soft fork if the funds they secure
+  are at imminent risk of theft, so wallets must give every output a SHRINCS
+  spending path. A tripwire (see [Newsletter #412][news412 tripwire]) would
+  write that expectation into consensus by disabling ECC leaves once anyone
+  produces a signature for a P-521 nothing-up-my-sleeve (NUMS) point, a
+  public key generated so that nobody knows its private key. The split into
+  leaf versions follows a [post][pw leaves] by Pieter Wuille a day earlier
+  arguing that ECC disabling is much easier to reason about when it applies
+  to whole leaves than to individual opcodes.
+
+  Many replies objected to the mandatory tripwire, which Brandon Black
+  [said][bb tripwire] was reason enough not to migrate. Wuille
+  [argued][pw tripwire] in a separate thread that the tripwire exists so
+  that a later soft fork disabling P-521 is expected and not confiscatory.
+  Wuille added that this leaves SHA256 as the design's only long-term
+  cryptographic assumption and that an opt-in tripwire would not be adopted
+  widely enough to preserve that property. Salvatore Ingala
+  [suggested][si optin] an opt-in tripwire that wallets adopt by default,
+  since opting in would cost users nothing extra. Shinobi
+  [objected][sh consensus] that consensus rules have never been used to keep
+  users from creating insecure scripts, to which Wuille
+  [responded][pw scale] that such scripts threaten the whole ecosystem when
+  adopted at scale.
+
+  Other replies questioned whether to change consensus before a break is
+  demonstrated, the choice of a NIST curve, and the verification cost of
+  P-521, which Greg Sanders [estimated][gs p521 cost] from very early numbers
+  at 3.6 times that of secp256k1 per byte. Ava Chow [doubted][chow shrincs]
+  that a wallet restored from a backup could safely use SHRINCS's stateful
+  signatures, which would leave self-custody users with stateless signatures
+  about ten times larger. Among the alternatives offered, Jesse Posner
+  [suggested][jp minimal] a first soft fork with only P2MR and SHRINCS,
+  benthecarman [suggested][btc opcodes] a separate opcode for each signature
+  scheme plus an opt-in tripwire opcode (later [detailed][ec opcodes] by
+  Erick Cestari), and Maxim Orlovsky [proposed][mo simple] keeping secp256k1
+  and adding opcodes for SHRINCS and the decaf448 curve with no tripwire.
+  Discussion was ongoing at the time of writing.
+
 - **Draft BIP for canonical descriptors:** Craig Raw [posted][raw canon ml] to
   the Bitcoin-Dev mailing list a [draft BIP][raw canon bip] defining a
   canonical form for [output script descriptors][topic descriptors]. The
@@ -71,8 +146,6 @@ notable changes to popular Bitcoin infrastructure software.
   boundaries within which a miner may operate. The Bitcoin Core node, on the
   other hand, sets the parameters to follow: chain tip, mempool transaction
   selection, total block reward, and reserved coinbase weight.
-
-FIXME:bitschmidty
 
 ## Changes to services and client software
 
@@ -192,6 +265,28 @@ newsletter.  Regular publication will resume on Friday, January 1st.
 {% include snippets/recap-ad.md when="2026-12-15 17:30" %}
 {% include references.md %}
 {% include linkers/issues.md v=2 issues="" %}
+[ap crypto]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+[news434 statement]: /en/newsletters/2026/12/04/#joint-statement-on-post-quantum-signature-prioritization
+[ai statement]: https://www.anthropic.com/news/joint-statement-cryptography
+[chrome p256]: https://blog.google/security/keeping-https-connections-safe-in-chrome/
+[edge p256]: https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
+[news421 shrincs]: /en/newsletters/2026/09/04/#shrincs-draft-bip
+[jo secp]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/6
+[ap crypto update]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65
+[kl alone]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/73
+[news412 tripwire]: /en/newsletters/2026/07/03/#triggering-ec-disabling-with-a-nums-point-spend-or-hashrate-majority
+[pw leaves]: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288
+[bb tripwire]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/62
+[pw tripwire]: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485
+[si optin]: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/2
+[sh consensus]: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/5
+[pw scale]: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/9
+[gs p521 cost]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/98
+[chow shrincs]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/113
+[jp minimal]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/104
+[btc opcodes]: https://x.com/benthecarman/status/2130578719576351058
+[ec opcodes]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
+[mo simple]: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459
 [raw canon ml]: https://groups.google.com/g/bitcoindev/c/RAgajcn-gp4
 [raw canon bip]: https://github.com/craigraw/bips/blob/canonical-descriptor/bip-canonical-descriptor.md
 [pyth sme ml]: https://groups.google.com/g/bitcoindev/c/gmHOr6JRJyU
