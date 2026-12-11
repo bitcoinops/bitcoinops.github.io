@@ -143,7 +143,29 @@ FIXME
 
 {:#nosoftfork}
 
-- **Argo, BLISK, PIPEs v2, and Binohash:** FIXME
+- **Argo, BLISK, PIPEs v2, and Binohash:** Four proposals early in the year
+  described ways to enforce richer spending conditions under existing
+  consensus rules. Following last year's [garbled locks][yir25 garbled], Liam
+  Eagen and Ying Tong Lai [published][news390 argo] Argo, a garbling technique
+  over arithmetic circuits that they say enables over 1,000 times more
+  efficient garbled SNARK verifiers for [BitVM][topic acc]-style contracts,
+  although constructing those verifiers is left to later work. Oleksandr
+  Kurbatov [introduced][news392 blisk] BLISK, which compiles an AND/OR
+  authorization policy into one public key, using [MuSig2][topic musig] for
+  AND gates and Diffie-Hellman key exchange for OR gates. A spend needs a
+  single [schnorr signature][topic schnorr signatures], and only the signers
+  see the policy. Misha Komarov [described][news393 pipes] PIPEs v2, which
+  uses witness encryption to release a private key only when a condition is
+  met, such as the existence of a valid zero-knowledge proof. The key comes
+  from a distributed setup designed to keep it secret if any participant is
+  honest. Komarov called the result a binary [covenant][topic covenants]
+  because it controls whether an output can be spent but not how, and
+  [estimated][pipes cost] about $100 to $200 of rented computation per use.
+  Robin Linus [presented][news396 binohash] Binohash, a hash function for
+  Bitcoin Script with about 84 bits of collision resistance. It combines
+  proof-of-work signature grinding with the `FindAndDelete` behavior of legacy
+  `OP_CHECKMULTISIG` and, according to the paper, enables limited transaction
+  introspection.
 
 <div markdown="1" class="callout" id="silentpayments">
 
@@ -486,4 +508,10 @@ Friday publication schedule on January 1st.*
 [yirs 2023]: /en/newsletters/2023/12/20/
 [yirs 2024]: /en/newsletters/2024/12/20/
 [yirs 2025]: /en/newsletters/2025/12/19/
+[yir25 garbled]: /en/newsletters/2025/12/19/#garbledlocks
+[news390 argo]: /en/newsletters/2026/01/30/#argo-a-garbled-circuits-scheme-with-more-efficient-off-chain-computation
+[news392 blisk]: /en/newsletters/2026/02/13/#blisk-boolean-circuit-logic-integrated-into-the-single-key
+[news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
+[pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
+[news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
 [newsletters]: /en/newsletters/
