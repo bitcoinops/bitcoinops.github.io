@@ -217,6 +217,12 @@ optech_mentions:
   - title: "NAEST: FAEST-based signatures with viewing keys and stealth addresses"
     url: /en/newsletters/2026/12/04/#naest-for-watch-only-wallets-and-stealth-addresses
 
+  - title: "Design for a Bitcoin cryptography upgrade"
+    url: /en/newsletters/2026/12/11/#design-for-a-bitcoin-cryptography-upgrade
+
+  - title: "BIPs #2388 reverts BIP360 rule that let anyone spend single-leaf P2MR outputs"
+    url: /en/newsletters/2026/12/11/#bips-2388
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Taproot
