@@ -231,6 +231,9 @@ optech_mentions:
   - title: "Bitcoin Core #29278 adds -maxfeerate to cap wallet transaction feerates, including fee bumps"
     url: /en/newsletters/2026/10/02/#bitcoin-core-29278
 
+  - title: "Bitcoin Core #35433 deprecates the `replaceable` argument of wallet and raw transaction RPCs"
+    url: /en/newsletters/2026/12/11/#bitcoin-core-35433
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Transaction pinning

@@ -45,6 +45,9 @@ optech_mentions:
   - title: "Proposal to use the SwiftSync hints file to speed up Utreexo IBD"
     url: /en/newsletters/2026/09/18/#improvements-in-utreexo-initial-block-download
 
+  - title: "Floresta 0.10.0 adds SwiftSync with Utreexo accumulator construction"
+    url: /en/newsletters/2026/12/11/#floresta-0-10-0-adds-swiftsync
+
 ## Optional.  Same format as "primary_sources" above
 # see_also:
 #   - title:

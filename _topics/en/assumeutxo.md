@@ -85,6 +85,9 @@ optech_mentions:
   - title: "STARK proof of the UTXO set built on Bitcoin Core's height 935,000 assumeUTXO snapshot"
     url: /en/newsletters/2026/12/04/#stark-proof-of-the-utxo-set-at-block-972-500
 
+  - title: "Bitcoin Core #36948 fixes an index bug that could stop pruned nodes using assumeUTXO"
+    url: /en/newsletters/2026/12/11/#bitcoin-core-36948
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: "Bitcoin Core issue #15605: AssumeUTXO discussion"

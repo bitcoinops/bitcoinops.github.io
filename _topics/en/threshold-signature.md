@@ -67,6 +67,9 @@ optech_mentions:
   - title: "Frostsnap signing devices support k-of-n threshold signing"
     url: /en/newsletters/2025/07/18/#frost-signing-device-available
 
+  - title: "BIPs #2070 adds BIP445 specifying FROST signing for BIP340 schnorr signatures"
+    url: /en/newsletters/2026/12/11/#bips-2070
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Scriptless multisignature

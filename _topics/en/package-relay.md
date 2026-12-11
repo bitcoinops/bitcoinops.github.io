@@ -143,6 +143,9 @@ optech_mentions:
   - title: "Bitcoin Core #33892 allows 1p1c parents with a feerate lower than the `-minrelaytxfee`"
     url: /en/newsletters/2026/01/02/#bitcoin-core-33892
 
+  - title: "Bitcoin Core #36506 and #36328 fix cases where 1p1c relay could stop propagating a CPFP fee bump"
+    url: /en/newsletters/2026/12/11/#bitcoin-core-36506
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: CPFP fee bumping

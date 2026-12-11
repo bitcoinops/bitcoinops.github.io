@@ -115,6 +115,12 @@ optech_mentions:
   - title: "Why does a policy that is valid with rust-miniscript throw a compile error on the sipa site?"
     url: /en/newsletters/2026/11/27/#why-does-a-policy-that-is-valid-with-rust-miniscript-throw-a-compile-error-on-the-sipa-site
 
+  - title: "Draft BIP377 for signing device messages"
+    url: /en/newsletters/2026/12/11/#draft-bip-for-signing-device-messages
+
+  - title: "Passport Core firmware 2.4.0 adds miniscript support"
+    url: /en/newsletters/2026/12/11/#passport-core-firmware-2-4-0-adds-miniscript-support
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: "Miniscript: streamlined Bitcoin scripting"
