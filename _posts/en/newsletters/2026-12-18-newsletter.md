@@ -301,7 +301,118 @@ FIXME
 
 ## Summary 2026: Bitcoin Optech
 
-FIXME:bitschmidty
+{% comment %}<!-- Numbers as of 2026-12-17: newsletters through #435, podcast
+episodes through the #435 recap.  Words count the 50 weekly newsletters only,
+not this file, as in 2025.
+
+wc -w of _posts/en/newsletters/2026-* without this file (1 book page = 350
+words, rounded to the nearest 25 pages)
+ls _posts/{cs,fr,ja,pt,zh}/newsletters/2026-* | wc -l
+podcast hours: sum itunes:duration for 2026 items in
+  https://anchor.fm/s/d9918154/podcast/rss
+transcript words: wc -w of the Transcription sections in
+  _posts/en/podcast/2026-*
+guests: the "joined by" line of each _posts/en/podcast/2026-* page
+-->{% endcomment %}
+
+In Optech's ninth year, we published 50 weekly [newsletters][] and this
+Year-in-Review special. Altogether, Optech published over 105,000 English words
+about Bitcoin software research and development this year, the rough equivalent
+of a 300-page book.
+
+Each newsletter was translated into Chinese, French, and Japanese, with other
+languages also receiving translations, for a total of over 170 translations in
+2026.
+
+In addition, every newsletter this year was accompanied by a [podcast][]
+episode, totaling over 70 hours in audio form and over 550,000 words in
+transcript form. Many of Bitcoin's top contributors were guests on the show,
+some of them on more than one episode, with a total of 83 unique
+guests in 2026:
+
+- 0xB10C (x2)
+- Abubakar Sadiq Ismail (x2)
+- Adam Gibson (x3)
+- Ahmet Kurt
+- Andrew Toth
+- Anthony Towns
+- Antoine Poinsot (x4)
+- arbedout
+- Armin Sabouri
+- average_gary
+- Bastien Teinturier
+- Brandon Black
+- Bruno Garcia
+- Chandra Pratap (x2)
+- Chris Hyunhum Cho
+- Clara Shikhelman
+- Conduition (x4)
+- Craig Raw (x3)
+- Daniel Roberts
+- Daniela Brozzoni
+- Davidson Souza
+- Dusty Daemon
+- Elias Rohrer (x2)
+- Eric Price
+- Erick Cestari (x2)
+- Erik De Smedt
+- Ethan Heilman
+- Fabian Jahr (x4)
+- fabohax
+- Greg Sanders (x3)
+- Henri Lieutaud
+- Jan B
+- Jarol Rodriguez
+- Jeremy Rubin
+- João Dias
+- Jon McAlpine
+- Jonas Nick (x2)
+- Jonathan Harvey-Buschel
+- Julian Moik
+- jungly
+- Kamilla Nazirkhanova
+- Keagan McClelland
+- Kruw
+- Liam Eagen
+- Luis Schwab
+- Luke Carriere
+- Martin Zumsande
+- Matt Corallo
+- Matt Morehouse
+- Matthew Zipkin
+- Michael Ford
+- Mike Casey
+- Mikhail Kudinov
+- Misha Komarov
+- Mojo
+- Moonsettler
+- mutatrum
+- Naiyoma
+- Níckolas Goline
+- Nishant Bansal (x3)
+- Olaoluwa Osuntokun
+- Oleksandr Kurbatov (x2)
+- Oliver Gugger
+- Optout
+- PortlandHODL (x2)
+- Pyth (x2)
+- Ram
+- Remix7531
+- René Pickhardt (x2)
+- rkrux
+- Rob Hamilton
+- Rob Segers
+- Roland Bewick
+- Salvatore Ingala
+- Sebastian Falbesoner
+- Sebastian van Staa
+- Sjors Provoost (x2)
+- spacebear
+- Steven Roose
+- Thomas Voegtlin
+- Toby Sharp (x2)
+- Vasil Dimov
+- Vincenzo Palazzo
 
 </div>
 
@@ -372,4 +483,5 @@ December 22. The discussion is also recorded and will be available from our
 [yirs 2023]: /en/newsletters/2023/12/20/
 [yirs 2024]: /en/newsletters/2024/12/20/
 [yirs 2025]: /en/newsletters/2025/12/19/
+[newsletters]: /en/newsletters/
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
