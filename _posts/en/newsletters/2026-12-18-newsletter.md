@@ -109,7 +109,13 @@ excerpt: >
 
 {:#opreturnstats}
 
-- **OP_RETURN statistics:** FIXME
+- **OP_RETURN statistics:** After Bitcoin Core 30.0 [relaxed][yir25 opreturn]
+  its default relay limits on OP_RETURN outputs, Anthony Towns [posted][news393
+  opreturn] statistics in February on their use over about 20,000 blocks
+  spanning the release. Of 24.4 million transactions with such outputs, 396
+  exceeded the previous 83-byte limit, accounting for 0.44% of OP_RETURN data,
+  and 61 had more than one. Two consensus proposals about embedded data, BIP110
+  and SegData, are covered in the [soft fork summary](#softforks).
 
 {:#dustdisposal}
 
@@ -528,6 +534,8 @@ December 22. The discussion is also recorded and will be available from our
 [yirs 2023]: /en/newsletters/2023/12/20/
 [yirs 2024]: /en/newsletters/2024/12/20/
 [yirs 2025]: /en/newsletters/2025/12/19/
+[yir25 opreturn]: /en/newsletters/2025/12/19/#opreturn
+[news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
 [yir25 garbled]: /en/newsletters/2025/12/19/#garbledlocks
 [news390 argo]: /en/newsletters/2026/01/30/#argo-a-garbled-circuits-scheme-with-more-efficient-off-chain-computation
 [news392 blisk]: /en/newsletters/2026/02/13/#blisk-boolean-circuit-logic-integrated-into-the-single-key
