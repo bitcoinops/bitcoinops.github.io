@@ -270,7 +270,16 @@ FIXME
 
 {:#replayprotection}
 
-- **Opt-in replay protection:** FIXME
+- **Opt-in replay protection:** Following [BIP110](#softforks)'s unsuccessful
+  activation attempt, Moonsettler [proposed][news420 replay] opt-in replay
+  protection, a way to make a transaction valid on only one side of a chain
+  split. The transaction would commit to an earlier block's hash in its
+  [taproot annex][topic annex] and be valid only on a chain containing that
+  block. Sjors Provoost later [prototyped][news430 replay] a variant using a
+  new witness version. Its annex names a block by height, and signatures
+  commit to that block's hash without including it. Anthony Towns replied that
+  a [BIP118][]-style public key encoding would avoid the new witness version,
+  but Provoost believed it would not work for keypath spends.
 
 {:#hwi}
 
@@ -523,6 +532,8 @@ Friday publication schedule on January 1st.*
 [news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
 [pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[news420 replay]: /en/newsletters/2026/08/28/#discussion-on-universal-opt-in-replay-protection
+[news430 replay]: /en/newsletters/2026/11/06/#opt-in-replay-protection-prototype
 [news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
 [babilonia fingerprint]: https://delvingbitcoin.org/t/babilonia-probabilistic-coinjoin-and-covert-betting/2704/6
 [news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
