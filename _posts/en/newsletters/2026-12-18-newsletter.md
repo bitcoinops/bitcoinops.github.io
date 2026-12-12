@@ -52,7 +52,6 @@ excerpt: >
 * July
   * [Formal verification](#formalverification)
   * [Cross-input signature aggregation](#cisa)
-  * [COLDCARD entropy vulnerability](#coldcard)
 * August
   * [Stale tip relay](#staletiprelay)
   * [Static Bitcoin Core binaries](#staticbinaries)
@@ -258,10 +257,6 @@ FIXME
 {:#cisa}
 
 - **Cross-input signature aggregation:** FIXME
-
-{:#coldcard}
-
-- **COLDCARD entropy vulnerability:** FIXME
 
 ## August
 
