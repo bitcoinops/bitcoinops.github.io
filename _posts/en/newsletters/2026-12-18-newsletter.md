@@ -293,7 +293,21 @@ FIXME
 
 {:#privacyprotocols}
 
-- **Babilonia and Shielded Bitcoin:** FIXME
+- **Babilonia and Shielded Bitcoin:** Adam Gibson [proposed][news422 babilonia]
+  Babilonia, a probabilistic [coinjoin][topic coinjoin] in which two users
+  make a fair bet using [payjoin][topic payjoin]-like transactions meant to
+  resemble ordinary payments. Gibson later [reported][babilonia fingerprint]
+  that bets were identifiable because a winner's payout was an integer
+  multiple of their contribution, and published a version that splits each
+  bet into sub-bets with unequal odds. Separately, Misha Komarov, Clara
+  Shikhelman, and Aleksei Moskvin [described][news426 shielded] Shielded
+  Bitcoin, a metaprotocol that aims to hide transfer amounts and
+  counterparties without consensus changes or trusted operators. Users publish
+  Zcash-style encrypted notes and zero-knowledge proofs in Bitcoin
+  transactions, and anyone can run an indexer to verify them. The reference
+  proof system needs a one-time trusted setup, and
+  [PIPEs](#nosoftfork)-based peg-ins and peg-outs are left to a companion
+  paper.
 
 {:#utreexo}
 
@@ -514,4 +528,7 @@ Friday publication schedule on January 1st.*
 [news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
 [pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
+[babilonia fingerprint]: https://delvingbitcoin.org/t/babilonia-probabilistic-coinjoin-and-covert-betting/2704/6
+[news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
 [newsletters]: /en/newsletters/
