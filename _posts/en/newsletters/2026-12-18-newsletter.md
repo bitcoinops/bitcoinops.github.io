@@ -1,0 +1,540 @@
+---
+title: 'Bitcoin Optech Newsletter #436: 2026 Year-in-Review Special'
+permalink: /en/newsletters/2026/12/18/
+name: 2026-12-18-newsletter
+slug: 2026-12-18-newsletter
+type: newsletter
+layout: newsletter
+lang: en
+
+excerpt: >
+  The ninth annual Bitcoin Optech Year-in-Review special summarizes notable
+  developments in Bitcoin during all of 2026.
+---
+
+{{page.excerpt}} It's the sequel to our summaries from [2018][yirs 2018],
+[2019][yirs 2019], [2020][yirs 2020], [2021][yirs 2021], [2022][yirs 2022],
+[2023][yirs 2023], [2024][yirs 2024], and [2025][yirs 2025].
+
+## Contents
+
+* January
+  * [BIP3 and BIP editors](#bipprocess)
+  * [P2P feature negotiation](#featurenegotiation)
+  * [Co-signer vaults and policies](#cosigners)
+  * [Payment channel network theory](#pcntheory)
+  * [Private transaction broadcast](#privatebroadcast)
+* February
+  * [Hornet Node](#hornet)
+  * [OP_RETURN statistics](#opreturnstats)
+  * [Dust attack mitigations](#dustdisposal)
+  * [Descriptor extensions](#descriptors)
+* March
+  * [nVersion nonce space](#nversion)
+  * [Splicing, taproot channels, and zero-fee commitments](#lnspecs)
+  * [Argo, BLISK, PIPEs v2, and Binohash](#nosoftfork)
+* April
+  * [Payjoin](#payjoinadoption)
+  * [Onion message and channel jamming](#lnjamming)
+  * [Cluster mempool](#clustermempool)
+  * [Nested MuSig2 for LN nodes](#kofnln)
+  * [Bitcoin Kernel C API](#kernelapi)
+* May
+  * [Compact block filters](#filters)
+  * [Node fingerprinting](#fingerprinting)
+  * [P2P UTXO set sharing](#utxosetsharing)
+  * [BIP322 generic signed messages](#bip322)
+  * [TCP hole punching](#holepunching)
+  * [Bitcoin Core developer meeting](#coredev)
+* June
+  * [Testnet5](#bip95)
+  * [Removing RBF signaling](#rbfsignaling)
+* July
+  * [Formal verification](#formalverification)
+  * [Cross-input signature aggregation](#cisa)
+* August
+  * [Stale tip relay](#staletiprelay)
+  * [Static Bitcoin Core binaries](#staticbinaries)
+  * [Opt-in replay protection](#replayprotection)
+  * [HWI maintenance mode](#hwi)
+* September
+  * [Babilonia and Shielded Bitcoin](#privacyprotocols)
+  * [Utreexo and SwiftSync](#utreexo)
+* October
+  * [LN-GAP and Lichen](#lngap)
+  * [Depots for probabilistic channels](#depots)
+  * [Wallet backups and metadata](#walletbackups)
+* November
+  * [Anti-exfil signing](#antiexfil)
+  * [Compact block reconstruction](#compactblocks)
+  * [Mining pool payouts](#miningpayouts)
+  * [Stratum v2 and Mining IPC](#stratumv2)
+* December
+  * [Cryptography upgrade design](#cryptoupgrade)
+* Featured summaries
+  * [Vulnerability disclosures](#vulns)
+  * [Silent payments](#silentpayments)
+  * [Quantum](#quantum)
+  * [Soft fork proposals](#softforks)
+  * [Ark](#ark)
+  * [Major releases of popular infrastructure projects](#releases)
+  * [Bitcoin Optech](#optech)
+
+---
+
+## January
+
+{:#bipprocess}
+
+- **BIP3 and BIP editors:** FIXME
+
+{:#featurenegotiation}
+
+- **P2P feature negotiation:** FIXME
+
+{:#cosigners}
+
+- **Co-signer vaults and policies:** FIXME
+
+{:#pcntheory}
+
+- **Payment channel network theory:** FIXME
+
+{:#privatebroadcast}
+
+- **Private transaction broadcast:** FIXME
+
+## February
+
+{:#hornet}
+
+- **Hornet Node:** FIXME
+
+{:#opreturnstats}
+
+- **OP_RETURN statistics:** FIXME
+
+{:#dustdisposal}
+
+- **Dust attack mitigations:** FIXME
+
+{:#descriptors}
+
+- **Descriptor extensions:** FIXME
+
+<div markdown="1" class="callout" id="vulns">
+
+## Summary 2026: Vulnerability disclosures
+
+FIXME
+
+</div>
+
+## March
+
+{:#nversion}
+
+- **nVersion nonce space:** FIXME
+
+{:#lnspecs}
+
+- **Splicing, taproot channels, and zero-fee commitments:** FIXME
+
+{:#nosoftfork}
+
+- **Argo, BLISK, PIPEs v2, and Binohash:** Four proposals early in the year
+  described ways to enforce richer spending conditions under existing
+  consensus rules. Following last year's [garbled locks][yir25 garbled], Liam
+  Eagen and Ying Tong Lai [published][news390 argo] Argo, a garbling technique
+  over arithmetic circuits that they say enables over 1,000 times more
+  efficient garbled SNARK verifiers for [BitVM][topic acc]-style contracts,
+  although constructing those verifiers is left to later work. Oleksandr
+  Kurbatov [introduced][news392 blisk] BLISK, which compiles an AND/OR
+  authorization policy into one public key, using [MuSig2][topic musig] for
+  AND gates and Diffie-Hellman key exchange for OR gates. A spend needs a
+  single [schnorr signature][topic schnorr signatures], and only the signers
+  see the policy. Misha Komarov [described][news393 pipes] PIPEs v2, which
+  uses witness encryption to release a private key only when a condition is
+  met, such as the existence of a valid zero-knowledge proof. The key comes
+  from a distributed setup designed to keep it secret if any participant is
+  honest. Komarov called the result a binary [covenant][topic covenants]
+  because it controls whether an output can be spent but not how, and
+  [estimated][pipes cost] about $100 to $200 of rented computation per use.
+  Robin Linus [presented][news396 binohash] Binohash, a hash function for
+  Bitcoin Script with about 84 bits of collision resistance. It combines
+  proof-of-work signature grinding with the `FindAndDelete` behavior of legacy
+  `OP_CHECKMULTISIG` and, according to the paper, enables limited transaction
+  introspection.
+
+<div markdown="1" class="callout" id="silentpayments">
+
+## Summary 2026: Silent payments
+
+FIXME
+
+</div>
+
+## April
+
+{:#payjoinadoption}
+
+- **Payjoin:** FIXME
+
+{:#lnjamming}
+
+- **Onion message and channel jamming:** FIXME
+
+{:#clustermempool}
+
+- **Cluster mempool:** FIXME
+
+{:#kofnln}
+
+- **Nested MuSig2 for LN nodes:** FIXME
+
+{:#kernelapi}
+
+- **Bitcoin Kernel C API:** FIXME
+
+## May
+
+{:#filters}
+
+- **Compact block filters:** FIXME
+
+{:#fingerprinting}
+
+- **Node fingerprinting:** FIXME
+
+{:#utxosetsharing}
+
+- **P2P UTXO set sharing:** FIXME
+
+{:#bip322}
+
+- **BIP322 generic signed messages:** FIXME
+
+{:#holepunching}
+
+- **TCP hole punching:** FIXME
+
+{:#coredev}
+
+- **Bitcoin Core developer meeting:** FIXME
+
+<div markdown="1" class="callout" id="quantum">
+
+## Summary 2026: Quantum
+
+FIXME
+
+</div>
+
+## June
+
+{:#bip95}
+
+- **Testnet5:** FIXME
+
+{:#rbfsignaling}
+
+- **Removing RBF signaling:** FIXME
+
+<div markdown="1" class="callout" id="softforks">
+
+## Summary 2026: Soft fork proposals
+
+FIXME
+
+</div>
+
+## July
+
+{:#formalverification}
+
+- **Formal verification:** FIXME
+
+{:#cisa}
+
+- **Cross-input signature aggregation:** FIXME
+
+## August
+
+{:#staletiprelay}
+
+- **Stale tip relay:** FIXME
+
+{:#staticbinaries}
+
+- **Static Bitcoin Core binaries:** FIXME
+
+{:#replayprotection}
+
+- **Opt-in replay protection:** Following [BIP110](#softforks)'s unsuccessful
+  activation attempt, Moonsettler [proposed][news420 replay] opt-in replay
+  protection, a way to make a transaction valid on only one side of a chain
+  split. The transaction would commit to an earlier block's hash in its
+  [taproot annex][topic annex] and be valid only on a chain containing that
+  block. Sjors Provoost later [prototyped][news430 replay] a variant using a
+  new witness version. Its annex names a block by height, and signatures
+  commit to that block's hash without including it. Anthony Towns replied that
+  a [BIP118][]-style public key encoding would avoid the new witness version,
+  but Provoost believed it would not work for keypath spends.
+
+{:#hwi}
+
+- **HWI maintenance mode:** FIXME
+
+<div markdown="1" class="callout" id="ark">
+
+## Summary 2026: Ark
+
+FIXME
+
+</div>
+
+## September
+
+{:#privacyprotocols}
+
+- **Babilonia and Shielded Bitcoin:** Adam Gibson [proposed][news422 babilonia]
+  Babilonia, a probabilistic [coinjoin][topic coinjoin] in which two users
+  make a fair bet using [payjoin][topic payjoin]-like transactions meant to
+  resemble ordinary payments. Gibson later [reported][babilonia fingerprint]
+  that bets were identifiable because a winner's payout was an integer
+  multiple of their contribution, and published a version that splits each
+  bet into sub-bets with unequal odds. Separately, Misha Komarov, Clara
+  Shikhelman, and Aleksei Moskvin [described][news426 shielded] Shielded
+  Bitcoin, a metaprotocol that aims to hide transfer amounts and
+  counterparties without consensus changes or trusted operators. Users publish
+  Zcash-style encrypted notes and zero-knowledge proofs in Bitcoin
+  transactions, and anyone can run an indexer to verify them. The reference
+  proof system needs a one-time trusted setup, and
+  [PIPEs](#nosoftfork)-based peg-ins and peg-outs are left to a companion
+  paper.
+
+{:#utreexo}
+
+- **Utreexo and SwiftSync:** FIXME
+
+<div markdown="1" class="callout" id="releases">
+
+## Summary 2026: Major releases of popular infrastructure projects
+
+FIXME
+
+</div>
+
+## October
+
+{:#lngap}
+
+- **LN-GAP and Lichen:** FIXME
+
+{:#depots}
+
+- **Depots for probabilistic channels:** FIXME
+
+{:#walletbackups}
+
+- **Wallet backups and metadata:** FIXME
+
+## November
+
+{:#antiexfil}
+
+- **Anti-exfil signing:** FIXME
+
+{:#compactblocks}
+
+- **Compact block reconstruction:** FIXME
+
+{:#miningpayouts}
+
+- **Mining pool payouts:** FIXME
+
+{:#stratumv2}
+
+- **Stratum v2 and Mining IPC:** FIXME
+
+<div markdown="1" class="callout" id="optech">
+
+## Summary 2026: Bitcoin Optech
+
+{% comment %}<!-- Numbers as of 2026-12-11: newsletters through #435, podcast
+episodes through the #434 recap.  Refresh before publishing.
+
+wc -w _posts/en/newsletters/2026-*            (1 book page = 350 words)
+ls _posts/{cs,fr,ja,pt,zh}/newsletters/2026-* | wc -l
+podcast hours: sum itunes:duration for 2026 items in
+  https://anchor.fm/s/d9918154/podcast/rss
+transcript words: wc -w of the Transcription sections in
+  _posts/en/podcast/2026-*
+guests: the "joined by" line of each _posts/en/podcast/2026-* page
+-->{% endcomment %}
+
+In Optech's ninth year, we published 50 weekly [newsletters][] and this
+Year-in-Review special. Altogether, Optech published over 105,000 English words
+about Bitcoin software research and development this year, the rough equivalent
+of a 300-page book.
+
+Each newsletter was translated into Chinese, French, and Japanese, with other
+languages also receiving translations, for a total of over 160 translations in
+2026.
+
+In addition, every newsletter this year was accompanied by a [podcast][]
+episode, totaling over 70 hours in audio form and over 540,000 words in
+transcript form. Many of Bitcoin's top contributors were guests on the show,
+some of them on more than one episode, with a total of 81 unique
+guests in 2026:
+
+- 0xB10C (x2)
+- Abubakar Sadiq Ismail (x2)
+- Adam Gibson (x3)
+- Ahmet Kurt
+- Andrew Toth
+- Anthony Towns
+- Antoine Poinsot (x4)
+- arbedout
+- Armin Sabouri
+- average_gary
+- Bastien Teinturier
+- Brandon Black
+- Bruno Garcia
+- Chandra Pratap (x2)
+- Chris Hyunhum Cho
+- Clara Shikhelman
+- Conduition (x4)
+- Craig Raw (x2)
+- Daniel Roberts
+- Daniela Brozzoni
+- Davidson Souza
+- Dusty Daemon
+- Elias Rohrer (x2)
+- Eric Price
+- Erick Cestari (x2)
+- Erik De Smedt
+- Ethan Heilman
+- Fabian Jahr (x4)
+- fabohax
+- Greg Sanders (x3)
+- Henri Lieutaud
+- Jan B
+- Jeremy Rubin
+- João Dias
+- Jon McAlpine
+- Jonas Nick (x2)
+- Jonathan Harvey-Buschel
+- Julian Moik
+- jungly
+- Kamilla Nazirkhanova
+- Keagan McClelland
+- Kruw
+- Liam Eagen
+- Luis Schwab
+- Luke Carriere
+- Martin Zumsande
+- Matt Corallo
+- Matt Morehouse
+- Matthew Zipkin
+- Michael Ford
+- Mike Casey
+- Mikhail Kudinov
+- Misha Komarov
+- Mojo
+- Moonsettler
+- Naiyoma
+- Níckolas Goline
+- Nishant Bansal (x3)
+- Olaoluwa Osuntokun
+- Oleksandr Kurbatov (x2)
+- Oliver Gugger
+- Optout
+- PortlandHODL (x2)
+- Pyth (x2)
+- Ram
+- Remix7531
+- René Pickhardt (x2)
+- rkrux
+- Rob Hamilton
+- Rob Segers
+- Roland Bewick
+- Salvatore Ingala
+- Sebastian Falbesoner
+- Sebastian van Staa
+- Sjors Provoost (x2)
+- spacebear
+- Steven Roose
+- Thomas Voegtlin
+- Toby Sharp (x2)
+- Vasil Dimov
+- Vincenzo Palazzo
+
+</div>
+
+## December
+
+{:#cryptoupgrade}
+
+- **Cryptography upgrade design:** FIXME
+
+*We thank all of the Bitcoin contributors named above, plus the many
+others whose work was just as important, for another incredible year of
+Bitcoin development. The Optech newsletter will return to its regular
+Friday publication schedule on January 1st.*
+
+<style>
+#optech ul {
+  max-width: 800px;
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+}
+
+#optech li {
+  flex: 1 0 220px;
+  max-width: 220px;
+  box-sizing: border-box;
+  padding: 5px;
+  margin: 5px;
+}
+
+@media (max-width: 720px) {
+  #optech li {
+    flex-basis: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 360px) {
+  #optech li {
+    flex-basis: calc(100% - 10px);
+  }
+}
+</style>
+
+{% include snippets/recap-ad.md when="2026-12-22 17:30" %}
+{% include references.md %}
+{% include linkers/issues.md v=2 issues="" %}
+[yirs 2018]: /en/newsletters/2018/12/28/
+[yirs 2019]: /en/newsletters/2019/12/28/
+[yirs 2020]: /en/newsletters/2020/12/23/
+[yirs 2021]: /en/newsletters/2021/12/22/
+[yirs 2022]: /en/newsletters/2022/12/21/
+[yirs 2023]: /en/newsletters/2023/12/20/
+[yirs 2024]: /en/newsletters/2024/12/20/
+[yirs 2025]: /en/newsletters/2025/12/19/
+[yir25 garbled]: /en/newsletters/2025/12/19/#garbledlocks
+[news390 argo]: /en/newsletters/2026/01/30/#argo-a-garbled-circuits-scheme-with-more-efficient-off-chain-computation
+[news392 blisk]: /en/newsletters/2026/02/13/#blisk-boolean-circuit-logic-integrated-into-the-single-key
+[news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
+[pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
+[news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[news420 replay]: /en/newsletters/2026/08/28/#discussion-on-universal-opt-in-replay-protection
+[news430 replay]: /en/newsletters/2026/11/06/#opt-in-replay-protection-prototype
+[news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
+[babilonia fingerprint]: https://delvingbitcoin.org/t/babilonia-probabilistic-coinjoin-and-covert-betting/2704/6
+[news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
+[newsletters]: /en/newsletters/
