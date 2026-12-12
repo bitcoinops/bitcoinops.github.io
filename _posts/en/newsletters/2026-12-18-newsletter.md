@@ -251,7 +251,16 @@ FIXME
 
 {:#cisa}
 
-- **Cross-input signature aggregation:** FIXME
+- **Cross-input signature aggregation:** In July, Fabian Jahr [posted][news415
+  dahlias] a draft BIP for [DahLIAS][yir25 dahlias], an interactive protocol
+  that produces a single 64-byte signature for multiple keys and messages. Jahr
+  later [proposed][news417 cisa] BIP460, a soft fork adding [cross-input
+  signature aggregation][topic cisa] (CISA) to reduce the size of transactions
+  with multiple inputs. Keypath spends of outputs using a new witness version
+  could share one DahLIAS signature, use non-interactive half aggregation to
+  roughly halve their signature data, or opt out. Scriptpath spends would not
+  be aggregated. BIP460 and the two aggregation schemes it uses were
+  [published][news430 cisa] as draft BIPs in November.
 
 ## August
 
@@ -542,6 +551,10 @@ December 22. The discussion is also recorded and will be available from our
 [news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
 [pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[news415 dahlias]: /en/newsletters/2026/07/24/#draft-bip-for-full-aggregation-of-bip340-signatures
+[yir25 dahlias]: /en/newsletters/2025/12/19/#dahlias
+[news417 cisa]: /en/newsletters/2026/08/07/#cisa-for-taproot-keypath-spends-bip460
+[news430 cisa]: /en/newsletters/2026/11/06/#bips-2205
 [news420 replay]: /en/newsletters/2026/08/28/#discussion-on-universal-opt-in-replay-protection
 [news430 replay]: /en/newsletters/2026/11/06/#opt-in-replay-protection-prototype
 [news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
