@@ -189,7 +189,22 @@ FIXME
 
 {:#clustermempool}
 
-- **Cluster mempool:** FIXME
+- **Cluster mempool:** April also saw the [release][news402 core31] of Bitcoin
+  Core 31.0 with the [cluster mempool][topic cluster mempool] design, whose
+  implementation was completed [last year][yir25 clustermempool]. The release
+  replaces ancestor and descendant limits with default limits of 64
+  transactions and 101,000 vbytes per cluster of connected transactions,
+  removes the [CPFP carve out][topic cpfp carve out], accepts replacements only
+  if they improve the mempool's feerate diagram, and [extends][news386 1p1c]
+  one-parent-one-child package relay of parents paying below the minimum relay
+  feerate to transactions that are not [TRUC][topic v3 transaction relay]. Each
+  cluster is ordered by Pieter Wuille's [spanning-forest linearization][news386
+  sfl] algorithm, with a [cost model][news395 cost] used to bound the CPU time
+  spent. In Bitcoin Core 32.1, Anthony Towns [replaced][news418 ratelimit]
+  per-peer rate limits on transaction announcements with a global limit whose
+  backlog is ordered by cluster mempool rules, and Abubakar Sadiq Ismail
+  [added][news420 estimator] a mempool-based fee estimator that uses chunk
+  feerates and by default can only lower existing estimates.
 
 {:#kofnln}
 
@@ -558,6 +573,7 @@ December 22. The discussion is also recorded and will be available from our
 [yirs 2023]: /en/newsletters/2023/12/20/
 [yirs 2024]: /en/newsletters/2024/12/20/
 [yirs 2025]: /en/newsletters/2025/12/19/
+[news402 core31]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
 [yir25 opreturn]: /en/newsletters/2025/12/19/#opreturn
 [news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
 [yir25 garbled]: /en/newsletters/2025/12/19/#garbledlocks
@@ -566,6 +582,12 @@ December 22. The discussion is also recorded and will be available from our
 [news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
 [pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[yir25 clustermempool]: /en/newsletters/2025/12/19/#clustermempool
+[news386 1p1c]: /en/newsletters/2026/01/02/#bitcoin-core-33892
+[news386 sfl]: /en/newsletters/2026/01/02/#bitcoin-core-32545
+[news395 cost]: /en/newsletters/2026/03/06/#bitcoin-core-34616
+[news418 ratelimit]: /en/newsletters/2026/08/14/#replacing-per-peer-transaction-rate-limiting-with-global-rate-limits
+[news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
 [news401 secp]: /en/newsletters/2026/04/17/#formal-verification-of-secp256k1-modular-scalar-multiplication
 [news419 libshrincs]: /en/newsletters/2026/08/21/#libshrincs-formally-verified-hash-based-signatures
 [news414 btcverified]: /en/newsletters/2026/07/17/#formal-verification-of-the-bitcoin-protocol
