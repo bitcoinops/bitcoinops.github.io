@@ -247,7 +247,22 @@ FIXME
 
 {:#formalverification}
 
-- **Formal verification:** FIXME
+- **Formal verification:** A machine-checked Rocq proof by remix7531
+  [showed][news401 secp] that C code taken from libsecp256k1 correctly
+  multiplies scalars modulo the curve order. With Jonas Nick, remix7531 later
+  [published][news419 libshrincs] libshrincs, a C implementation of the
+  one-time signature scheme used by the [post-quantum][topic quantum
+  resistance] SHRINCS proposal, with machine-checked proofs of functional
+  correctness and an unforgeability bound. Keagan McClelland
+  [announced][news414 btcverified] btc-verified, which specifies parts of the
+  Bitcoin protocol in Lean, and proved that, in its model, no two transaction
+  lists passing Bitcoin Core's merkle root mutation check can share a root
+  without a SHA256 collision. Pieter Wuille [posted][news425 bounds] a Lean
+  proof that the two timestamp rules in the [consensus cleanup][topic consensus
+  cleanup] proposal bound a chain's length for a given elapsed time and total
+  work. Hyunhum Cho [introduced][news391 bithoven] Bithoven, an imperative
+  language that compiles to Bitcoin Script, with formally defined semantics and
+  proofs of safety properties.
 
 {:#cisa}
 
@@ -551,6 +566,11 @@ December 22. The discussion is also recorded and will be available from our
 [news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
 [pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[news401 secp]: /en/newsletters/2026/04/17/#formal-verification-of-secp256k1-modular-scalar-multiplication
+[news419 libshrincs]: /en/newsletters/2026/08/21/#libshrincs-formally-verified-hash-based-signatures
+[news414 btcverified]: /en/newsletters/2026/07/17/#formal-verification-of-the-bitcoin-protocol
+[news425 bounds]: /en/newsletters/2026/10/02/#bounds-on-chain-length-with-bip54-time-warp-fixes
+[news391 bithoven]: /en/newsletters/2026/02/06/#bithoven-a-formally-verified-imperative-language-for-bitcoin-script
 [news415 dahlias]: /en/newsletters/2026/07/24/#draft-bip-for-full-aggregation-of-bip340-signatures
 [yir25 dahlias]: /en/newsletters/2025/12/19/#dahlias
 [news417 cisa]: /en/newsletters/2026/08/07/#cisa-for-taproot-keypath-spends-bip460
