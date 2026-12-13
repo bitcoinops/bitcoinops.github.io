@@ -99,7 +99,20 @@ excerpt: >
 
 {:#privatebroadcast}
 
-- **Private transaction broadcast:** FIXME
+- **Private transaction broadcast:** Also in January, Bitcoin Core
+  [added][news388 private] a `privatebroadcast` option that sends each
+  transaction submitted through `sendrawtransaction` over its own short-lived
+  Tor or I2P connections. It is designed to [conceal][topic transaction origin
+  privacy] the originator's IP address and keep separate transactions
+  unlinkable. The option was released in [Bitcoin Core 31.0][news402 core31],
+  and [31.1][news413 private] fixed a connection retry that could bypass Tor.
+  Later fixes addressed leaks from how misbehaving peers were
+  [disconnected][news425 private] and from [canceled][news426 private]
+  broadcast attempts, and the feature was marked experimental. In November,
+  Abubakar Sadiq Ismail [posted][news434 rebroadcast] about an attack that
+  links an address to a node through Bitcoin Core's wallet rebroadcast, which
+  does not use private broadcast, and several PRs propose limiting what the
+  wallet rebroadcasts.
 
 ## February
 
@@ -573,7 +586,12 @@ December 22. The discussion is also recorded and will be available from our
 [yirs 2023]: /en/newsletters/2023/12/20/
 [yirs 2024]: /en/newsletters/2024/12/20/
 [yirs 2025]: /en/newsletters/2025/12/19/
+[news388 private]: /en/newsletters/2026/01/16/#bitcoin-core-29415
 [news402 core31]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
+[news413 private]: /en/newsletters/2026/07/10/#bitcoin-core-31-1
+[news425 private]: /en/newsletters/2026/10/02/#bitcoin-core-36312
+[news426 private]: /en/newsletters/2026/10/09/#bitcoin-core-36277
+[news434 rebroadcast]: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
 [yir25 opreturn]: /en/newsletters/2025/12/19/#opreturn
 [news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
 [yir25 garbled]: /en/newsletters/2025/12/19/#garbledlocks
@@ -602,5 +620,6 @@ December 22. The discussion is also recorded and will be available from our
 [news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
 [babilonia fingerprint]: https://delvingbitcoin.org/t/babilonia-probabilistic-coinjoin-and-covert-betting/2704/6
 [news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
+[Bitcoin Core 31.0]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
 [newsletters]: /en/newsletters/
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
