@@ -36,7 +36,7 @@ vous-même, mais permet bien aux personnes que vous payez d'accéder à l'ensemb
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/07-altbech32.md %}
+{% include specials/bech32/fr/07-altbech32.md %}
 
 ## Questions et réponses sélectionnées de Bitcoin Stack Exchange
 
@@ -114,4 +114,4 @@ rétroportées vers sa version en attente de publication.*
 [0.18.0]: https://bitcoincore.org/bin/bitcoin-core-0.18.0/
 [dust convo]: https://github.com/bitcoin/bitcoin/pull/2577#issuecomment-17738577
 [bitcoincore.org]: https://bitcoincore.org/
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/

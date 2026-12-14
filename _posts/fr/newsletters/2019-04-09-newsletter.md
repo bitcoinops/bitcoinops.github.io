@@ -65,14 +65,7 @@ section hebdomadaire qui fournit des informations pour aider les développeurs e
 bech32---la capacité de payer des adresses segwit natives. Cela [ne nécessite pas d'implémenter segwit][bech32 series] vous-même, mais cela
 permet aux personnes que vous payez de bénéficier de tous les multiples avantages de segwit.*
 
-{% capture bech32_section %}{% include specials/bech32/04-ecc.md %}{% endcapture %}
-{{ bech32_section
-  | replace: "/en/newsletters/", "/fr/newsletters/"
-  | replace: "/fr/newsletters/2019/04/02/#bech32-sending-support",
-             "/fr/newsletters/2019/04/02/#prise-en-charge-de-lenvoi-vers-bech32"
-  | replace: "/fr/newsletters/2019/04/09/#bech32-sending-support",
-             "/fr/newsletters/2019/04/09/#prise-en-charge-de-lenvoi-vers-bech32"
-}}
+{% include specials/bech32/fr/04-ecc.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -141,6 +134,6 @@ versions en attente de publication.*
 [round-robin]: https://en.wikipedia.org/wiki/Round-robin_scheduling
 [bitcoin core 0.5.0]: https://bitcoin.org/en/release/v0.5.0
 [sendmany wackiness]: https://github.com/bitcoin/bitcoin/pull/15595#issue-260932169
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #31]: /fr/newsletters/2019/01/29/#lnd-2370
 [le bulletin #33]: /fr/newsletters/2019/02/12/#publication-d-un-outil-pour-generer-et-verifier-des-preuves-de-possession-de-bitcoins

@@ -107,7 +107,7 @@ bech32 et la liste habituelle des changements notables dans les projets d'infras
 
 *Semaine 1 sur 24*
 
-{% include specials/bech32/01-intro.md %}
+{% include specials/bech32/fr/01-intro.md %}
 
 ## Changements notables dans le code et la documentation
 

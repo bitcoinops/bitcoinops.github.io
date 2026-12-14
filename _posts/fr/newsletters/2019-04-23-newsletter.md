@@ -64,17 +64,12 @@ populaires d'infrastructure Bitcoin.
 le bulletin Optech comportera cette rubrique hebdomadaire destinée à fournir aux développeurs et aux organisations des informations utiles
 pour mettre en œuvre la prise en charge des envois Bech32, c'est-à-dire la possibilité d'effectuer des paiements vers des adresses
 SegWit natives. Cela [ne nécessite pas de mettre en œuvre SegWit][bech32 series] vous-même, mais cela permet aux personnes que vous payez
-de bénéficier de tous les avantages de SegWit.
+de bénéficier de tous les avantages de SegWit.*
 
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% capture bech32_section %}{% include specials/bech32/06-stackexchange.md %}{% endcapture %}
-{{ bech32_section
-  | replace: "/en/newsletters/", "/fr/newsletters/"
-  | replace: "/fr/newsletters/2019/03/19/#bech32-sending-support",
-             "/fr/newsletters/2019/03/19/#prise-en-charge-de-lenvoi-vers-bech32"
-}}
+{% include specials/bech32/fr/06-stackexchange.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -169,7 +164,7 @@ contraire, toutes les fusions décrites pour Bitcoin Core concernent sa branche 
 
 {% include linkers/issues.md issues="15555,14121,15839,14897,15776,15834,15557,885,2541,2545,2546,951,927,2382" %}
 [0.18.0]: https://bitcoincore.org/bin/bitcoin-core-0.18.0/
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [rbf core fail]: /en/rbf-in-the-wild/#bitcoin-core-increase-transaction-fee-almost
 [million channels project]: https://github.com/rustyrussell/million-channels-project
 [bfg post]: https://medium.com/@rusty_lightning/routing-dijkstra-bellman-ford-and-bfg-7715840f004

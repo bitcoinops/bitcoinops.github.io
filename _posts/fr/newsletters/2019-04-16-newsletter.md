@@ -38,7 +38,7 @@ section hebdomadaire qui fournit des informations pour aider les développeurs e
 l'envoi vers bech32---la capacité de payer des adresses segwit natives. Cela [ne nécessite pas d'implémenter segwit][bech32 series]
 vous-même, mais cela permet aux personnes que vous payez de bénéficier de tous les multiples avantages de segwit.*
 
-{% include specials/bech32/05-fee-savings.md %}
+{% include specials/bech32/fr/05-fee-savings.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -71,5 +71,5 @@ leurs versions en attente de publication.*
 [bech32 easy]: /fr/newsletters/2019/03/19/#prise-en-charge-de-lenvoi-vers-bech32
 [lnd issue]: https://github.com/lightningnetwork/lnd/issues/new
 [lnd recover]: https://github.com/lightningnetwork/lnd/blob/master/docs/recovery.md
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [le bulletin #38]: /fr/newsletters/2019/03/19/#lnd-2022
