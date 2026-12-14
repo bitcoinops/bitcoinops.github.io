@@ -325,7 +325,17 @@ FIXME
 
 {:#staletiprelay}
 
-- **Stale tip relay:** FIXME
+- **Stale tip relay:** Ram and w0xlt [proposed][news417 staletip] an opt-in
+  `staletip` P2P message, negotiated using [BIP434](#featurenegotiation), for
+  announcing recent stale chain tips. The stale block rate
+  [indicates][yir25 stalerates] how well blocks propagate, but it is hard to
+  measure because a block stops being relayed once a competing block wins.
+  Each announcement carries the stale branch's headers and says whether the
+  sender will serve the block data. The proposal was
+  [published][news423 staletip] as draft [BIP332][]. Antoine Poinsot
+  [suggested][news432 staletip] relaying only headers at first because
+  relaying block data could change mining incentives, an effect both Poinsot
+  and BIP co-author Anthony Towns expected to be small.
 
 {:#staticbinaries}
 
@@ -646,6 +656,10 @@ December 22. The discussion is also recorded and will be available from our
 [yir25 dahlias]: /en/newsletters/2025/12/19/#dahlias
 [news417 cisa]: /en/newsletters/2026/08/07/#cisa-for-taproot-keypath-spends-bip460
 [news430 cisa]: /en/newsletters/2026/11/06/#bips-2205
+[news417 staletip]: /en/newsletters/2026/08/07/#draft-bip-for-stale-tip-relay
+[yir25 stalerates]: /en/newsletters/2025/12/19/#stalerates
+[news423 staletip]: /en/newsletters/2026/09/18/#bips-2241
+[news432 staletip]: /en/newsletters/2026/11/20/#continued-discussion-of-stale-tip-relay
 [news420 replay]: /en/newsletters/2026/08/28/#discussion-on-universal-opt-in-replay-protection
 [news430 replay]: /en/newsletters/2026/11/06/#opt-in-replay-protection-prototype
 [news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
