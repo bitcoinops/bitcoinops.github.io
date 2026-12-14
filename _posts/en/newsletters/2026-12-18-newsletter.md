@@ -370,7 +370,16 @@ FIXME
 
 {:#utreexo}
 
-- **Utreexo and SwiftSync:** FIXME
+- **Utreexo and SwiftSync:** In September, Davidson Souza [described][news423
+  utreexo] how [Utreexo][topic utreexo] nodes, which store only the roots of a
+  merkle forest committing to the UTXO set, can complete initial block download
+  (IBD) without the inclusion proofs that, by Souza's estimate, add about 200
+  GB to the download even with caching. A [SwiftSync][topic swiftsync] hints
+  file, verified by the node when the sync ends, identifies the outputs spent
+  during the sync, so each can be treated as deleted when it is added to the
+  forest. Proofs are still needed after IBD. Utreexod 0.5 had
+  [introduced][news401 utreexod] SwiftSync-based IBD in April, and Floresta
+  0.10.0 later [added][news435 floresta] it.
 
 <div markdown="1" class="callout" id="releases">
 
@@ -631,6 +640,9 @@ December 22. The discussion is also recorded and will be available from our
 [news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
 [babilonia fingerprint]: https://delvingbitcoin.org/t/babilonia-probabilistic-coinjoin-and-covert-betting/2704/6
 [news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
+[news423 utreexo]: /en/newsletters/2026/09/18/#improvements-in-utreexo-initial-block-download
+[news401 utreexod]: /en/newsletters/2026/04/17/#utreexod-0-5-released
+[news435 floresta]: /en/newsletters/2026/12/11/#floresta-0-10-0-adds-swiftsync
 [Bitcoin Core 31.0]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
 [newsletters]: /en/newsletters/
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
