@@ -239,7 +239,16 @@ FIXME
 
 {:#filters}
 
-- **Compact block filters:** FIXME
+- **Compact block filters:** Csaba Purszki [proposed][news403 fuse] binary
+  fuse filters, which answer each query in constant time, as an alternative
+  to the Golomb-Rice coded sets that [BIP158][] specifies for [compact block
+  filters][topic compact block filters]. Preliminary benchmarks on mainnet
+  blocks showed queries 6 to 80 times faster at the cost of slightly more
+  bandwidth. Optout later [requested feedback][news420 range] on block-range
+  filters, each built from the scripts of a range of blocks, so that a client
+  fetches individual block filters only for ranges that match. In preliminary
+  simulations, 256-block ranges reduced total download size by about 70% to
+  80% for scripts with few transactions.
 
 {:#fingerprinting}
 
@@ -665,6 +674,8 @@ December 22. The discussion is also recorded and will be available from our
 [news395 cost]: /en/newsletters/2026/03/06/#bitcoin-core-34616
 [news418 ratelimit]: /en/newsletters/2026/08/14/#replacing-per-peer-transaction-rate-limiting-with-global-rate-limits
 [news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
+[news403 fuse]: /en/newsletters/2026/05/01/#binary-fuse-filters-as-an-alternative-to-bip158-s-gcs
+[news420 range]: /en/newsletters/2026/08/28/#request-for-comments-on-using-block-range-filters
 [news405 utxoshare]: /en/newsletters/2026/05/15/#bip-proposal-for-utxo-set-sharing-over-p2p-network
 [news434 stark]: /en/newsletters/2026/12/04/#stark-proof-of-the-utxo-set-at-block-972-500
 [news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
