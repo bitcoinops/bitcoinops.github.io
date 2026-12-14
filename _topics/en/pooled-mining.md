@@ -104,6 +104,9 @@ optech_mentions:
   - title: "Framework for decentralized mining pool payouts and the rich list attack"
     url: /en/newsletters/2026/11/20/#framework-for-decentralized-mining-pool-payouts
 
+  - title: "Draft BIP for Stratum Local, a protocol for mining against a local Bitcoin Core node"
+    url: /en/newsletters/2026/12/11/#draft-bip-for-a-local-mining-protocol
+
 ## Optional.  Same format as "primary_sources" above
 #see_also:
 #  - title:

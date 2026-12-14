@@ -224,6 +224,7 @@ for details --> {% endcomment %}
 [BIP441]: https://github.com/bitcoin/bips/blob/master/bip-0441.mediawiki
 [BIP442]: https://github.com/bitcoin/bips/blob/master/bip-0442.md
 [BIP443]: https://github.com/bitcoin/bips/blob/master/bip-0443.mediawiki
+[BIP445]: https://github.com/bitcoin/bips/blob/master/bip-0445.md
 [BIP446]: https://github.com/bitcoin/bips/blob/master/bip-0446.md
 [BIP448]: https://github.com/bitcoin/bips/blob/master/bip-0448.md
 [BIP449]: https://github.com/bitcoin/bips/blob/master/bip-0449.md

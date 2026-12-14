@@ -245,6 +245,9 @@ optech_mentions:
   - title: "BIPs #2251 adds BIP394 specifying the `rawtr()` output script descriptor"
     url: /en/newsletters/2026/11/13/#bips-2251
 
+  - title: "Draft BIP defining a canonical form for output script descriptors"
+    url: /en/newsletters/2026/12/11/#draft-bip-for-canonical-descriptors
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Miniscript
