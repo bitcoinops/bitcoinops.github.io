@@ -19,6 +19,7 @@ size:
   p2pkh_ss: 107   # 1 + 72 + 1 + 33
   p2sh23_ss: 254  # 1 + 1 + 72 + 1 + 72 + 1 + 1 + (1 + 1 + 33 + 1 + 33 + 1 + 33 + 1 + 1)
   nsequence: 4
+  empty_witness: 0.25  # 1/4, zero witness items for a legacy input
   p2wpkh_witness: 27  # (1 + 73 + 34)/4
   p2wsh23_witness: 63.5  # (1 + 1 + 73 + 73 + 106)/4
   p2tr_witness: 16.5  # (1 + 65)/4
@@ -42,26 +43,26 @@ size:
   script_hash_p2sh: 20
   script_hash_p2wsh: 32
 ---
+<style>
+  .io-row { margin: 0.4em 0; }
+  .io-row input[type="number"] { width: 5em; }
+</style>
+
 <form action="" id="vbytescalc" onsubmit="return false;">
-   <fieldset>
-
-    Transaction type:
-    <select id="type" onchange="updateTotal()">
-    <option value="p2pkh">P2PKH</option>
-    <option value="p2wpkh">P2WPKH</option>
-    <option value="p2sh2_3">P2SH 2-of-3 multisig</option>
-    <option value="p2wsh2_3">P2WSH 2-of-3 multisig</option>
-    <option value="p2tr">P2TR (taproot)</option>
-   </select>
-
-  <br>
-  Number of inputs: <input type="number" id="inputs" min="1" value="2" onchange="updateTotal()"/><br>
-  Number of outputs: <input type="number" id="outputs" min="1" value="2" onchange="updateTotal()"/>
-
-  <br><br><hr>
-  <div id="result"></div>
+  <fieldset>
+    <legend>Inputs</legend>
+    <div id="input-rows"></div>
+    <button type="button" onclick="addRow('input-rows')">Add another input type</button>
   </fieldset>
 
+  <fieldset>
+    <legend>Outputs</legend>
+    <div id="output-rows"></div>
+    <button type="button" onclick="addRow('output-rows')">Add another output type</button>
+  </fieldset>
+
+  <hr>
+  <div id="result"></div>
 </form>
 
 ## Legend: data field sizes
@@ -117,7 +118,8 @@ sections are [vbytes][].  Sizes in the *common elements* section are bytes.
 
 - **Witness item count** ([compactSize][]/4) The number of witness
   elements.  This field is included for each input if the transaction
-  contains at least one segwit input. 0.25 vbytes for up to 252 elements
+  contains at least one segwit input. For a legacy input the count is
+  zero, encoded as a single byte ({{page.size.empty_witness}} vbytes).
 
 - **Witness items** (varies) The source of witness data in segwit
   transactions.  This data is used to prove that the transaction is
@@ -273,24 +275,20 @@ function calculateTotal(type, inputs, outputs) {
   };
 
   // Calculate the size of each input and output
-  input_size = types[type].input;
-  output_size = types[type].output;
+  var input_size = types[type].input;
+  var output_size = types[type].output;
 
   // Calculate the transaction's overhead (the size independent of inputs and outputs)
-  if (types[type].segwit == true) {
-    witness_flag = {{page.size.marker_and_flag}};  // segwit marker, segwit flag
-  } else  {
-    witness_flag = 0;
-  }
-  overhead = (
+  var witness_flag = types[type].segwit && inputs > 0 ? {{page.size.marker_and_flag}} : 0;
+  var overhead = (
       {{page.size.nversion}} // nVersion
     + {{page.size.nin}} // number of inputs, TODO: increase for >252 inputs
     + {{page.size.nout}} // number of outputs, TODO: increase for >252 outputs
     + {{page.size.nlocktime}} // nLockTime
     + witness_flag
-  )
+  );
 
-  size = overhead + input_size * inputs + output_size * outputs;
+  var size = overhead + input_size * inputs + output_size * outputs;
 
   return {
     "size": size,
@@ -298,50 +296,134 @@ function calculateTotal(type, inputs, outputs) {
     "inputs": inputs,
     "input_size": input_size,
     "outputs": outputs,
-    "output_size": output_size
+    "output_size": output_size,
+    "segwit": types[type].segwit
   }
 }
 
-// Retrieve form and update results
-function updateTotal() {
-  var types = new Array();
-  // Get the form
-  var form = document.forms["vbytescalc"];
+// Human-readable names, used in the form and in the result table
+var TYPE_LABELS = {
+  "p2pkh": "P2PKH",
+  "p2wpkh": "P2WPKH",
+  "p2sh2_3": "P2SH 2-of-3 multisig",
+  "p2wsh2_3": "P2WSH 2-of-3 multisig",
+  "p2tr": "P2TR (taproot)"
+};
 
-  // The input/output type
-  // TODO: maybe allow the input type to be different from the output
-  //       type, or multiple inputs of different types (or multiple
-  //       outputs of different types)
-  var type = form.elements["type"].value;
-  // The number of inputs and outputs
-  var inputs = form.elements["inputs"].value;
-  if (inputs != "") {
-    inputs = parseInt(inputs);
-  } else {
-    inputs = 0;
-  }
-  var outputs = form.elements["outputs"].value;
-  if (outputs != "") {
-    outputs = parseInt(outputs);
-  } else {
-    outputs = 0;
+// Size in vbytes (weight / 4) before rounding the transaction total.
+function calculateMixed(inputs, outputs) {
+  var rows = new Array();
+  var segwit = false;
+
+  inputs.forEach(function (item) {
+    var count = parseInt(item.count, 10);
+    if (count > 0) {
+      var input = calculateTotal(item.type, 1, 0);
+      segwit = segwit || input.segwit;
+      rows.push({part: "Input", label: TYPE_LABELS[item.type], count: count,
+                 size: input.input_size, segwit: input.segwit});
+    }
+  });
+
+  // BIP141 requires one witness field per input in a segwit transaction.
+  // Charge each legacy input for its empty stack, regardless of row order.
+  if (segwit) {
+    rows.forEach(function (row) {
+      if (!row.segwit) {
+        row.size += {{page.size.empty_witness}};
+      }
+    });
   }
 
-  var results = calculateTotal(type, inputs, outputs);
-  document.getElementById('result').innerHTML = (
-    "<b>Total size:</b> " + results.size + " vbytes<br><br>"
-    +  "<table>"
-    + "  <tr>"
-    + "    <th>Part</th>"
-    + "    <th>Count</th>"
-    + "    <th>Size (vbytes)</th>"
-    + "    <th>Total vbytes</th>"
-    + "  </tr>"
-    + "<tr><td>Overhead</td><td>1</td><td>" + results.overhead + "</td><td>" + results.overhead + "</td></tr>"
-    + "<tr><td>Inputs</td><td>" + results.inputs + "</td><td>" + results.input_size + "</td><td>" + results.inputs * results.input_size + "</td></tr>"
-    + "<tr><td>Outputs</td><td>" + results.outputs + "</td><td>" + results.output_size + "</td><td>" + results.outputs * results.output_size + "</td></tr>"
-    + "</table>"
+  outputs.forEach(function (item) {
+    var count = parseInt(item.count, 10);
+    if (count > 0) {
+      rows.push({part: "Output", label: TYPE_LABELS[item.type], count: count,
+                 size: calculateTotal(item.type, 0, 1).output_size});
+    }
+  });
+
+  var overhead = calculateTotal("p2pkh", 0, 0).overhead + (segwit ? {{page.size.marker_and_flag}} : 0);
+  var size = rows.reduce(function (total, row) {
+    return total + row.size * row.count;
+  }, overhead);
+  return {size: size, overhead: overhead, rows: rows};
+}
+
+function readRows(containerId) {
+  return Array.prototype.map.call(
+    document.querySelectorAll("#" + containerId + " .io-row"),
+    function (row) {
+      return {
+        "type": row.querySelector("select").value,
+        "count": row.querySelector("input").value
+      };
+    }
   );
+}
+
+function addRow(containerId, type, count) {
+  type = type || "p2wpkh";
+  count = (count === undefined) ? 1 : count;
+
+  var row = document.createElement("div");
+  row.className = "io-row";
+
+  var kind = (containerId === "input-rows") ? "Input" : "Output";
+
+  var select = document.createElement("select");
+  select.setAttribute("aria-label", kind + " type");
+  Object.keys(TYPE_LABELS).forEach(function (key) {
+    var option = document.createElement("option");
+    option.value = key;
+    option.textContent = TYPE_LABELS[key];
+    option.selected = (key === type);
+    select.appendChild(option);
+  });
+
+  var input = document.createElement("input");
+  input.type = "number";
+  input.min = "0";
+  input.value = count;
+  input.setAttribute("aria-label", kind + " count");
+
+  var remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "×";
+  remove.setAttribute("aria-label", "Remove this " + kind.toLowerCase() + " row");
+  remove.addEventListener("click", function () {
+    row.parentNode.removeChild(row);
+    updateTotal();
+  });
+
+  row.appendChild(select);
+  row.appendChild(document.createTextNode(" "));
+  row.appendChild(input);
+  row.appendChild(document.createTextNode(" "));
+  row.appendChild(remove);
+  document.getElementById(containerId).appendChild(row);
+
+  select.addEventListener("change", updateTotal);
+  input.addEventListener("input", updateTotal);
+  updateTotal();
+}
+
+// Read the form rows, calculate, and show the result
+function updateTotal() {
+  var results = calculateMixed(readRows("input-rows"), readRows("output-rows"));
+
+  var html = "<b>Total size:</b> " + results.size + " vbytes<br><br>"
+    + "<table>"
+    + "<tr><th>Part</th><th>Count</th><th>Size (vbytes)</th><th>Total vbytes</th></tr>"
+    + "<tr><td>Overhead</td><td>1</td><td>" + results.overhead + "</td><td>" + results.overhead + "</td></tr>";
+
+  results.rows.forEach(function (row) {
+    html += "<tr><td>" + row.part + ": " + row.label + "</td><td>" + row.count + "</td><td>"
+      + row.size + "</td><td>" + row.size * row.count + "</td></tr>";
+  });
+
+  html += "</table>";
+  document.getElementById("result").innerHTML = html;
 }
 
 // For now, call this option manually from a console in your browser
@@ -362,11 +444,31 @@ function testSizes() {
   // txid: 13eba154725924a83f95a00abb716fd9587ca6e099f289e3578596c78c831338
   console.assert(804/4 == calculateTotal("p2wsh2_3", 1, 2).size, "1-in, 2-out P2WSH 2-of-3 unexpected size");
 
+  // 261 stripped bytes, marker and flag, one empty stack and a 108-byte witness.
+  var outputs = [{type: "p2wpkh", count: 2}];
+  var mixed = calculateMixed([{type: "p2pkh", count: 1}, {type: "p2wpkh", count: 1}], outputs);
+  console.assert(mixed.size == 1155/4, "mixed P2PKH and P2WPKH unexpected size");
+  console.assert(mixed.rows[0].size == 148.25, "missing empty witness in P2PKH row");
+  console.assert(437 == calculateMixed(
+    [{type: "p2wpkh", count: 1}, {type: "p2pkh", count: 2}], outputs
+  ).size, "one empty witness per legacy input");
+  console.assert(399.25 == calculateMixed(
+    [{type: "p2sh2_3", count: 1}, {type: "p2tr", count: 1}], [{type: "p2pkh", count: 1}]
+  ).size, "mixed P2SH and P2TR unexpected size");
+  console.assert(220 == calculateMixed(
+    [{type: "p2pkh", count: 1}, {type: "p2wpkh", count: 0}], outputs
+  ).size, "zero-count inputs and segwit outputs must not enable witness serialization");
+  console.assert(562/4 == calculateMixed(
+    [{type: "p2wpkh", count: 1}], outputs
+  ).size, "segwit-only inputs must not pay for an empty witness");
+
   console.log("All tests run");
   return true;
 }
 
-// Calculate the result for the default form parameters
+// Start with the same defaults as before: two P2PKH inputs and outputs
+addRow("input-rows", "p2pkh", 2);
+addRow("output-rows", "p2pkh", 2);
 updateTotal();
 </script>
 
