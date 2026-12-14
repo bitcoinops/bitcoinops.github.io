@@ -247,7 +247,16 @@ FIXME
 
 {:#utxosetsharing}
 
-- **P2P UTXO set sharing:** FIXME
+- **P2P UTXO set sharing:** In May, Fabian Jahr [proposed][news405 utxoshare] a
+  draft BIP that lets a new node using [assumeUTXO][topic assumeutxo] download
+  its UTXO set snapshot from peers instead of from an external source. The
+  snapshot is split into chunks whose hashes the node checks against a merkle
+  root it knows, so chunks can be fetched from several peers and verified as
+  they arrive. The draft now negotiates its messages using
+  [BIP434](#featurenegotiation). Separately, l-henri [posted][news434 stark] a
+  succinct STARK proof intended to show that a newer snapshot results from
+  replaying blocks on top of one whose hash Bitcoin Core hardcodes, without
+  checking scripts or signatures.
 
 {:#bip322}
 
@@ -644,6 +653,8 @@ December 22. The discussion is also recorded and will be available from our
 [news395 cost]: /en/newsletters/2026/03/06/#bitcoin-core-34616
 [news418 ratelimit]: /en/newsletters/2026/08/14/#replacing-per-peer-transaction-rate-limiting-with-global-rate-limits
 [news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
+[news405 utxoshare]: /en/newsletters/2026/05/15/#bip-proposal-for-utxo-set-sharing-over-p2p-network
+[news434 stark]: /en/newsletters/2026/12/04/#stark-proof-of-the-utxo-set-at-block-972-500
 [news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
 [news365 natpmp]: /en/newsletters/2025/08/01/#bitcoin-core-33004
 [news430 holepunch]: /en/newsletters/2026/11/06/#continued-discussion-of-tcp-hole-punching-for-home-nodes
