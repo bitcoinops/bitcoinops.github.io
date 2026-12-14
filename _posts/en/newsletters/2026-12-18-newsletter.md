@@ -87,7 +87,15 @@ excerpt: >
 
 {:#featurenegotiation}
 
-- **P2P feature negotiation:** FIXME
+- **P2P feature negotiation:** Anthony Towns [proposed][news386 feature] a
+  single `feature` P2P message, sent between `version` and `verack`, for
+  announcing and negotiating optional features. It is designed to let
+  implementations extend the P2P protocol without coordinating a version bump.
+  The proposal was published as [BIP434][] and [implemented][news410 bip434]
+  in Bitcoin Core 32.1, which does not yet advertise any feature.
+  [Stale tip relay](#staletiprelay) relies on it, as does Towns's draft
+  [BIP333][], which [lets][news426 aliases] each peer choose its own one-byte
+  message type IDs for [v2 P2P transport][topic v2 p2p transport].
 
 {:#cosigners}
 
@@ -603,6 +611,9 @@ December 22. The discussion is also recorded and will be available from our
 [yirs 2023]: /en/newsletters/2023/12/20/
 [yirs 2024]: /en/newsletters/2024/12/20/
 [yirs 2025]: /en/newsletters/2025/12/19/
+[news386 feature]: /en/newsletters/2026/01/02/#peer-feature-negotiation
+[news410 bip434]: /en/newsletters/2026/06/19/#bitcoin-core-35221
+[news426 aliases]: /en/newsletters/2026/10/09/#dynamic-one-byte-message-type-ids-for-bip324
 [news388 private]: /en/newsletters/2026/01/16/#bitcoin-core-29415
 [news402 core31]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
 [news413 private]: /en/newsletters/2026/07/10/#bitcoin-core-31-1
