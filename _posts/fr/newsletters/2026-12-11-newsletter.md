@@ -207,8 +207,8 @@ les nouvelles versions ou d'aider à tester les versions candidates._
   d'attente écrit par LDK 0.2.7 ou 0.2.8.
 
 - [Core Lightning 26.12rc4][] est la dernière version candidate de la prochaine version majeure de cette implémentation populaire de nœud
-  LN, à la suite de la candidate décrite dans le [Bulletin #434][news434 cln rc3]. Elle corrige une régression dans Core Lightning 26.06.10
-  : après avoir abandonné un message de gossip surdimensionné provenant d'un pair, le nœud cessait de lire les messages suivants de ce pair.
+  LN, à la suite de la candidate décrite dans le [Bulletin #434][news434 cln rc3]. Elle corrige une régression dans Core Lightning 26.06.10 :
+  après avoir abandonné un message de gossip surdimensionné provenant d'un pair, le nœud cessait de lire les messages suivants de ce pair.
   La connexion expirait alors et était rétablie en boucle, ce qu'un utilisateur a signalé se produire environ 13 fois par heure. Aucune
   version de maintenance 26.06 ne contient encore le correctif. La candidate corrige également les recherches `fetchbip353` d' instructions
   de paiement [BIP353][] pour des domaines dont la configuration DNSSEC est en cours de changement d'algorithmes de signature.
