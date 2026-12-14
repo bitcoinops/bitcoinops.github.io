@@ -730,7 +730,6 @@ Optech 很幸运且感激地收到了来自[人权基金会][Human Rights Founda
 [news333 covpoll]: /zh/newsletters/2024/12/13/#poll-of-opinions-about-covenant-proposals
 [news307 bcc29496]: /zh/newsletters/2024/06/14/#bitcoin-core-29496
 [news325 mining]: /zh/newsletters/2024/10/18/#bitcoin-core-30955
-[news315 shares]: /zh/newsletters/2024/08/09/#block-withholding-attacks-and-potential-solutions
 [news333 dnsbolt]: /zh/newsletters/2024/12/13/#bolts-1180
 [news306 dnsblip]: /zh/newsletters/2024/06/07/#blips-32
 [news292 bip21]: /zh/newsletters/2024/03/06/#updating-bip21-bitcoin-uris-bip21-bitcoin-uri

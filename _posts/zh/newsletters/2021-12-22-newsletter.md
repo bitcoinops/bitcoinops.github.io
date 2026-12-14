@@ -111,7 +111,7 @@ C-Lightning 0.9.3 版本[首次发布][cl 0.9.3]了[洋葱消息][topic onion me
 
 - ​**<!--may-taproot-->​**​**5 月**：矿工[开始][signal began][发出信号][signal able]表示支持 Taproot，进度追踪网站 [taproot.watch][taproot.watch] 获得广泛关注。
 
-- ​**<!--june-taproot-->​**​**6 月**：矿工[锁定 Taproot 激活][lockin]，承诺在约 6 个月后的区块高度 {{site.trb}} 强制执行。钱包开发者随即[投入][rb#589][适配工作][bcc#22051]，闪电网络等基础设施也[跟进调整][bolts#672]。Optech 启动[《Taproot 准备指南》][p4tr]系列文章。
+- ​**<!--june-taproot-->​**​**6 月**：矿工[锁定 Taproot 激活][lockin]，承诺在约 6 个月后的区块高度 {{site.trb}} 强制执行。钱包开发者随即[投入][rb#589][适配工作][bcc#22051]，闪电网络等基础设施也[跟进调整][bolts#672]。Optech [启动][p4tr begins][《Taproot 准备指南》][p4tr]系列文章。
 
 - ​**<!--july-taproot-->​**​**7 月**：比特币 Wiki 创建[专页][bech32m page]追踪 Bech32m 地址格式支持情况，多数钱包和服务商完成适配。其他[软分叉提案][bip118 update]也吸取 Taproot 经验进行[优化][bip119 update]。
 
@@ -345,7 +345,6 @@ LND 在 4 月[新增支持][lnd#5709]原子多路径支付（AMP，Atomic Multip
 [darosior guest]: /zh/newsletters/2021/09/08/#准备-taproot-12使用-taproot-的保险库
 [heritage identifiers]: /zh/newsletters/2021/10/06/#proposal-for-transaction-heritage-identifiers
 [ptlcs extreme]: /zh/newsletters/2021/10/13/#multiple-proposed-ln-improvements
-[lnd#5709]: /zh/newsletters/2021/10/27/#lnd-5709
 [2018 ln summit]: /zh/newsletters/2018/11/20/#特性新闻闪电网络协议-11-目标
 [2021 ln summit]: /zh/newsletters/2021/11/10/#ln-summit-2021-notes
 [stuckless payments]: /zh/newsletters/2019/07/03/#stuckless-payments

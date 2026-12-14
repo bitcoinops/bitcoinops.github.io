@@ -380,7 +380,7 @@ Russell O'Connor [提议][news185 txhash]了 CTV 和 APO 的替代方案——�
 [news230 jam]: /zh/newsletters/2022/12/14/#local-jamming-to-prevent-remote-jamming
 [news230 libsecp]: /zh/newsletters/2022/12/14/#libsecp256k1-0-2-0
 [news230 ln-mod]: /zh/newsletters/2022/12/14/#factory-optimized-ln-protocol-proposal
-[news230 rbf]: /zh/newsletters/2022/12/14/#rbf
+[news230 rbf]: /zh/newsletters/2022/12/14/#monitoring-of-full-rbf-replacements
 [news231 v3relay]: /zh/newsletters/2022/12/21/#v3-tx-relay
 [newsletters]: /zh/newsletters/
 [topics index]: /en/topics/
