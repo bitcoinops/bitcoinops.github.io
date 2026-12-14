@@ -434,7 +434,19 @@ FIXME
 
 {:#compactblocks}
 
-- **Compact block reconstruction:** FIXME
+- **Compact block reconstruction:** [Continuing][yir25 compactblockstats]
+  measurements of [compact block relay][topic compact block relay], 0xB10C
+  [reported][news431 compact] that from mid-July the monitored nodes
+  reconstructed only 1% to 5% of blocks without requesting transactions.
+  Investigators traced the missing transactions to chains of low-feerate
+  token mints pushed to nodes unannounced, each spending the previous
+  transaction's [pay-to-anchor][topic ephemeral anchors] output. Other
+  transactions spent those anyone-can-spend outputs mid-chain, replacing the
+  rest of the chain on nodes that accepted them. 0xB10C suspected the
+  combination caused much of the difference between mempools.
+  Reconstruction improved the day the chains stopped in mid-October. Earlier
+  in the year, Localhost Research [relaunched][news397 fibre] the FIBRE
+  block relay network.
 
 {:#miningpayouts}
 
@@ -680,5 +692,8 @@ December 22. The discussion is also recorded and will be available from our
 [news401 utreexod]: /en/newsletters/2026/04/17/#utreexod-0-5-released
 [news435 floresta]: /en/newsletters/2026/12/11/#floresta-0-10-0-adds-swiftsync
 [Bitcoin Core 31.0]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
+[yir25 compactblockstats]: /en/newsletters/2025/12/19/#compactblockstats
+[news431 compact]: /en/newsletters/2026/11/13/#continued-discussion-of-compact-block-reconstruction-stats
+[news397 fibre]: /en/newsletters/2026/03/20/#fibre-network-relaunched
 [newsletters]: /en/newsletters/
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
