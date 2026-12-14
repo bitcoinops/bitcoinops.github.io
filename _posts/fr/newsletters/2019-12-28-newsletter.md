@@ -657,7 +657,7 @@ rendent chacun le système meilleur sans le casser pour ceux qui sont déjà sat
 [bech32 analysis]: /en/newsletters/2019/12/18/#analysis-of-bech32-error-detection
 [bech32 malleability issue]: https://github.com/sipa/bech32/issues/51
 [bech32 sending support]: /fr/bech32-sending-support/
-[bitcoin core 0.18]: /en/newsletters/2019/05/07/#bitcoin-core-0-18-0-released
+[bitcoin core 0.18]: /fr/newsletters/2019/05/07/#bitcoin-core-0-18-0-publie
 [bitcoin core 0.19]: /en/newsletters/2019/11/27/#bitcoin-core-0-19-released
 [brd]: /fr/bech32-sending-support/#brd-field-report
 [breaking bitcoin]: /en/newsletters/2019/06/19/#breaking-bitcoin
@@ -670,7 +670,7 @@ rendent chacun le système meilleur sans le casser pour ceux qui sont déjà sat
 [cl repro]: https://github.com/ElementsProject/lightning/blob/master/doc/REPRODUCIBLE.md
 [cl signet]: /en/newsletters/2019/07/24/#c-lightning-2816
 [coredevtech amsterdam]: /en/newsletters/2019/06/12/#bitcoin-core-contributor-meetings
-[coshv]: /en/newsletters/2019/05/29/#proposed-transaction-output-commitments
+[coshv]: /fr/newsletters/2019/05/29/#proposition-dengagements-de-sorties-de-transaction
 [cryptoeconomic systems summit]: /en/newsletters/2019/10/16/#conference-summary-cryptoeconomic-systems-summit
 [cve-2014-3570]: https://www.reddit.com/r/Bitcoin/comments/2rrxq7/on_why_010s_release_notes_say_we_have_reason_to/
 [dual-funding serialization]: https://twitter.com/rusty_twit/status/1179976386619928576
@@ -687,14 +687,14 @@ rendent chacun le système meilleur sans le casser pour ceux qui sont déjà sat
 [libsecp256k1 sig speedup]: https://bitcoincore.org/en/2016/02/23/release-0.12.0/#x-faster-signature-validation
 [lightning loop]: /fr/newsletters/2019/03/26/#annonce-de-loop
 [ln1.1]: /fr/newsletters/2018/11/20/#nouvelles-des-fonctionnalités--objectifs-du-protocole-lightning-network-11
-[lnd 0.6-beta]: /en/newsletters/2019/04/23/#lnd-0-6-beta-released
+[lnd 0.6-beta]: /fr/newsletters/2019/04/23/#lnd-0-6-beta-publie
 [lnd 0.7-beta]: /en/newsletters/2019/07/03/#lnd-0-7-0-beta-released
 [lnd 0.8-beta]: /en/newsletters/2019/10/16/#upgrade-lnd-to-version-0-8-0-beta
 [lnd repro]: https://github.com/lightningnetwork/lnd/blob/master/build/release/README.md
-[lnd scb]: /en/newsletters/2019/04/09/#lnd-2313
+[lnd scb]: /fr/newsletters/2019/04/09/#lnd-2313
 [ln missed validation]: /en/newsletters/2019/10/02/#full-disclosure-of-fixed-vulnerabilities-affecting-multiple-ln-implementations
 [loop-in]: /en/newsletters/2019/07/03/#lightning-loop-supports-user-loop-ins
-[mcf]: /en/newsletters/2019/05/21/#talks-of-technical-interest-at-magical-crypto-friends-conference
+[mcf]: /fr/newsletters/2019/05/21/#presentations-d-interet-technique-a-la-conference-magical-crypto-friends
 [mit bitcoin expo]: /fr/newsletters/2019/03/19/#videos-de-la-mit-bitcoin-club-2019-expo-disponibles-nbsp
 [mpp implementation]: /en/newsletters/2019/12/18/#ln-implementations-add-multipath-payment-support
 [news33 reserves]: /fr/newsletters/2019/02/12/#publication-d-un-outil-pour-generer-et-verifier-des-preuves-de-possession-de-bitcoins
@@ -718,7 +718,7 @@ rendent chacun le système meilleur sans le casser pour ceux qui sont déjà sat
 [taproot review]: /en/newsletters/2019/10/23/#taproot-review
 [attaque de décalage temporel]: /fr/newsletters/2019/03/05/#lattaque-time-warp
 [index des sujets]: /en/topics/
-[trampoline proposed]: /en/newsletters/2019/04/02/#trampoline-payments-for-ln
+[trampoline proposed]: /fr/newsletters/2019/04/02/#paiements-trampoline-pour-ln
 [trampolines pr]: /en/newsletters/2019/08/07/#trampoline-payments
 [confiance aveugle]: https://www.archive.ece.cmu.edu/~ganger/712.fall02/papers/p761-thompson.pdf
 [twitter]: https://twitter.com/bitcoinoptech/

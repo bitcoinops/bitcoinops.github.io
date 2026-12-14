@@ -14,7 +14,7 @@ Exchange, et les changements notables dans les projets populaires d’infrastruc
 
 {% comment %}<!-- include references.md below the fold but above any Jekyll/Liquid variables-->{% endcomment %}
 {% include references.md %}
-{% include specials/2019-exec-briefing/fees.md %}
+{% include specials/2019-exec-briefing/fr/fees.md %}
 
 ## Mesures à prendre
 
@@ -57,7 +57,7 @@ Exchange, et les changements notables dans les projets populaires d’infrastruc
 
 - **Présentation : un retour aux frais :** pendant la Blockchain Week NYC plus tôt ce mois-ci, le contributeur de Bitcoin Optech Mike
   Schmidt a donné une présentation sur les frais de transaction Bitcoin lors du premier briefing d’Optech axé sur les dirigeants. La [vidéo
-  de sa présentation][vid return to fees] est désormais disponible. {{return-to-fees}}
+  de sa présentation][vid return to fees] est désormais disponible. {{return-to-fees-fr}}
 
 ## Proposition d'engagements de sorties de transaction
 
