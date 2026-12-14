@@ -111,7 +111,10 @@ test-after-build: build
 	done | grep .
 
 	## Check for broken links
-	bundle exec htmlproofer --disable-external --no-enforce-https --ignore-urls '/^\/bin/.*/' ./_site
+	## Load Ruby's OpenSSL before Typhoeus loads libcurl. On Netlify,
+	## loading the system libcrypto first can crash Ruby during startup.
+	bundle exec ruby -ropenssl -S htmlproofer --disable-external --no-enforce-https \
+	  --no-allow-hash-href --ignore-urls '/^\/bin/.*/' ./_site
 
 ## Tests to run last because they identify problems that may not be fixable during initial commit review.
 ## However, these should not be still failing when the site goes to production
