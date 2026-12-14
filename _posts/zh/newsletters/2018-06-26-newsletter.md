@@ -9,7 +9,7 @@ lang: zh
 version: 1
 
 excerpt: >
-  本期技术讨论通讯公告对 Bitcoin Core 旧版本的潜在漏洞公开，指向关于改进选币（Coin Selection）的 PR，并讨论 Bitcoin Core 多钱包模式下的动态钱包加载和卸载。
+  本期周报预告了即将披露的 Bitcoin Core 旧版本漏洞，介绍了改进选币算法的 PR，并讨论了如何在 Bitcoin Core 的多钱包模式下动态加载和卸载钱包。
 ---
 
 ## 欢迎

@@ -8,7 +8,7 @@ layout: newsletter
 lang: zh
 
 excerpt: >
-  本期特刊总结 2019 年全年比特币的值得注意发展。
+  本期 Optech 周报特刊回顾了 2019 年比特币的重要进展。
 ---
 {{page.excerpt}} 这是我们对 [2018 年总结][2018 summary]的续篇。
 
