@@ -247,7 +247,15 @@ FIXME
 
 {:#holepunching}
 
-- **TCP hole punching:** FIXME
+- **TCP hole punching:** 0xB10C [suggested][news406 holepunch] TCP hole
+  punching, in which two nodes behind home routers open connections to each
+  other at the same moment so that each router lets the other's traffic
+  through. It followed data indicating that [enabling][news365 natpmp]
+  automatic port forwarding by default in Bitcoin Core 30.0 had not made many
+  more home nodes reachable. More reachable honest nodes could make it harder
+  for attackers to [eclipse][topic eclipse attacks] a node. 0xB10C later
+  [explored][news430 holepunch] a design that needs no third-party
+  coordinator.
 
 <div markdown="1" class="callout" id="quantum">
 
@@ -606,6 +614,9 @@ December 22. The discussion is also recorded and will be available from our
 [news395 cost]: /en/newsletters/2026/03/06/#bitcoin-core-34616
 [news418 ratelimit]: /en/newsletters/2026/08/14/#replacing-per-peer-transaction-rate-limiting-with-global-rate-limits
 [news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
+[news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
+[news365 natpmp]: /en/newsletters/2025/08/01/#bitcoin-core-33004
+[news430 holepunch]: /en/newsletters/2026/11/06/#continued-discussion-of-tcp-hole-punching-for-home-nodes
 [news401 secp]: /en/newsletters/2026/04/17/#formal-verification-of-secp256k1-modular-scalar-multiplication
 [news419 libshrincs]: /en/newsletters/2026/08/21/#libshrincs-formally-verified-hash-based-signatures
 [news414 btcverified]: /en/newsletters/2026/07/17/#formal-verification-of-the-bitcoin-protocol
