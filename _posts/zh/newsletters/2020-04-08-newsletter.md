@@ -69,7 +69,7 @@ _在本节中，我们总结了一次最近的 Bitcoin Core PR 审查俱乐部�
 
 - [Eclair 0.3.4][] 已发布，支持开启价值超过 0.168 BTC 的通道（参见 [Newsletter #88][news88 eclair1323]），并支持[可重复构建][topic reproducible builds]（参见 [Newsletter #87][eclair determ]）。此外还包含缺陷修复和许多其他改进。详情请见其[发布说明][eclair 0.3.4]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

@@ -15,7 +15,7 @@ lang: zh
 
 - **<!--making-hardware-wallets-compatible-with-more-advanced-bitcoin-features-->****让硬件钱包兼容更多高级比特币功能：** Kevin Loaec 在 Bitcoin-Dev 邮件列表中[发起了一场讨论][loaec hww]，探讨如何改造硬件钱包，使它们能够处理比单签或多重签名更复杂的脚本。例如，允许硬件钱包处理通道内的 LN 支付，或来自[保险库][topic vaults]的支付。他的帖子很好地描述了当前硬件钱包无法处理的各种问题，但他指出所需的“改动可能非常困难”。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -48,7 +48,7 @@ lang: zh
 
 - [LND 0.12.0-beta.rc5][LND 0.12.0-beta] 是该 LN 节点下一个主要版本的最新候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口 (HWI)][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案 (BIPs)][bips repo]和[闪电网络规范 (BOLTs)][bolts repo]中值得注意的变更。*
 

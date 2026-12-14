@@ -79,7 +79,7 @@ exp(-45/12) # 45 分钟区块，12 分钟平均间隔
 
   如果你在会员公司工作，并对未来的 Optech 活动有任何请求或建议（例如地点、场地、日期、形式、主题，或其他任何方面），请[联系我们][optech email]。我们随时为会员公司服务！
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-lightning][core lightning repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

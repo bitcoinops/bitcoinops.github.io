@@ -27,7 +27,7 @@ lang: zh
 - [LND 0.13.0-beta.rc3][LND 0.13.0-beta]
   这是一个候选发布版本，增加了对修剪过的比特币全节点的支持，允许使用原子多路径支付（Atomic MultiPath，简称 [AMP][topic multipath payments]）来接收和发送付款，并提升了其[部分签名比特币交易（PSBT）][topic psbt]功能，还包含其他改进与错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *以下是本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更：*
 

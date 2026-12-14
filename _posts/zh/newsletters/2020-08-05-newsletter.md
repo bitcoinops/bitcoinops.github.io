@@ -60,7 +60,7 @@ lang: zh
 
   Minsc 策略对于大多数开发人员来说要容易分析得多，并且它能够利用 miniscript 将策略转换为比原始手工编写的脚本略小一些的脚本。
 
-## 最近转录的演讲与对话
+## 最近转录的演讲与对话 {#最近转录的演讲和对话}
 
 *[Bitcoin Transcripts][] 汇集了比特币技术演讲与讨论的转录稿。在这个月度栏目中，我们挑选上个月的部分转录稿加以介绍。*
 
@@ -84,7 +84,7 @@ lang: zh
 
 - [LND 0.11.0-beta.rc1][LND 0.11.0-beta] 是一个新大版本的首个候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 
@@ -115,7 +115,7 @@ lang: zh
 [LND 0.11.0-beta]: https://github.com/lightningnetwork/lnd/releases/tag/v0.11.0-beta.rc1
 [fee overpayment attack]: /zh/newsletters/2020/06/10/#fee-overpayment-attack-on-multi-input-segwit-transactions
 [news105 fee overpayment]: /zh/newsletters/2020/07/08/#bitcoin-core-19215
-[news107 notable]: /zh/newsletters/2020/07/22/#值得注意的代码与文档变更
+[news107 notable]: /zh/newsletters/2020/07/22/#值得注意的代码和文档更改
 [anchor spec discuss]: https://github.com/lightningnetwork/lightning-rfc/pull/688#issuecomment-661669232
 [ivgi minsc]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-July/018062.html
 [min.sc]: https://min.sc

@@ -21,7 +21,7 @@ lang: zh
 
   eltoo 机制的一个问题是，攻击者和诚实用户都可能试图从同一个先前状态花费。矿工和中继节点在各自的内存池中只会保留其中一笔交易，而攻击者可能有办法确保大家保留的那笔交易是旧状态。另一个问题是，攻击者可能会诱使诚实用户从某个中继节点未曾见过的状态进行花费，于是中继节点可能会拒绝这笔未确认交易，因为其父交易不可用。虽然这两个问题都不会阻止最终状态最终上链确认，但它们可以用于[交易钉住][topic transaction pinning]，使诚实用户其中一笔对时间敏感的交易无法及时确认。这些问题类似于在 [Newsletter #95][news95 ln atomicity] 中描述的 LN 支付原子性攻击。一种提议的缓解方法是设置专用节点（可能是 LN 路由软件的一部分），这些节点会寻找正在使用 eltoo 的情形，并利用自己对这一协议的了解告知矿工，哪笔交易才是真正最有利可图、值得打包的。
 
-## 实地报告：通过 segwit 和批处理本可节省 5 亿美元手续费
+## 实地报告：通过 segwit 和批处理本可节省 5 亿美元手续费 {#实地报告如何通过-segwit-和批量处理节省-5-亿美元的手续费}
 
 {% include articles/zh/veriphi-segwit-batching.md %}
 
@@ -65,7 +65,7 @@ lang: zh
 
 - [LND 0.11.0-beta.rc2][lnd 0.11.0-beta] 是该项目下一个主要版本的候选发布版本。它允许接受[大通道][topic large channels]（该功能默认关闭），并包含了许多后端功能改进，高级用户可能会感兴趣（详见[发行说明][lnd 0.11.0-beta]）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中的值得注意的变更。*
 

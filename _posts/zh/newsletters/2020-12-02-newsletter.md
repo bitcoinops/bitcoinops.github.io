@@ -35,7 +35,7 @@ lang: zh
 - [Rust-Lightning 0.0.12][] 是一个更新了多个 API 的版本，使其更易于使用，并新增了“测试版状态”的 C/C++ 绑定（参见 [Newsletter #115][news115 rl bindings]）。
 - [Bitcoin Core 0.21.0rc2][Bitcoin Core 0.21.0] 是该全节点实现及其配套钱包等软件的下一个主要版本的候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

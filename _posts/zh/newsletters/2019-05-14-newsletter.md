@@ -215,7 +215,7 @@ lang: zh
 
 树的最大深度为 32 层，因此一棵树最多可容纳约四十亿个脚本。但在任何一笔花费交易中只会出现其中一个脚本，而且只需生成 32 个与默克尔树直接相关的哈希，就能证明该脚本属于这棵树——这意味着，比我们这个简单 HTLC 更复杂的脚本可以获得比上面大得多的效率提升（更多信息请参阅专讲 [MAST][] 的文章）。
 
-### 使用 Tapscript 后的脚本细微变化
+### 使用 Tapscript 后的脚本细微变化 {#使用-tapscript-的轻微脚本更改}
 
 在 Taproot 中使用比特币 Script 时，一些规则有了变化，最值得注意的是：
 
@@ -262,7 +262,7 @@ wiki page for changes -->{% endcomment %}
 
 {% include specials/bech32/zh/09-qrcode.md %}
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo] 中的值得注意的变更。*
 

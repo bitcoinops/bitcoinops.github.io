@@ -19,7 +19,7 @@ lang: zh
 
 - **<!--rbf-usability-study-published-->****发布 RBF 可用性研究：**2018 年确认的交易中，只有约 6% 发出信号表示支持 [BIP125][] 自愿启用的手续费替换（RBF）。为此，Optech 贡献者 Mike Schmidt 对近二十个流行的比特币钱包、区块浏览器和其他服务做了一项[考察][rbf report]，了解它们如何处理发送或接收 RBF 交易（包括手续费追加）。报告用截图举例，展示了众多系统处理 RBF 交易的好做法与坏做法。列出问题示例并不是为了批评这些系统的开拓者，而是帮助所有比特币开发者掌握 RBF 提供的强大手续费管理能力。报告最后基于所收集的示例，汇总了给开发者的建议。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

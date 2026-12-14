@@ -46,7 +46,6 @@ Bitcoin Core 即将发布一个新的维护版本，其中包含中继策略的�
 
     [BIP174 的提议实现][PR12136]此前已被列入 Bitcoin Core 的[高优先级审查队列][high priority]，本周引发了大量讨论：至少发现了一个 bug，也有协议开发者建议将提案的部分内容拆分。
 
-[BIP174]: https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki
 [PR12136]: https://github.com/bitcoin/bitcoin/pull/12136
 [high priority]: https://github.com/bitcoin/bitcoin/projects/8
 

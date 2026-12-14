@@ -25,7 +25,7 @@ lang: zh
 
   这确实给独立开发者或其他第三方提供了一个好机会：可以另建一个项目，提供库、本地程序或 RPC 接口，为那些能与 Bitcoin Core 配合良好的工具函数提供稳定的调用接口；这个项目甚至可以提供一些 Bitcoin Core 已经支持、但面向不运行节点的用户的工具函数。会议期间和[会议之后][core dev log]，都讨论了一些实现这类工具的想法。
 
-## 闪电网络应用驻留项目视频
+## 闪电网络应用驻留项目视频 {#闪电网络应用实习视频}
 
 如之前 [Newsletter #19][newsletter #19] 中所述，Chaincode Labs 最近举办了一个为期五天、面向闪电网络应用开发的[驻留项目][residency program]，其中包含该领域专家的演讲。[演讲][presentations]与[驻留者演示][resident demos]的视频现已发布到网上，专家演讲的幻灯片也一并发布。以下演讲可能对会员特别有吸引力：
 
@@ -37,7 +37,7 @@ lang: zh
 
 - **<!--zap-ux-design-and-product-approach-->**[**Zap——用户体验、设计与产品思路**][mallers video] - [Jack Mallers][mallers]，Zap 的创始人，讲述了他对产品设计和用户体验的看法。闪电网络有潜力解决许多与使用比特币相关的用户体验问题，但也带来了它自身的一些用户体验挑战。Jack 讲述了他如何在 Zap 中考虑用户体验、构建产品时遇到哪些用户体验挑战，以及他如何解决这些问题。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-lightning][core lightning repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

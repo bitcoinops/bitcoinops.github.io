@@ -58,7 +58,7 @@ lang: zh
 
 - [Bitcoin Core 0.21.1rc1][Bitcoin Core 0.21.1] 是 Bitcoin Core 某个版本的候选发布，该版本包含所提议的 [taproot][topic taproot] 软分叉的激活逻辑。Taproot 使用 [schnorr 签名][topic schnorr signatures]，并允许使用 [tapscript][topic tapscript]。这三者分别由 BIPs [341][BIP341]、[340][BIP340] 和 [342][BIP342] 规定。此外，该版本还包含向 [BIP350][] 规定的 [bech32m][topic bech32] 地址付款的能力，尽管在主网上付给这类地址的比特币，在使用这类地址的软分叉（如 taproot）激活之前并不安全。该版本还包括错误修复和小幅改进。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

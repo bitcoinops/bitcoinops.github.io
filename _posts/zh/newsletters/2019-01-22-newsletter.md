@@ -21,7 +21,7 @@ lang: zh
 
 如果你更喜欢听音频而不是阅读每周的 Optech Newsletter，World Crypto Network 的 Max Hillebrand 已录制了迄今为止每一期的朗读版，合计提供超过 6 小时的 Bitcoin 技术新闻。音频和视频可在 [YouTube][wcn optech playlist] 上获取，纯音频还可通过 [iTunes][wcn itunes] 和 [acast][wcn acast] 以播客形式收听。Optech 感谢 Max 自愿承担朗读工作，并且录得如此出色。我们鼓励所有更愿意以视频或音频形式接收 Newsletter 的读者关注 Max，以收听今后的朗读。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

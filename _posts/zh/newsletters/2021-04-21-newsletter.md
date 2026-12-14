@@ -31,7 +31,7 @@ lang: zh
 
 - **<!--sapio-public-launch-->****Sapio 公开发布：** Jeremy Rubin [在][rubin sapio] Bitcoin-Dev 邮件列表上发帖宣布，他已公开 Sapio 智能合约开发工具包。这是一个基于 Rust 的库及相关工具，可用来创建能用 Bitcoin Script 表达的智能合约。该语言最初是为了利用 Rubin 提议的 [OP_CHECKTEMPLATEVERIFY][topic op_checktemplateverify] 操作码（`OP_CTV`）而设计的，但它可以借助一个可信的签名预言机来模拟该操作码，以及 taproot 等比特币其他潜在功能的存在。除 Sapio 库之外，此次发布还包含详尽的文档和一个实验性前端。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -53,7 +53,7 @@ lang: zh
 
 - [Bitcoin Core 0.21.1rc1][Bitcoin Core 0.21.1] 是一个 Bitcoin Core 版本的候选发布，如果激活，将强制执行提议的 [taproot][topic taproot] 软分叉规则，该软分叉使用 [schnorr 签名][topic schnorr signatures]并允许使用 [tapscript][topic tapscript]。这些分别由 BIPs [341][BIP341]、[340][BIP340] 和 [342][BIP342] 规定。此外，还包括向 [BIP350][] 规定的 [bech32m][topic bech32] 地址付款的能力，尽管在主网上付给这类地址的比特币，在使用这类地址的软分叉（如 taproot）激活之前并不安全。该版本还包括错误修复和小幅改进。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 
@@ -78,6 +78,8 @@ lang: zh
 - [HWI #498][] 增加了使用 BitBox02 硬件钱包签署任意比特币风格消息的支持。
 
 - [BTCPay Server #2425][] 增加了接收 [payjoin][topic payjoin] 支付的支持，即使地址与 BTCPay 发票无关也能收款。
+
+<span id="脚注"></span>
 
 {% include references.md %}
 {% include linkers/issues.md issues="21377,21686,21602,4444,4588,5193,5154,5187,858,856,498,2425" %}

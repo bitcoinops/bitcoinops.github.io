@@ -36,7 +36,7 @@ lang: zh
 
   有两种方法可以让节点表明自己是否愿意参与地址中继——按节点的方法和按连接的方法。按节点的方法可以很方便地建立在已为 addrv2 消息开展的工作之上（参见 [Newsletter #37][news37 addrv2]），但不如按连接的方法灵活。特别是，按连接的方法可以让节点把一部分连接专门用于交易中继，另一部分专门用于地址中继，从而可能带来隐私上的好处。Naumenko 的邮件希望全节点和轻量级客户端的实现者反馈更倾向于哪种方法。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

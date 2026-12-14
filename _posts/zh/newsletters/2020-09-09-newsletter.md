@@ -21,7 +21,7 @@ lang: zh
 
   - **<!--costless-scorched-earth-->****无成本焦土策略：**如果参与方预先签署一组相互冲突的替代交易（这些交易表明支持自愿启用的[手续费替换（RBF）][topic rbf]），从而让手续费追加成为可能，那么对手方在收完自己的新 UTXO 之后，就可能广播其中手续费最高的那笔替代交易。这不会给他们带来收益，但高额手续费会从诚实方 UTXO 的价值中扣除，所以攻击者没有任何成本。
 
-  - **<!--costless-pinning-theft-->****无成本钉住盗窃：**与上述类似，如果同一笔交易存在费率不同的多个版本，攻击方对手可以先广播低费率版本，再用[交易钉住][topic transaction pinning]手法让它无法实际完成手续费追加。如果攻击得手，攻击者就能花掉受害者的资金；如果没得手，只要他们本来就打算发送那些用于钉住的交易（例如本来就打算整理 UTXO），可能也不会多花什么成本。
+  - **<!--costless-pinning-theft-->****无成本钉住盗窃：**与上述类似，如果同一笔交易存在费率不同的多个版本，恶意对手方可以先广播低费率版本，再通过[交易钉住][topic transaction pinning]使追加手续费变得不切实际。如果攻击得手，攻击者就能花掉受害者的资金；如果没得手，只要他们本来就打算发送那些用于钉住的交易（例如本来就打算整理 UTXO），可能也不会多花什么成本。
 
   讨论中提出了几种可能的解决方案。最有希望的[方案][belcher collateral]是：要求任何花掉 coinswap UTXO 的人，都把自己另一个 UTXO 的一部分价值用于支付手续费。这种*抵押支付*可以消除上述攻击的无成本特性。要彻底解决这些攻击，可能还需要一些与时间锁相关的其他更改，例如使用 1 个区块的相对时间锁（`1 OP_CSV`）来防止钉住。
 
@@ -57,7 +57,7 @@ lang: zh
   a4link="https://bitcoincore.reviews/19339#l-115"
 %}
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的更改。*
 

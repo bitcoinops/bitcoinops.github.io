@@ -26,7 +26,7 @@ lang: zh
 
   目前整个讨论帖已有 20 多条消息，还衍生出一场关于 `OP_CAT` 的[讨论][cat spinoff]。希望这场讨论能解决 noinput 相关的重大未决问题，让该提案重回正轨，争取被纳入后续的软分叉。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

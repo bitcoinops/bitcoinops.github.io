@@ -26,7 +26,7 @@ lang: zh
 
 - **<!--request-for-comments-on-limiting-ln-gossip-updates-to-once-per-day-->****关于将 LN gossip 更新限制为每天一次的征求意见：** Rusty Russell 在 Lightning-Dev 邮件列表上[发帖][less gossip]，谈了他打算把 C-Lightning 接受的 gossip 更新数量在正常情况下限制为每天一次。按他基于当前网络特征所做的估算，这应能把 gossip 更新占用的带宽限制在每天约 12 MB，从而使 LN 更容易在慢速设备（如单板计算机）和低带宽网络连接上使用。他希望任何认为这会给现有实现的用户带来问题的人反馈意见。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

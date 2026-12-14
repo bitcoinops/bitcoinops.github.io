@@ -76,7 +76,7 @@ endcomment %}
 - [LND 0.10.0-beta.rc6][lnd 0.10.0-beta] 允许测试 LND 的下一个大版本。
 - [C-Lightning 0.8.2-rc3][c-lightning 0.8.2] 是 C-Lightning 下一版本的最新候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[Rust-Lightning][rust-lightning repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

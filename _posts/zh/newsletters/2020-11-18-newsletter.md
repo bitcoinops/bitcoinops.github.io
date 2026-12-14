@@ -17,7 +17,7 @@ lang: zh
 
 *本周无重要的比特币技术新闻。*
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -33,7 +33,7 @@ lang: zh
 
 - [C-Lightning 0.9.2rc1][C-Lightning 0.9.2] 是 C-Lightning 下一个维护版本的候选发布，包含新功能、选项更新和错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中的值得注意的变更。*
 

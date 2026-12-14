@@ -24,7 +24,7 @@ lang: zh
 
   Belcher 的提案建议，当两种方式都可用时，钱包以 50% 的概率随机选用 nLockTime 或 nSequence。总体而言，如果该提案得到实施，使用常规单签交易或不复杂多重签名的用户就能与合约协议的用户合流，共同提升彼此的隐私性与可替代性。
 
-## 实地报告：使用 RBF 和批量添加
+## 实地报告：使用 RBF 和批量添加 {#实地报告-使用-rbf-和批量添加}
 
 {% include articles/zh/cardcoins-rbf-batching.md %}
 
@@ -42,7 +42,7 @@ lang: zh
 - [LND 0.13.0-beta.rc5][LND 0.13.0-beta]
   这是一个候选发布版本，增加了对修剪过的比特币全节点的支持，允许使用原子多路径支付（Atomic MultiPath，简称 [AMP][topic multipath payments]）接收和发送付款，并提升了其[部分签名比特币交易（PSBT）][topic psbt]功能，还包含其他改进及错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *以下是本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更：*
 

@@ -46,7 +46,7 @@ lang: zh
 
   在 Bitcoin Core 开发者完成即将发布的 0.21 版本的工作之后，这次调查的结果很可能会帮助他们选定后续版本中 taproot 将要采用的激活参数。当然，软分叉能否真正强制执行，取决于它能否获得用户的广泛支持——用户也可能决定采用别的激活机制。欢迎在 [##taproot-activation][] IRC 聊天室中进一步讨论激活参数（[日志][##taproot-activation logs]）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口 (HWI)][hwi repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中的值得注意的变更。*
 

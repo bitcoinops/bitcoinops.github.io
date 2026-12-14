@@ -23,7 +23,7 @@ lang: zh
 
 - **<!--bech32-address-updates-->****Bech32 地址更新：** Russell O'Connor 在 Bitcoin-Dev 邮件列表上[回复][oconnor post]了 Pieter Wuille 去年 11 月的一篇帖子（参见 [Newsletter #77][news77 bech32]），议题是修改 [BIP173][]，只允许 20 或 32 字节的见证程序，以尽量降低用户因笔误而把比特币不可挽回地发送到错误地址的风险。O'Connor 提出反提案：只要某个见证程序的地址比次短的地址多五个字符，就可以允许，上限是共识规定的见证程序长度限制。该反提案在邮件列表上没有引起讨论，但一份更新 BIP173 的 [PR][BIPs #945] 收到了若干评论。截至本文撰写时，对于应采用何种长度限制，尚未得出结论。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -46,7 +46,7 @@ lang: zh
 
 - [C-Lightning 0.9.0rc2][C-Lightning 0.9.0] 是一个即将到来的大版本的候选发布。它新增了对本 Newsletter 的*值得注意的代码变更*部分所述更新版 `pay` 命令和新 `keysend` RPC 的支持，此外还包含若干其他值得注意的变更和多项错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

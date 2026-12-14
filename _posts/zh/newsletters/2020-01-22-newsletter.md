@@ -21,7 +21,7 @@ lang: zh
 
   本周 Chris Stewart [宣布][stewart dlc]，几位开发者正在制定一份使用 DLC 的规范，目标是做出一种可互操作的设计，供不同软件（包括 LN 实现）之间使用。当前规范见他们的[仓库][dlcspecs]。对 DLC 感兴趣的读者也可以看看[无脚本脚本][scriptless scripts examples]仓库，其中记录了数字签名方案在合约协议中的其他巧妙应用。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -29,7 +29,7 @@ lang: zh
 
 - **<!--wasabi-notes-rbf-on-incoming-transactions-->****Wasabi 在入账交易中标注 RBF：** Wasabi 的入账交易通知现在会[标注 RBF 信号][wasabi rbf notification]，并说明该交易是否为替代交易。为了增强隐私，Wasabi 还会随机对 2% 的交易[发出 RBF 信号][wasabi rbf signaling]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT][bolts repo] 中值得注意的变更。*
 

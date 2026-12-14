@@ -24,7 +24,7 @@ lang: zh
 
   有意参与的人应尽快 [RSVP][tr rsvp]，以便组织者估算总参与人数并开始组建学习小组。要注册或了解更多信息，请参阅 [Taproot Review][tr] 仓库。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -32,7 +32,7 @@ lang: zh
 
 - **<!--blockstream-green-tor-support-->****Blockstream Green Tor 支持：** Blockstream Green 钱包的 3.2.4 版本为 iOS 和 Android [增加了内置的 Tor 支持][blockstream green tor article]。尽管之前的 Android 版本支持 Tor，但它需要一个单独的应用程序，而现在 Android 和 iOS 版本都已捆绑了 Tor 支持。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo] 和 [闪电网络规范（BOLTs）][bolts repo] 中值得注意的变更。*
 

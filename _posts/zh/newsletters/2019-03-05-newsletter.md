@@ -44,7 +44,7 @@ lang: zh
 
   该提案计划使用 [BIP9][] 激活机制，信号从 2019 年 8 月 1 日开始，如果未激活则在一年后结束。由于这仍然是一个提案，需要协议专家进行评估，在完整节点中实现（参见 Corallo 的 [PR][Bitcoin Core #15482]），并被用户自愿采用以便强制执行。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo]中值得注意的变更。*
 
@@ -111,7 +111,7 @@ Bitcoin 0.1 及其后所有版本实现的共识规则要求，一个区块的�
 
 - **<!--proposal-to-use-timewarp-to-eliminate-the-need-for-hard-forks-->**Mark Friedenbach 的[使用时间扭曲消除硬分叉需求的提议][Friedenbach proposal]；另请参见我们在 [Newsletter #16][] 中的摘要——而所提议的清理软分叉恰好消除了使用这个有争议想法的可能
 
-### 默克尔树攻击
+### 默克尔树攻击 {#merkle-树攻击}
 
 Bitcoin 用一棵*默克尔树*把区块内的所有交易汇集成一个 32 字节的哈希，也就是包含在区块头里的*默克尔根*。借助默克尔树，掌握完整区块的人可以向只掌握某笔交易的人证明该交易确实被打包进了区块：他只需提供一串把该交易连到默克尔根的 32 字节哈希。
 

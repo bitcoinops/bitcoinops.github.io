@@ -21,7 +21,7 @@ lang: zh
 
   - ​**​<!--irc-meeting-->​***IRC 会议：* 如 [Newsletter #181][news181 ctv meets] 所预告，Rubin 还主持了系列会议中的首场 CTV 讨论会议。[会议记录][log ##ctv-bip-review]和 Rubin 提供的[总结][rubin meeting summary]已公开。部分参会者明确支持该提案，但另一些参与者表达了技术性质疑，至少部分与 Peter Todd 此前的邮件观点相似。下次会议计划更深入地探讨 CTV 的某些应用案例，这可能有助于验证该提案是否确实能为大量比特币用户提供具有吸引力的实用场景。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -37,7 +37,7 @@ lang: zh
 - ​**​<!--block-explorer-mempool-v2-3-0-released-->​**​**​区块浏览器 Mempool v2.3.0 发布：​**​
   Mempool [v2.3.0][mempool v2.3.0] 及 [mempool.space][mempool.space] 网站新增版本与锁定时间数据、十六进制交易广播功能、“花费 Taproot 输出的交易标签”等改进。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LDK][ldk repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口 (HWI)][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案 (BIPs)][bips repo]和[闪电网络规范 (BOLTs)][bolts repo]的值得注意的变更。*
 

@@ -26,7 +26,7 @@ lang: zh
 
 - **<!--dns-records-for-ln-nodes-->****LN 节点的 DNS 记录：** Andy Schroder 在 Lightning-Dev 邮件列表[提议][schroder post]标准化使用一组 DNS 记录，将域名解析为 LN 节点的 IP 地址和公钥。截至撰稿时，该讨论仍在进行中。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -52,7 +52,7 @@ lang: zh
 
 - [Bitcoin Core 0.21.2rc2][bitcoin core 0.21.2] 是 Bitcoin Core 的维护版本候选发布，包含多个错误修复和小幅改进。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#显著代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 

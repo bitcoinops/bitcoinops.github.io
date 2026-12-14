@@ -49,7 +49,7 @@ lang: zh
 
 - [C-Lightning 0.10.2rc2][] 是候选发布，[包含][decker tweet]对[不经济输出安全问题][news170 unec bug]的修复、更小的数据库体积，以及 `pay` 命令有效性的提升（详见下文*值得注意的变更*章节）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 

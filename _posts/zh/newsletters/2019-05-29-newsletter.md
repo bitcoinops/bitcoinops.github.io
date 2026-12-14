@@ -123,7 +123,7 @@ endcomment %}
 
 - **<!--fee-negotiations-in-lightning-->**[闪电网络中的手续费协商。]({{bse}}87586) Mark H 以一笔四跳的 LN 支付为例，说明了手续费是如何协商的。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo]中的值得注意的变更。*
 

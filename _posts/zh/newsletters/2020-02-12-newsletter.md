@@ -19,7 +19,7 @@ lang: zh
 
   工作坊之后，CTV 提议者 Jeremy Rubin 宣布了一个[邮件列表][ctv mailing list]，用来协调今后对 BIP119 提案的审查和讨论。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT][bolts repo] 中值得注意的变更。*
 

@@ -73,7 +73,7 @@ lang: zh
 
 - [LND 0.14.0-beta.rc3][] 是候选版本，包含额外的[日食攻击][topic eclipse attacks]防护（见 [周报 #164][news164 ping]）、远程数据库支持（[周报 #157][news157 db]）、更快的寻路（[周报 #170][news170 path]）、Lightning Pool 用户体验改进（[周报 #172][news172 pool]）以及可重复使用的 [AMP][topic amp] 发票（[周报 #173][news173 amp]），此外还有许多其他功能与错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo] 本周值得注意的变更。*
 

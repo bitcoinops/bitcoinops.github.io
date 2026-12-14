@@ -51,7 +51,7 @@ lang: zh
 
 - [LND 0.12.0-beta.rc5][LND 0.12.0-beta] 是该 LN 节点下一个主要版本的最新候选发布。它让[锚定输出][topic anchor outputs]成为承诺交易的默认配置，并在其[瞭望塔][topic watchtowers]实现中加入对锚定输出的支持，从而降低成本、提高安全性。该版本还增加了创建和签署[部分签名比特币交易（PSBT）][topic psbt]的通用支持，并包含若干错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口 (HWI)][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[比特币改进提案 (BIPs)][bips repo]和[闪电网络规范 (BOLTs)][bolts repo]中值得注意的变更。*
 

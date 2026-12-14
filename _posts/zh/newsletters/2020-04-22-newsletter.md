@@ -17,7 +17,7 @@ lang: zh
 
 - **<!--vaults-prototype-->****保险库原型：** Bryan Bishop 已[宣布][bishop vaults]了 [Newsletter #59][news59 vaults] 中描述的保险库[契约][topic covenants]（vault covenant）的 [Python 原型][vaults prototype]。该机制使用临时密钥和预签名的时间锁定交易，让你能检测到有人曾在一次盗窃企图中使用你的某个私钥。随后，你（或代你行动的瞭望塔）可以启动应急协议，追回大部分受保护的资金。该原型还包含用 [BIP119][] 提议的操作码 `OP_CHECKTEMPLATEVERIFY` 实现同一基本机制的版本。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -39,7 +39,7 @@ lang: zh
 
 - [C-Lightning 0.8.2-rc1][c-lightning 0.8.2] 是 C-Lightning 下一版本的首个候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[Rust-Lightning][rust-lightning repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

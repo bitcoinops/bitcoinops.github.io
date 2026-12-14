@@ -38,7 +38,7 @@ lang: zh
 
 - [C-Lightning 0.9.2][C-Lightning 0.9.2] 是 C-Lightning 下一个维护版本的正式发布。除了其他新功能和错误修复之外，它还包含“新的 CLI 级通知、更好的通道状态报告，以及稳定的插件挂钩调用顺序”。发布说明确实提醒：本版本生成的[部分签名比特币交易（PSBT）][topic psbt]会被某些旧版本的 Bitcoin Core（0.20.0 及更早版本）拒绝；这是为防范可能的[手续费超额支付攻击][fee overpayment attack]，而对 [PSBT 规范][news109 bips948] 和 [Bitcoin Core][news105 core19215] 所做改动带来的结果。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口 (HWI)][hwi repo]、[比特币改进提案 (BIPs)][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

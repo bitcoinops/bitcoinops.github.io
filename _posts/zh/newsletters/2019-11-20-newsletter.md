@@ -20,7 +20,7 @@ lang: zh
 
 - **<!--mailing-list-downtime-->****邮件列表停机：**上周，由于一次事先未通知的服务器迁移，Bitcoin-Dev 和 Lightning-Dev 两个邮件列表都经历了[停机][bishop migration]。截至本文撰写时，两个列表都已恢复正常。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的变化}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -28,7 +28,7 @@ lang: zh
 
 - **<!--wasabi-includes-bitcoin-core-node-->****Wasabi 内置 Bitcoin Core 节点：**作为持续整合 Bitcoin Core 的一部分，Wasabi 合并了一项功能，可以在 Wasabi 界面内一键[运行 Bitcoin Core 节点][wasabi bitcoin core bundle]。Bitcoin Core 二进制文件随 Wasabi 安装包一同分发，并由 Wasabi 维护者做 PGP 验证。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变化}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案 (BIPs)][bips repo] 和 [Lightning BOLTs][bolts repo] 中值得注意的变更。*
 

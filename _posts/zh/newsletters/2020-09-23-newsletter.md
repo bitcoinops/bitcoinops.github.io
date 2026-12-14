@@ -58,7 +58,7 @@ lang: zh
 
   文章指出，[Miniscript][topic miniscript] 编译器已更新，以尽可能处理这些可能的冲突。当满足某个脚本的某一种或多种方式中存在相互冲突的锁时，它会识别出来并返回警告。由于存在冲突，它也无法给出该脚本的完整分析。此外，策略语言的编译器现在会在混用时间锁和高度锁的策略上刻意报错，例如 `thresh(3,after(1),after(500000001),pk(A))`。注意：截至本文撰写时，这一更改只是 Rust 版 Miniscript 库的一个[待合并 PR][rust-miniscript #121]，尚未传播到 [miniscript][miniscript demo] 或 [minsc][] 的在线演示。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -80,7 +80,7 @@ lang: zh
 
 - [LND 0.11.1-beta.rc4][lnd 0.11.1-beta] 是一个次要版本的候选发布版本。其发布说明把自己的更改概括为：“若干可靠性改进、一些 macaroon [认证令牌]升级，以及一项让我们这版[锚点承诺][topic anchor outputs]符合规范的更改。”
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的更改。*
 
@@ -123,7 +123,7 @@ lang: zh
 
 - [LND #4606][] 和 [#4592][lnd #4592] 提升了 LND 对[锚定输出][topic anchor outputs]做手续费追加的有效性。第一个 PR 计算确认子锚定交易及其父承诺交易所需的费率。第二个 PR 使节点在承诺交易需要于接下来若干区块内确认时，自动进行手续费追加。<!-- 目前为 6 个区块，但在 #4592 的讨论中计划未来使其动态化，因此此处使用“若干区块” -->
 
-## 脚注
+## 脚注 {#注释}
 
 [^final-sequence]:
     基于交易 nLockTime 的时间锁和高度锁比这里描述的稍复杂一些，因为还要与交易的一个或多个 nSequence 字段交互。如果所有 nSequence 字段都被设为最大值（`0xffffffff`），那这笔交易就可以被打包进任何区块。关于 nLockTime 与 nSequence（以及签名哈希标志）之间这种交互可能的动机，详见一封[电子邮件][hearn high frequency]，其中引述了据称出自中本聪的话。

@@ -15,7 +15,7 @@ lang: zh
 
   对用户和企业来说，最安全的做法是运行自己的、强制执行 taproot 规则的节点（例如 Bitcoin Core 22.0），并且只接受由该节点确认的交易。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -49,7 +49,7 @@ lang: zh
 
 - [LND 0.14.0-beta.rc4][] 是候选版本，除许多其他功能与错误修复外，还包含额外的[日食攻击][topic eclipse attacks]防护（见 [周报 #164][news164 ping]）、远程数据库支持（[周报 #157][news157 db]）、更快的寻路（[周报 #170][news170 path]）、Lightning Pool 用户体验改进（[周报 #172][news172 pool]），以及可重复使用的 [AMP][topic amp] 发票（[周报 #173][news173 amp]）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#重要代码与文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo] 的值得注意的变更。*
 

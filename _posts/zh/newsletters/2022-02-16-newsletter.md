@@ -13,7 +13,7 @@ lang: zh
 
 - **<!--simplified-alternative-to-op-txhash-->****简化版 `OP_TXHASH` 的替代方案：** 在关于启用[契约][topic covenants]的操作码（参见 [Newsletter #185][news185 composable]）的持续讨论中，Rusty Russell [提议][russell op_tx]，`OP_TXHASH` 所提供的功能可以通过现有的 `OP_SHA256` 操作码加上一个新的 `OP_TX` 操作码来实现，后者接受与 `OP_TXHASH` 相同的输入。新的操作码会把花费交易中的序列化字段提供给 [tapscript][topic tapscript]。脚本随后可以直接检测这些字段（例如：交易版本号是否大于 `1`？），或者对数据进行哈希，并借助此前提出的 [OP_CHECKSIGFROMSTACK][topic op_checksigfromstack] 操作码将其与签名进行比对。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务与客户端软件的变更}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 

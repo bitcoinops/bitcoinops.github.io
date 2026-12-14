@@ -35,7 +35,7 @@ lang: zh
 - **<!--why-are-there-several-round-number-transactions-with-no-change-->**[为什么有几笔整数金额的交易没有找零？]({{bse}}107418)
   Shm 询问了一系列相关交易，这些交易有多个输入，但仅有一个无找零的整数金额输出。Murch 在回答中描述了[避免找零][bitcoin wiki change avoidance]的概念，尤其是在拥有大量 UTXO 的钱包中。避免找零可以减少交易大小、降低未来手续费、整合 UTXO，并提高隐私性。
 
-## 准备 Taproot #6：在使用中学习 Taproot
+## 准备 Taproot #6：在使用中学习 Taproot {#准备-taproot-6通过使用学习-taproot}
 
 *关于开发者与服务提供商如何为即将在区块高度 {{site.trb}} 激活的 Taproot 做准备的[系列][series preparing for taproot]周更文章。*
 
@@ -49,7 +49,7 @@ lang: zh
 
 - [C-Lightning 0.10.1rc1][C-Lightning 0.10.1] 是一次升级的候选版本，包含许多新功能、若干错误修复，以及若干处对仍在开发中的协议的更新（包括[双向资助][topic dual funding]和[offers][topic offers]）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#重要的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 
@@ -107,7 +107,7 @@ lang: zh
 
 - [BIPs #1139][] 添加了 [BIP371][]，其中规定了在 [taproot][topic taproot] 交易中使用[部分签名比特币交易（PSBT）][topic psbt]（包括[版本 0][BIP174]和[版本 2][BIP370]）所需的新字段。此前的讨论见 [Newsletter #155][news155 tr psbts]。
 
-## 致谢与更正
+## 致谢与更正 {#致谢与修改}
 
 我们最初对 Bitcoin Core PR #22387 的描述错误地声称新速率限制比测得速率高 40 倍。正确数据应为 4 倍。感谢 Amiti Uttarwar 指出此错误。
 

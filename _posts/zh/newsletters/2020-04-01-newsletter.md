@@ -31,7 +31,7 @@ lang: zh
 
 - **<!--proposed-update-to-bip322-generic-signmessage-->****BIP322 通用 `signmessage` 的提议更新：** 几周前，围绕[通用 signmessage][topic generic signmessage]协议的未来展开了一场讨论（见 [Newsletter #88][news88 bip320]）。此后，Karl-Johan Alm [提议][alm bip322 update]做一次简化：移除为不同脚本把多条已签名消息打包在一起的能力，并移除一个未被使用的抽象层，而这一抽象本可以让协议更容易扩展出类似 [BIP127][] 储备证明的功能。欢迎任何对该变更有反馈的人回复邮件列表中的讨论帖，或在[更新草案 BIP 的 PR][BIPs #903] 下留言。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

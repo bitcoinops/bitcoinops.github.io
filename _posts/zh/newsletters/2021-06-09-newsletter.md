@@ -9,7 +9,7 @@ lang: zh
 ---
 本周的 Newsletter 描述了一个提案，让闪电网络（LN）节点无需始终把私钥保持在线就能接收付款。此外，还包含我们常规的 Bitcoin Core PR 审查俱乐部会议摘要，以及关于新软件版本与候选发布的公告，以及对热门比特币基础设施软件值得注意的变更的描述。
 
-## 新闻
+## 新闻 {#news}
 
 - **<!--receiving-ln-payments-with-a-mostly-offline-private-key-->****使用大部分离线私钥接收闪电网络支付：**2019 年，开发者 ZmnSCPxj [提出][zmn ff]了一种替代方案，用来封装待处理的 LN 支付（[HTLC][topic htlc]），从而减少接收一笔支付所需的网络带宽和延迟。最近，Lloyd Fournier 提出，这个想法或许也能让节点无需私钥保持在线，就能接受多笔传入的 LN 付款。该方案确实有一些缺点：
 
@@ -32,11 +32,11 @@ lang: zh
 本次审查俱乐部在深入探讨代码改动前，首先讨论了以下一些通用问题：
 
 {% include functions/details-list.md
-  q0="**<!--q0-->**这个 PR 是一次重构，不应改变任何功能行为。我们可以通过哪些方式来验证这一点？"
+  q0="**<!--q0-->**这个拉取请求是一次重构，不应改变任何功能行为。我们可以通过哪些方式来验证这一点？"
   a0="仔细审阅代码、运行测试、增加测试覆盖率、插入断言或自定义日志记录、使用 `--enable-debug` 编译、在应用更改后运行 bitcoind 并使用 GDB 或 LLDB 等调试器单步跟踪代码。"
   a0link="https://bitcoincore.reviews/21767#l-53"
 
-  q1="**<!--q1-->**该 PR 属于一个更大项目的一部分，旨在把 Bitcoin Core 的共识引擎模块化并分离出去。这样做有哪些好处？"
+  q1="**<!--q1-->**该拉取请求属于一个更大项目的一部分，旨在把 Bitcoin Core 的共识引擎模块化并分离出去。这样做有哪些好处？"
   a1="这能让我们更容易理解、维护、配置和测试代码。它可以对外提供一个最小化的 API，以兼顾安全性与可维护性，并通过配置选项传入非全局数据。我们还可以用不同的参数来构造组件，从而更好地控制在不同配置下对这些对象的测试。"
   a1link="https://bitcoincore.reviews/21767#l-63"
 
@@ -72,7 +72,7 @@ lang: zh
 - [LND 0.13.0-beta.rc5][LND 0.13.0-beta]
   这是一个候选发布版本，增加了对使用修剪过的比特币全节点的支持，允许使用原子多路径支付（Atomic MultiPath，简称 [AMP][topic multipath payments]）接收和发送付款，并增强了其[部分签名比特币交易（PSBT）][topic psbt]功能，还包含其他改进及错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *以下是本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更：*
 

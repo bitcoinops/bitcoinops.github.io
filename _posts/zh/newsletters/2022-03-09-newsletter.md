@@ -9,7 +9,7 @@ lang: zh
 ---
 本周的 Newsletter 描述了关于未来软分叉应该在多大程度上提升 Bitcoin Script 与 Tapscript 语言表达能力的多方面讨论，并总结了一项向洋葱消息转发带宽收费的提议。文末照例包含 Bitcoin Core PR 审查俱乐部会议摘要、新版软件发布与候选发布公告，以及对流行比特币基础设施项目中值得注意的代码与文档变更的介绍。
 
-## 新闻
+## 新闻 {#news}
 
 - **<!--limiting-script-language-expressiveness-->****限制 Script 语言表达能力：**
   在 Bitcoin-Dev 邮件列表上，围绕向 Script 提议新增 `OP_TXHASH` 或 `OP_TX` 操作码（见 Newsletter [#185][news185 optxhash] 与 [#187][news187 optx]），衍生出了若干子讨论。Jeremy Rubin [指出][rubin recurse]，这些提议（可能再结合如 [OP_CAT 操作码][OP_CAT]等其他操作码提案）或将允许创建递归[契约][topic covenants]——即在每一笔重花这些比特币、或重花与其合并的任何比特币的交易中都必须永久满足的条件。有人[询问][harding recurse]大家是否担心在比特币中允许递归契约，下面概述了其中几项最值得关注的担忧：
@@ -39,7 +39,7 @@ lang: zh
 
   Russell 转而建议，直接对节点转发的洋葱消息数量做速率限制（不同类别的对等节点适用不同上限）。
 
-## Bitcoin Core PR 审查俱乐部
+## Bitcoin Core PR 审查俱乐部 {#bitcoin-core-pr-review-club}
 
 *在本月度栏目中，我们总结最近一次 [Bitcoin Core PR Review Club][] 会议，突出其中的重要问答。点击下面的问题可查看会议答案摘要。*
 

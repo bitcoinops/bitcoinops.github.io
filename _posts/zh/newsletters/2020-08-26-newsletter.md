@@ -36,7 +36,7 @@ lang: zh
 
 - [LND 0.11.0-beta][lnd 0.11.0-beta] 现已发布。这个新的主要版本允许接受[大通道][topic large channels]（该功能默认关闭），并包含许多后端功能改进，高级用户可能会感兴趣（请参阅[发布说明][lnd 0.11.0-beta]）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的更改。*
 

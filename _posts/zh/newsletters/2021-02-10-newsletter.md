@@ -9,7 +9,7 @@ lang: zh
 ---
 本周的 Newsletter 链接到上周 taproot 激活会议的摘要，并宣布下周还有一场预定会议；此外还介绍了谨慎日志合约（DLC）的最新进展，以及一个专门讨论它的新邮件列表。本期同样包含我们的固定栏目：一场 Bitcoin Core PR 审查俱乐部会议的摘要、各发布与候选发布的说明，以及热门比特币基础设施项目的值得注意的变更列表。
 
-## 新闻
+## 新闻 {#news}
 
 - **<!--taproot-activation-meeting-summary-and-follow-up-->****taproot 激活会议摘要及后续：** Michael Folkson 发布了一篇[摘要][folkson1]，介绍了那场讨论 taproot 激活方法的预定会议（参见 [Newsletter #133][news133 taproot meeting]）。参与者似乎支持采用 [BIP8][] 激活机制：最早的允许激活时间约为首个包含激活代码的 Bitcoin Core 发布版本之后两个月，该初始部署最晚允许的激活时间则约为此后一年。
 
@@ -17,7 +17,7 @@ lang: zh
 
 - **<!--new-mailing-list-for-discreet-log-contracts-->****谨慎日志合约的新邮件列表：** Nadav Kohen [宣布][kohen post]创建了一个[新邮件列表][dlc list]，用于讨论与谨慎日志合约（DLC）相关的主题。他还总结了 DLC 当前的开发状况，包括多个相互兼容的实现、对 ECDSA [签名适配器][topic adaptor signatures]的使用、针对数值结果的有效压缩算法，以及对预言机 k-of-n 门限签名的支持——“甚至支持预言机之间允许存在一定界限差异的数值情形”。
 
-## Bitcoin Core PR 审查俱乐部
+## Bitcoin Core PR 审查俱乐部 {#bitcoin-core-pr-review-club}
 
 *在这个每月栏目中，我们总结最近一次 [Bitcoin Core PR 审查俱乐部][Bitcoin Core PR Review Club]会议，重点介绍其中的一些重要问题和答案。点击下面的问题，即可查看会议中答案的摘要。*
 
@@ -58,7 +58,7 @@ lang: zh
 
 - [LND 0.12.1-beta.rc1][] 是 LND 一个维护版本的候选发布。它修复了一个可能导致通道意外关闭的边缘情况，以及一个可能让某些支付无谓失败的 bug，此外还有一些小改进和错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#重要的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

@@ -44,7 +44,7 @@ lang: zh
   a4link="https://bitcoincore.reviews/22383#l-128"
 %}
 
-## 准备 Taproot #8：多重签名的 nonce
+## 准备 Taproot #8：多重签名的 nonce {#准备-taproot-8多签随机数}
 
 *每周一期的[系列][series preparing for taproot]，介绍开发者与服务提供商如何为 Taproot 在区块高度 {{site.trb}} 的激活做准备。*
 
@@ -58,7 +58,7 @@ lang: zh
 
 - [Bitcoin Core 22.0rc2][bitcoin core 22.0] 是该全节点实现及其配套钱包和其他软件下一个主要版本的候选版本。这个新版本的主要变更包括：支持 [I2P][topic anonymity networks] 连接、移除对 [版本 2 Tor][topic anonymity networks] 连接的支持，以及加强对硬件钱包的支持。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码与文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 

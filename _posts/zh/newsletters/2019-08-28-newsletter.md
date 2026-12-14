@@ -69,7 +69,7 @@ lang: zh
 
 - **<!--why-is-proof-of-work-required-in-bitcoin-->**[为什么比特币需要工作量证明？]({{bse}}89972) Pieter Wuille 解释说，PoW 并不创造信任，而是激励矿工与其他矿工合作，在他们的区块之上继续构建。PoW 还用来调节出块时间（从而防止拒绝服务攻击）：难度调整使得想要稳定地以高于平均每 10 分钟一块的频率出块，代价会高得难以承受。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo] 中值得注意的变更。*
 

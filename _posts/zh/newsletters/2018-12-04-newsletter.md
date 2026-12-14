@@ -29,7 +29,7 @@ lang: zh
 
 [LND 0.5.1]: https://github.com/lightningnetwork/lnd/releases/tag/v0.5.1-beta
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-lightning][core lightning repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

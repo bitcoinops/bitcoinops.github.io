@@ -21,7 +21,7 @@ lang: zh
 
   论文作者采用的快速分析方法，利用的是那些重复使用地址的用户；但即使地址没有被重复使用，只要随机数生成有偏或过小，其密钥同样会遭到攻击。攻击方式既可以是对于多次使用过的密钥沿用同样的方法（例如用于手续费替换（RBF）），也可以直接用[大步小步算法][baby-step giant-step]或 [Pollard's Rho 算法][Pollard's Rho]暴力破解。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

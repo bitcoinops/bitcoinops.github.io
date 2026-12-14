@@ -37,7 +37,7 @@ lang: zh
 
 - **<!--what-makes-batch-verification-of-schnorr-signatures-effective-->**[是什么让 Schnorr 签名的批量验证更高效？][bse 80702] Pieter Wuille 用简单的方式解释了为什么可以在椭圆曲线上同时进行多次乘法运算。这比串行地做单次乘法要快得多，因此把多个签名放在一起验证，比逐个验证更快。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-lightning][core lightning repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

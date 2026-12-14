@@ -336,10 +336,9 @@ LN 开发者举行了[2018 年以来][2018 ln summit]的首次全体 LN 峰会�
 [topics index]: /en/topics/
 [additive batching]: /zh/cardcoins-rbf-batching/
 [zmn guest]: /zh/newsletters/2021/09/01/#准备-taproot-11使用-taproot-的闪电网络
-[darosior guest]: /zh/newsletters/2021/09/08/#准备-taproot-12配合-taproot-的保险库
+[darosior guest]: /zh/newsletters/2021/09/08/#准备-taproot-12使用-taproot-的保险库
 [heritage identifiers]: /zh/newsletters/2021/10/06/#proposal-for-transaction-heritage-identifiers
 [ptlcs extreme]: /zh/newsletters/2021/10/13/#multiple-proposed-ln-improvements
-[lnd#5709]: /zh/newsletters/2021/10/27/#lnd-5709
 [2018 ln summit]: /zh/newsletters/2018/11/20/#特性新闻闪电网络协议-11-目标
 [2021 ln summit]: /zh/newsletters/2021/11/10/#ln-summit-2021-notes
 [stuckless payments]: /zh/newsletters/2019/07/03/#stuckless-payments
@@ -367,8 +366,8 @@ LN 开发者举行了[2018 年以来][2018 ln summit]的首次全体 LN 峰会�
 [wiki contract]: https://en.bitcoin.it/wiki/Contract#Example_1:_Providing_a_deposit
 [cl#4771]: /zh/newsletters/2021/10/27/#c-lightning-4771
 [fee bump research]: /zh/newsletters/2021/12/08/#fee-bumping-research
-[nov cs]: /zh/newsletters/2021/11/17/#服务和客户端软件的变更
-[dec cs]: /zh/newsletters/2021/12/15/#服务和客户端软件的变更
+[nov cs]: /zh/newsletters/2021/11/17/#服务和客户端软件的更改
+[dec cs]: /zh/newsletters/2021/12/15/#服务和客户端软件的更改
 [mpa ml]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2021-September/019464.html
 [ff orig]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2019-April/001986.html
-[2020 conclusion]: /zh/newsletters/2020/12/23/#conclusion
+[2020 conclusion]: /zh/newsletters/2020/12/23/#结论

@@ -19,7 +19,7 @@ lang: zh
 
   Teinturier 认为：“代码改动非常合理，因为它重用了每个 LN 实现中已有的许多组件，也没有引入新的假设。”
 
-## 发布与候选发布
+## 发布与候选发布 {#发布与候选发布版本}
 
 *热门比特币基础设施项目的新版本与候选发布。请考虑升级到新版本，或协助测试候选发布。*
 
@@ -29,7 +29,7 @@ lang: zh
 
 - [LND 0.12.0-beta.rc3][LND 0.12.0-beta] 是该 LN 节点下一个主要版本的最新候选发布。它让[锚定输出][topic anchor outputs]成为承诺交易的默认配置，并在其[瞭望塔][topic watchtowers]实现中加入对锚定输出的支持，从而降低成本、提高安全性。该版本还增加了创建和签署[部分签名比特币交易（PSBT）][topic psbt]的通用支持，并包含若干错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口 (HWI)][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[比特币改进提案 (BIPs)][bips repo]和[闪电网络规范 (BOLTs)][bolts repo]中值得注意的变更。*
 

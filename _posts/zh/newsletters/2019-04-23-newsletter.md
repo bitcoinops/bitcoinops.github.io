@@ -38,7 +38,7 @@ wiki page for changes -->{% endcomment %}
 
 {% include specials/bech32/zh/06-stackexchange.md %}
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变化}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案 (BIPs)][bips repo] 中值得注意的变更。注意：除非另有说明，文中描述的 Bitcoin Core 合并都发生在它的 master 开发分支上；其中一些也可能被向后移植到待发布的版本中。*
 
@@ -86,7 +86,7 @@ wiki page for changes -->{% endcomment %}
 [eclair plugin doc]: https://github.com/ACINQ/eclair#plugins
 [lnd 0.6-beta]: https://github.com/lightningnetwork/lnd/releases/tag/v0.6-beta
 [lightning loop]: https://github.com/lightninglabs/loop
-[rbf usability study]: /en/rbf-in-the-wild/
+[rbf usability study]: /zh/rbf-in-the-wild/
 [gcs]:  https://en.wikipedia.org/wiki/Golomb_coding#Rice_coding
 [newsletter #33]: /zh/newsletters/2019/02/12/#bitcoin-core-14897
 [newsletter #36]: /zh/newsletters/2019/03/05/#c-lightning-2382

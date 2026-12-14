@@ -67,7 +67,7 @@ public key may leak the secret key through an (invalid) signature."
 
     另一个提议是使用 [PoDLE][]，它最初是依据 Gregory Maxwell 的建议为 JoinMarket 开发的。该协议允许 Mallory 这样的发起方以一种任何人都无法识别出该 UTXO 的方式对某个 UTXO 作出承诺。Bob 这样的参与方会把该承诺发布到整个网络（例如 JoinMarket 网络）上，这样在 Mallory 使用这个特定 UTXO 期间，就不会有别人再来跟她建立会话。随后 Bob 要求 Mallory 指明她的 UTXO，如果那确实是一个有效且与她的承诺相符的 UTXO，Bob 就把自己的 UTXO 透露给 Mallory，双方继续走协议（例如一次 coinjoin）。如果 Mallory 在完成前中止协议，此前发布到网络上的承诺会让她无法再与其他任何用户开启新会话，也就无法得知他们的 UTXO。Mallory 唯一的选择是把币从自己花给自己，以生成新的 UTXO——这个过程要花钱，从而限制了她刺探用户的能力。（不过要注意，PoDLE 在 JoinMarket 中的实现默认允许 Mallory 重试最多三次，以免诚实用户因偶尔的意外失败——比如网络连接中断——而受罚。）这个想法是把该协议改造用于 LN，防止攻击者得知哪些可用 UTXO 由 LN 用户掌控。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT][bolts repo] 中值得注意的变更。*
 

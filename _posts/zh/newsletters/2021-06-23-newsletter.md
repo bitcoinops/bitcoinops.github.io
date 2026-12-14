@@ -25,7 +25,7 @@ lang: zh
 
   Riard 的邮件和与会者都指出，任何要替换不含 BIP125 自愿启用信号的交易的提案，都需要征求目前依赖 BIP125 行为的商家的意见。Optech 鼓励这类商家在邮件列表的讨论帖中回应。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#对服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -58,7 +58,7 @@ lang: zh
 - [LND 0.13.0-beta][]
   这是一次主要版本更新，通过把 [锚定输出][topic anchor outputs] 设为默认承诺交易格式来改进费率管理，增加了对使用修剪过的比特币全节点的支持，允许使用原子多路径支付（Atomic MultiPath，简称 [AMP][topic multipath payments]）接收和发送付款，并增强了 LND 的[部分签名比特币交易（PSBT）][topic psbt]功能。此外还包含其他多项改进与错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *以下是本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更：*
 

@@ -17,7 +17,7 @@ lang: zh
 
 ## 新闻
 
-- **<!--discussion-about-taproot-versus-alternatives-->****关于 taproot 与替代方案的讨论：** 一群希望保持匿名的开发者（下文称 Anon）写了一篇[批评文章][anon reflowed]，把 taproot 与在比特币中分别实现 MAST 和 schnorr 签名的其他方案作了比较。Anon 在批评结尾提出五个问题，下面我们就用这五个问题来组织对其疑虑以及几位比特币贡献者回复的总结。
+- **<!--discussion-about-taproot-versus-alternatives-->关于 taproot 与替代方案的讨论：** 一群希望保持匿名的开发者（下文称 Anon）写了一篇[批评文章][anon reflowed]，把 taproot 与在比特币中分别实现 MAST 和 schnorr 签名的其他方案作了比较。Anon 在批评结尾提出五个问题，下面我们就用这五个问题来组织对其疑虑以及几位比特币贡献者回复的总结。
 
   1. {:#tap1} Anon 问道：“taproot 真的比分别使用 MAST 和 schnorr 更隐私吗？与分别实现相比，匿名集的实际收益是什么？”
 
@@ -53,7 +53,7 @@ lang: zh
 
 - **<!--decoy-nodes-and-lightweight-rendez-vous-routing-->****诱饵节点与轻量级会合路由：** Bastien Teinturier 此前[发帖][teinturier delink]，讨论如何切断 [BOLT11][] 发票中包含的数据与将接收这笔支付的通道的注资交易之间的联系（见 [Newsletter #82][news82 unannounced]）。经过进一步讨论和完善，Teinturier [指出][teinturier rv]，他的方案有一个副作用，可能顺带实现便捷的会合路由——一种隐私增强的支付路由方式，收款节点与付款节点双方都无法得知对方网络身份的任何信息。更多信息请参见 [Teinturier 关于该方案的文档][rv gist]，阅读 [Newsletter #22][news22 rv] 中关于会合路由的既往讨论，并查看周一 LN 开发者[规范会议][spec meet]上关于该话题的讨论。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -61,7 +61,7 @@ lang: zh
 
 - **<!--ckbunker-using-psbts-for-an-hsm-->****CKBunker 用 PSBT 驱动 HSM：** [CKBunker][coinkite bunker] 允许用户为一台在线的、启用了 Tor 的 Coldcard 硬件钱包配置基于规则的支出条件。这样 Coldcard 就起到了 HSM（硬件安全模块）的作用，为通过 Tor 隐藏服务送达的[部分签名比特币交易][topic psbt]（PSBT）签名。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT][bolts repo] 中值得注意的变更。*
 

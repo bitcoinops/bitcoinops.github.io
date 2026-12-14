@@ -50,7 +50,7 @@ lang: zh
 
 Optech 还祝贺并感谢 Pieter Wuille，他本月成为 [Bitcoin Stack Exchange 史上得票最高的贡献者][top bse]。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

@@ -32,7 +32,7 @@ lang: zh
 
 - [LND 0.13.3-beta][] 是修复资金丢失漏洞 [CVE-2021-41593][] 的安全版本。发布说明还包含无法立即升级节点的缓解措施建议。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#显著代码与文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 

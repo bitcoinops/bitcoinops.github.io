@@ -316,7 +316,7 @@ LN 开发者在十月和十一月取得重大进展，着手解决一个由来�
 {:#multipath}
 在十二月，LN 开发者实现了去年[规划会议][ln1.1]的主要目标之一：[基本多路径支付][topic multipath payments]的[实现][mpp implementation]。这类支付可以拆成几个部分，每个部分通过不同通道单独路由。这使用户可以同时用上自己的多个通道来支出或收款，从而能在单笔支付中花掉全部链下余额，或在某些安全限制之内最多收到自己的全部容量。 <!-- safety restrictions: non-wumbo and channel reserve funding -->预计这会消除付款方对具体通道余额的顾虑，让 LN 对用户友好得多。
 
-## 总结
+## 总结 {#结论}
 
 上面的总结里，我们看不到任何革命性的提案或改进。看到的是一连串渐进式改良——都是在比特币和 LN 已经成功的场景上继续构建，让整个系统更好。我们看到开发者在让硬件钱包更易用（HWI）、让钱包之间针对多重签名和合约用例的通信更通用（输出脚本描述符、PSBT、miniscript），在加强共识安全（共识清理软分叉）、简化测试（signet）、消除不必要的托管（Loop）、让启动节点更容易（assumeutxo）、改善隐私并节省区块空间（taproot）、简化 LN 的执行（anyprevout）、更好地应对费率飙升（CTV）、减少节点带宽（erlay）、在离线时保障 LN 用户安全（瞭望塔）、减少对信任的依赖（可重复构建）、防止盗币（保险库）、让隐私更易获得（SNICKER）、更好地管理 LN 用户的链上手续费（锚定输出），以及让 LN 支付更常自动成功（多路径支付）。
 
@@ -378,7 +378,7 @@ LN 开发者在十月和十一月取得重大进展，着手解决一个由来�
 [mpp implementation]: /zh/newsletters/2019/12/18/#ln-implementations-add-multipath-payment-support
 [news33 reserves]: /zh/newsletters/2019/02/12/#tool-released-for-generating-and-verifying-bitcoin-ownership-proofs
 [news37 cleanup discussion]: /zh/newsletters/2019/03/12/#cleanup-soft-fork-proposal-discussion
-[news37 merkle tree attacks]: /zh/newsletters/2019/03/05/#默克尔树攻击
+[news37 merkle tree attacks]: /zh/newsletters/2019/03/05/#merkle-树攻击
 [news61 miniscript feedback]: /zh/newsletters/2019/08/28/#miniscript-request-for-comments
 [news67 bolts676]: /zh/newsletters/2019/10/09/#bolts-676
 [newsletters]: /zh/newsletters/
@@ -391,7 +391,7 @@ LN 开发者在十月和十一月取得重大进展，着手解决一个由来�
 [scaling bitcoin]: /zh/newsletters/2019/09/18/#scaling-bitcoin
 [schnorr/taproot workshops]: /zh/schnorr-taproot-workshop/
 [snicker]: /zh/newsletters/2019/09/04/#snicker-proposed
-[stanford blockchain conference]: /zh/newsletters/2019/02/05/#斯坦福区块链会议上值得注意的演讲
+[stanford blockchain conference]: /zh/newsletters/2019/02/05/#斯坦福区块链会议上的值得注意的演讲
 [sybil attacks]: https://en.wikipedia.org/wiki/Sybil_attack
 [taproot review]: /zh/newsletters/2019/10/23/#taproot-review
 [time warp attack]: /zh/newsletters/2019/03/05/#时间扭曲攻击

@@ -61,7 +61,7 @@ lang: zh
 
 - **<!--to-what-extent-does-asymmetric-cryptography-secure-bitcoin-transactions-->**[非对称加密在多大程度上保障比特币交易安全？]({{bse}}89262) RedGrittyBrick 和 Pieter Wuille 解释说，虽然比特币并不是靠非对称加密来防止漏洞或攻击的，但它正是让个人的币不被他人取走的机制。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中的值得注意的变更。*
 

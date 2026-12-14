@@ -29,7 +29,7 @@ lang: zh
 
 - **<!--transaction-size-calculators-->****交易大小计算器：** Jameson Lopp 在 Bitcoin-Dev 邮件列表上[发帖][lopp size]，给出了他自己开发的[交易大小计算器][lopp calc]以及 Optech 开发的一个类似[计算器][optech calc]的链接。两个工具都不自称完备或没有 bug，但对于想快速比较不同类型交易大小的开发者来说，两者应当都有用处。
 
-## 最近转录的演讲与对话
+## 最近转录的演讲与对话 {#最近转录的演讲和对话}
 
 *[Bitcoin Transcripts][] 是比特币技术演讲与讨论转录稿的汇集地。在这个月度栏目中，我们挑选上个月的部分转录内容重点介绍。*
 
@@ -51,7 +51,7 @@ lang: zh
 
 - [LND 0.10.1-beta.rc3][] 是 LND 下一个维护版本的最新候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

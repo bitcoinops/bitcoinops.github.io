@@ -25,7 +25,7 @@ lang: zh
 
 - **<!--ln-protocol-irc-meeting-->****LN 协议 IRC 会议：** 在收到多位开发者的请求后，LN 协议开发者同意把他们定期举行的 LN 规范制定会议从 Google Hangout 改为 IRC 会议。[下次会议][ln irc meeting]将于 1 月 8 日星期二 19:00（UTC）举行。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-lightning][core lightning repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 
@@ -41,7 +41,7 @@ lang: zh
 
 - [C-Lightning #2161][] 新增了一个小型 Python 库和框架，可用于编写插件。它提供的[函数装饰器][function decorators]与流行的 [flask][] 库类似，可用来把函数标记为提供某个特定的插件接口，这些信息会自动用于生成插件清单（manifest）。示例插件 `helloworld.py` 已改为使用该库，体积缩小了 75%（从 111 行减到 28 行）。
 
-## 假期发布安排
+## 假期发布安排 {#假期出版安排}
 
 由于假期原因，Optech Newsletter 将不会在 12 月 25 日或 1 月 1 日发布 Newsletter。取而代之的是，我们将在 12 月 28 日星期五发布一份特别的年度回顾 Newsletter，并从 1 月 8 日起恢复常规的周二发布计划。
 

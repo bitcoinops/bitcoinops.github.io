@@ -64,13 +64,13 @@ Review Club 是学习比特币协议、Bitcoin Core 参考实现以及对比特�
 
 几位 Review Club 参与者对该 PR 发表了评论，设计决策的讨论仍在继续。
 
-## 发布与候选发布
+## 发布与候选发布 {#发布和候选发布}
 
 *热门比特币基础设施项目的新版本与候选发布。请考虑升级到新版本，或协助测试候选发布。*
 
 - [Bitcoin Core 0.19.1][] 已发布，修复了若干缺陷；详情见[发布说明][bitcoin core 0.19.1 notes]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo] 和 [闪电网络 BOLT 规范][bolts repo] 中的值得注意的变更。*
 

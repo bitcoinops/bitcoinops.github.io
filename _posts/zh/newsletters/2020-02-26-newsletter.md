@@ -30,6 +30,7 @@ lang: zh
   这种循环路由可以让监控更加困难，并消除路由节点必须存储返回路径的开销，从而使协议对路由节点无状态。截至本文写作时，讨论仍在进行，重点在于增强隐私性并防止该机制被滥用于发送垃圾信息。
 
 ## 2020 斯坦福区块链会议值得注意的演讲
+{: id="2020-斯坦福区块链会议的值得注意的演讲"}
 
 斯坦福区块链研究中心上周举办了年度[斯坦福区块链会议][sbc]。会议为期三天，共进行了 30 多场演讲。我们总结了三场我们认为 Optech Newsletter 读者会特别感兴趣的演讲。
 
@@ -94,7 +95,7 @@ endcomment %}
 
 - [LND 0.9.1][]（候选发布版本）
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 
@@ -106,7 +107,7 @@ endcomment %}
 
 - [BOLTs #596][] 更新 [BOLT2][]，允许 LN 节点宣告愿意接受超过此前约 0.17 BTC 上限的通道开启。这是“wumbo”提案的功能之一，另一个功能是能够在通道中发送更大额的支付。详情参见 [Newsletter #22][news22 wumbo]。
 
-## 致谢
+## 致谢 {#鸣谢}
 
 我们感谢 Joachim Neu 和 Tim Roughgarden 对本期 Newsletter 斯坦福区块链会议演讲总结草稿的审阅。文中任何剩余的错误由 Newsletter 作者负责。
 
@@ -118,7 +119,7 @@ endcomment %}
 [side-channel txt]: https://diyhpl.us/wiki/transcripts/stanford-blockchain-conference/2020/linking-anonymous-transactions/
 [side-channel vid]: https://youtu.be/JhZUItnyQ0k?t=7706
 [side-channel paper]: https://crypto.stanford.edu/timings/paper.pdf
-[news46 sbc]: /zh/newsletters/2019/02/05/#斯坦福区块链会议上值得注意的演讲
+[news46 sbc]: /zh/newsletters/2019/02/05/#斯坦福区块链会议上的值得注意的演讲
 [axiomatic txt]: https://diyhpl.us/wiki/transcripts/stanford-blockchain-conference/2020/block-rewards/
 [axiomatic vid]: https://youtu.be/BXLcKQ6fLsU?t=8545
 [axiomatic paper]: https://arxiv.org/pdf/1909.10645.pdf

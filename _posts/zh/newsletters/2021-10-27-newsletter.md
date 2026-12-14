@@ -32,7 +32,7 @@ lang: zh
 - **<!--why-does-bitcoin-use-double-hashing-so-often-->**[为何比特币频繁使用双重哈希？]({{bse}}110065)
   Pieter Wuille 列举了比特币最初在哪里使用双重 SHA256 与 SHA256+RIPEMD160 两种双重哈希方案，指出哪些新特性沿用了同样的方案，并推测中本聪当初是误用这些双重哈希方案来缓解某些攻击。
 
-## 准备 Taproot #19：未来的共识变更
+## 准备 Taproot #19：未来的共识变更 {#准备-taproot-19未来的共识变化}
 
 *本[系列][series preparing for taproot]每周一篇，讨论开发者和服务提供商如何为 taproot 即将在区块高度 {{site.trb}} 激活做好准备。*
 
@@ -46,7 +46,7 @@ lang: zh
 
 - [C-Lightning 0.10.2rc1][] 是候选发布，[包含][decker tweet] [不经济输出安全问题][news170 unec bug]的修复、更小的数据库体积，以及 `pay` 命令有效性的提升（详见下文*值得注意的变更*）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 

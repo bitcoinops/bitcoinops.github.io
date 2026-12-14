@@ -41,7 +41,7 @@ lang: zh
 
 - [C-Lightning 0.9.1][C-Lightning 0.9.1] 是一个新版本，包含许多新功能与缺陷修复，其中包括下文*值得注意的变更*部分描述的所有新能力。详情请参阅该项目的[发布说明][cl 0.9.1 rn]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的更改。*
 

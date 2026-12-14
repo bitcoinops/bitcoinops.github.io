@@ -31,7 +31,7 @@ lang: zh
 
 {% include specials/bech32/zh/03-python-ref.md %}
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo] 中值得注意的变更。注意：文中描述的 Bitcoin Core 合并都发生在它的 master 开发分支上；其中一些也可能被向后移植到 0.18 分支，供待发布的 0.18.0 使用。*
 

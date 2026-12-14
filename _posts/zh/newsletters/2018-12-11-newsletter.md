@@ -23,7 +23,7 @@ lang: zh
 
 - **<!--sighash-options-for-covering-transaction-weight-->****覆盖交易权重的签名哈希选项：** 作为 [Newsletter #23][newsletter #23] *新闻*部分所描述的签名哈希讨论的一部分，Russell O'Connor [提出][weight sighash]：交易签名应当可以选择承诺交易的权重（大小）。这可以缓解某些高级脚本被认为存在的一个问题：对手方或第三方可能向交易中添加额外数据，降低其费率，使其更晚确认。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-lightning][core lightning repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 

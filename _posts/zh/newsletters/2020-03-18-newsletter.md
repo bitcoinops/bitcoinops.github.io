@@ -17,7 +17,7 @@ lang: zh
 
 - **<!--proposed-watchtower-bolt-has-been-updated-->****提议的瞭望塔 BOLT 已更新：** Sergi Delgado Segura 向 Lightning-Dev 邮件列表发送了一封[电子邮件][segura email]，其中包含一个建议的[瞭望塔][topic watchtowers]通信协议的[更新版本][watchtower bolt]。请参见 [Newsletter #75][news75 watchtower]，了解我们对此提案的初步描述。根据 Segura 的说法，此更新包括了有关“用户账户、支付方式和消息签名”的详细信息。他的电子邮件还列出了他希望添加的功能，邮件末尾对每一项都作了讨论。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -27,7 +27,7 @@ lang: zh
 
 - **<!--deribit-supports-bech32-withdrawals-->****Deribit 支持 bech32 提现：** [Deribit 宣布][deribit bech32 withdrawal tweet]，其交易所用户现在可以把比特币提现到原生 bech32 地址。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

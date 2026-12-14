@@ -84,7 +84,7 @@ _在这个月度栏目中，我们总结最近一次 [Bitcoin Core PR 审查俱�
 
 - [LND 0.10.1-beta][] 是这个热门 LN 节点软件的一个新的小版本发布。发布说明没有宣布重大新功能，但提到若干 bug 修复、“一个新的试运行迁移模式，可在永久应用迁移之前先做测试”，以及对路由子服务器中通道选择/限制的增强。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 
@@ -117,7 +117,6 @@ _在这个月度栏目中，我们总结最近一次 [Bitcoin Core PR 审查俱�
 [maxwell spend twice]: http://www.erisian.com.au/bitcoin-core-dev/log-2020-06-05.html#l-352
 [bip143 motivation]: https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki#motivation
 [sanders attack]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2017-August/014843.html
-[news97 spk commit]: /zh/newsletters/2020/05/13/#request-for-an-additional-taproot-signature-commitment
 [trezor post]: https://blog.trezor.io/details-of-firmware-updates-for-trezor-one-version-1-9-1-and-trezor-model-t-version-2-3-1-1eba8f60f2dd
 [bip341 all amounts]: https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki#cite_note-17
 [news96 qr]: /zh/newsletters/2020/05/06/#qr-codes-for-large-transactions

@@ -48,7 +48,7 @@ lang: zh
 
 - [LND 0.11.1-beta.rc4][lnd 0.11.1-beta] 是一个小版本的候选发布。其发布说明把变更概括为“若干可靠性改进、一些 macaroon [认证令牌]升级，以及一项改动——让我们实现的[锚点承诺][topic anchor outputs]符合规范”。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

@@ -26,7 +26,7 @@ lang: zh
 
 - [BTCPay Server 1.0.7.0][] 是这款自托管支付处理软件的最新版本。值得注意的改进包括功能更丰富、界面更美观的钱包设置向导，可以导入用 Specter 创建的钱包，以及为 [bech32 地址][topic bech32]提供更高效的二维码。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo] 中的值得注意的变更。*
 

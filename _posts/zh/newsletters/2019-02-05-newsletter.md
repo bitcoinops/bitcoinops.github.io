@@ -23,7 +23,7 @@ lang: zh
 [residency speakers]: https://residency.chaincode.com/#mentors
 [residency apply]: https://residency.chaincode.com/#apply
 
-## 斯坦福区块链会议上值得注意的演讲
+## 斯坦福区块链会议上值得注意的演讲 {#斯坦福区块链会议上的值得注意的演讲}
 
 该年度会议的[第三版][sbc]（以前称为 BPASE）在三天内包含二十多场演讲。从比特币的角度看，我们觉得以下主题特别有趣；不过我们也鼓励想深入了解的人查看 Bryan Bishop 提供的[文字记录][transcripts]或组织者提供的视频（[第一天][day 1]、[第二天][day 2]、[第三天][day 3]）。
 
@@ -91,7 +91,7 @@ lang: zh
 
   演讲结尾，他还宣布下一届 Scaling Bitcoin 大会和 EdgeDev++ 培训课程将于 2019 年晚些时候在以色列特拉维夫举行。
 
-## 值得注意的代码变更
+## 值得注意的代码变更 {#值得注意的代码更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo] 和 [libsecp256k1][libsecp256k1 repo] 中值得注意的代码变更。*
 
@@ -125,6 +125,6 @@ lang: zh
 [day 3]: https://www.youtube.com/watch?v=U5fEvfAFs_o
 [utreexo]: https://dci.mit.edu/research/2018/11/28/utreexo-a-dynamic-accumulator-for-bitcoin-state-a-description-of-research-by-thaddeus-dryja
 [btcpay utxo]: https://github.com/btcpayserver/btcpayserver-docker/tree/master/contrib/FastSync
-[newsletter #21]: /zh/newsletters/2018/11/13/#闪电网络应用驻留项目视频
+[newsletter #21]: /zh/newsletters/2018/11/13/#闪电网络应用实习视频
 [newsletter #31]: /zh/newsletters/2019/01/29/#c-lightning-2283
 [output script descriptors]: https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md

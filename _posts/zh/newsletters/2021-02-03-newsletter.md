@@ -15,7 +15,7 @@ lang: zh
 
   > “在我们接下来的文章中，我们将讨论如何使用辅助输入来模拟 [SIGHASH_NOINPUT][topic sighash_anyprevout] 并为闪电网络通道启用恒定大小的备份，以及如何使用“价值切换”来构建[保险库][topic vaults]。在我们的最后一篇文章中，我们将讨论 [Miniscript][topic miniscript] 的临时扩展，以及如何以可维护的方式为这些构造开发软件。”
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

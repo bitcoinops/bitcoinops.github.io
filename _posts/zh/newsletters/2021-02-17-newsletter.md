@@ -33,7 +33,7 @@ lang: zh
 
 - **<!--anti-exfiltration-->****防止外泄：** Andrew Poelstra 和 Jonas Nick 发布了一篇[博客文章][anti-exfil]，介绍一种正在为 Shift Crypto [BitBox02][] 和 Blockstream [Jade][] 硬件钱包实施的安全技术。其目标是让硬件钱包和控制它的计算机都能确信：用于生成签名的 nonce 确实是一个无法猜到的值。这可以防止恶意硬件钱包固件生成固件作者已知的 nonce——否则作者可以把该 nonce 与链上找到的该设备某一笔交易签名结合，推导出私钥，进而花费这些密钥控制的其他比特币。文章介绍了所采用的技术，该技术在近一年前一个讨论此主题的邮件列表帖子中曾被提及（见 Newsletter [#87][news87 exfil] 和 [#88][news88 exfil]）。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -67,7 +67,7 @@ lang: zh
 
 - [LND 0.12.1-beta.rc1][] 是 LND 一个维护版本的候选发布。它修复了一个可能导致通道意外关闭的边缘情况，以及一个可能让某些支付无谓失败的 bug，此外还有一些小改进和错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

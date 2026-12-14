@@ -21,7 +21,7 @@ lang: zh
 
   Teinturier 试图整理出一组改动，使其可以与拟议的 `option_simplified_update` [协议变更][bolts #867]（见 [Newsletter #120][news120 opt_simp_update]）同时实施。次要目标是让通信协议兼容 [Newsletter #152][news152 ff] 中描述的基于快进（fast forwards）的 PTLC 协议。这样，节点就可以分阶段升级：先升级到使用 HTLC 的 `option_simplified_update`，再升级到 PTLC，最后升级到快进。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -62,7 +62,7 @@ lang: zh
 - **<!--can-schnorr-aggregate-signatures-be-nested-inside-other-schnorr-aggregate-signatures-->**[Schnorr 聚合签名可以嵌套在其他 Schnorr 聚合签名中吗？]({{bse}}110862)
   Pieter Wuille 描述了用 [schnorr 签名][topic schnorr signatures] 做密钥聚合的可行性：在这种方案中，“密钥可以分层聚合，而签名者无需了解自己‘侄辈’密钥的信息”。他指出 [MuSig2][topic musig] 在设计上就兼容嵌套，也可以针对这一用例加以修改，不过目前还没有安全性证明。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo] 和 [闪电网络规范（BOLTs）][bolts repo] 的值得注意的变更。*
 

@@ -61,7 +61,7 @@ lang: zh
 - **<!--what-is-the-difference-between-bitcoin-policy-language-and-miniscript-->**[比特币策略语言与 Miniscript 之间的区别是什么？]({{bse}}91565)
   Pieter Wuille、James C. 和 sanket1729 解释了比特币脚本、策略语言（供人设计花费条件的工具）和 Miniscript（比特币脚本更结构化的表示，便于交流和分析）三者之间的关系。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

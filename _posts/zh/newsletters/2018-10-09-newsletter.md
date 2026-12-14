@@ -42,7 +42,7 @@ lang: zh
 
 *[视频][vid forward blocks]，[文本记录][tx forward blocks]，[论文][paper forward blocks]*
 
-### 压缩多重签名以减小区块链大小
+### 压缩多重签名以减小区块链大小 {#压缩多签名以减小区块链大小}
 
 *Dan Boneh、Manu Drijvers 和 Gregory Neven 的研究*
 

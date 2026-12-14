@@ -47,7 +47,7 @@ lang: zh
 
 - **<!--optech-publishes-book-chapter-about-payment-batching-->****Optech 发布关于支付批处理的书稿章节：**在同一笔交易中向多个人付款，可以把每笔付款的平均手续费成本降低 70% 以上。这项技术对交易所这类高频付款方尤其方便。Optech 正在编写一份关于可单独部署的扩容技术的指南；作为这项工作的一部分，我们公开[章节草稿][batching chapter]，详细描述这项技术及其取舍。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo]中值得注意的变更。请注意，Bitcoin Core 目前在主开发分支和即将发布的 0.18 版本分支上并行开发，因此我们标出了每个 Bitcoin Core 合并所影响的分支。*
 

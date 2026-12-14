@@ -48,7 +48,7 @@ lang: zh
 
 - **<!--what-addresses-should-i-support-when-developing-a-wallet-->**[开发钱包时我应该支持哪些地址？]({{bse}}84978)一位开发者问：他应该同时支持 P2PKH (`1foo...`) 地址和 P2SH 包装的 segwit (`3bar...`) 地址，还是只提供 P2SH 地址也没问题。Andrew Chow 回答说，只用 P2SH 地址就够了。Gregory Maxwell 进一步补充说，如果开发者确实决定显示两个地址，更好的组合是 P2SH 包装的 segwit 地址加上一个原生 segwit（bech32）地址 (`bc1baz...`)。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo] 中值得注意的变更。*
 

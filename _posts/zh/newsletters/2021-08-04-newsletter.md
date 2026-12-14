@@ -13,7 +13,7 @@ lang: zh
 
 *本周没有重大新闻。*
 
-## 准备 Taproot #7：多重签名
+## 准备 Taproot #7：多重签名 {#准备-taproot-7多签}
 
 *每周连载的[系列][series preparing for taproot]，介绍开发者和服务提供者如何为即将激活的 Taproot 做准备，激活将在区块高度 {{site.trb}} 时发生。*
 
@@ -25,7 +25,7 @@ lang: zh
 
 - [C-Lightning 0.10.1rc2][C-Lightning 0.10.1] 是一次升级的候选版本，包含多个新功能、若干错误修复，以及若干处对仍在开发中的协议的更新（包括[双向资助][topic dual funding]和[offers][topic offers]）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

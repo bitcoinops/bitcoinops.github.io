@@ -49,7 +49,7 @@ lang: zh
 
 - [btcd 0.21.0-beta][] 现已发布。这是 btcd 自 2019 年 10 月的 0.20.0-beta 以来的首个主要版本，包含大量改进与缺陷修复。
 
-## 最近转录的演讲与对话
+## 最近转录的演讲与对话 {#最近转录的演讲和对话}
 
 *[Bitcoin Transcripts][] 是比特币技术演讲与讨论转录稿的汇集地。在这个月度栏目中，我们会精选介绍上个月的一些转录稿。*
 
@@ -63,7 +63,7 @@ lang: zh
 
 - **<!--sydney-meetup-discussion-->****悉尼聚会讨论：** Ruben Somsen 和 Rusty Russell 参与了一场关于状态链、LN 通道升级和 [lnprototest][lnprototest] 的讨论。Somsen 概述了状态链（见 [Newsletter #91][news91 statechains]）如何可能用于换掉你的闪电通道对手方，或者在 DLC（见 [Newsletter #81][news81 dlc]）的情形下，不关闭通道就换掉你仓位的一部分。面对即将到来的各种闪电通道升级提案，参与者推测哪些升级可以使用动态承诺（见 [Newsletter #108][news108 dynamic commitments]），哪些则需要[拼接][topic splicing]。最后，Russell 解释了闪电协议测试套件 lnprototest 如何用来发现现有实现中的缺陷，并在开发新功能时帮助确保各实现之间的互操作性。（[转录稿][sydney transcript]）
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和 [闪电网络规范（BOLTs）][bolts repo]中值得注意的更改。*
 

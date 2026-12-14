@@ -27,7 +27,7 @@ lang: zh
 
   - **<!--receiving-payments-with-an-offline-key-->****用离线密钥接收支付：** 在 LN 中，发送或路由支付从根本上需要一个在线（热）密钥，但当前协议还要求接收支付时密钥也必须在线。这一思路基于 Lloyd Fournier 对 ZmnSCPxj 前述想法的改编（[Newsletter #152][news152 ff] 也有介绍）：接收节点只在开通通道、关闭通道或再平衡通道时才需要把密钥上线。这可能改善商户节点的安全性。
 
-  该提案还会带来更为人熟知的隐私与效率优势，即把 LN 升级为使用 taproot 和 [PTLCs][topic ptlc]。这个想法在邮件列表上讨论得很充分，截至撰稿时讨论仍在进行。
+  该提案还会带来[更为人熟知的][zmnscpxj taproot ln]隐私与效率优势，即把 LN 升级为使用 taproot 和 [PTLCs][topic ptlc]。这个想法在邮件列表上讨论得很充分，截至撰稿时讨论仍在进行。
 
 ## Bitcoin Core PR 审查俱乐部
 
@@ -71,7 +71,7 @@ lang: zh
 
 - [Eclair 0.6.2][] 新版本修复了上文*新闻*章节描述的漏洞，并新增功能及修复其他错误，详见[发布说明][eclair rn]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#显著代码与文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 

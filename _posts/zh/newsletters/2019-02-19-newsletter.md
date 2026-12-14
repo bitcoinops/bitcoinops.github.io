@@ -29,7 +29,7 @@ lang: zh
 
   相关的一点是，项目倾向于在新开发周期早期合并主要新功能，以便它们能得到尽可能多的额外开发者测试。0.18 分支大约在 3 月 1 日创建；此后，任何希望某个功能出现在 0.19 版本（预计 2019 年 10 月发布）中的人，最好在接下来的两个月内为该功能提交 PR，或者协助审查该功能已有的 PR。一些仍需更多审查或开发的现有 PR 包括：BIP156 蒲公英[隐私增强交易中继][Bitcoin Core #13947]、BIP151 [加密 P2P 连接][Bitcoin Core #14032]、BIP157/158 [紧凑区块过滤器][Bitcoin Core #14121]、使用 GNU Guix 简化[可复现构建][Bitcoin Core #15277]、改进对[外部签名者][Bitcoin Core #14912]（如硬件钱包）的支持、[把钱包与节点分开][Bitcoin Core #10973]，以及允许对已在内存池中停留数小时以上的任何交易进行 [RBF][Bitcoin Core #10823]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo]中值得注意的变更。*
 

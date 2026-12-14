@@ -43,7 +43,7 @@ lang: zh
 
 - [LND 0.10.1-beta.rc2][] 是 LND 下一个维护版本的最新候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 
@@ -75,7 +75,7 @@ lang: zh
 [sanders cve]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-May/017884.html
 [sanders 64]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2020-May/017885.html
 [news27 cve-2017-12842]: /zh/newsletters/2018/12/28/#cve-2017-12842
-[news36 tree attacks]: /zh/newsletters/2019/03/05/#默克尔树攻击
+[news36 tree attacks]: /zh/newsletters/2019/03/05/#merkle-树攻击
 [news96 unbroadcast]: /zh/newsletters/2020/05/06/#bitcoin-core-18038
 [news39 multiprocess]: /zh/newsletters/2019/03/26/#bitcoin-core-10973
 [libwally psbt]: https://github.com/ElementsProject/libwally-core/pull/126

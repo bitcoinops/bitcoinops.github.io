@@ -35,7 +35,7 @@ lang: zh
 
 - [Bitcoin Core 0.19.1][]（候选发布）
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo] 和 [闪电网络 BOLT 规范][bolts repo] 中的值得注意的变更。*
 

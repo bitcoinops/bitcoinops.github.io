@@ -74,7 +74,7 @@ lang: zh
 
 - **<!--what-is-the-max-allowed-depth-for-bip32-derivation-paths-->**[BIP32 派生路径允许的最大深度是多少？]({{bse}}92056)： Andrew Chow 解释道，由于 BIP32 为深度字段分配了一个字节，因此派生路径中最多可以有 256 个元素。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 
@@ -94,7 +94,7 @@ lang: zh
 
 - [BOLTs #643][] 加入了基础多路径支付支持，正如上文*新闻*部分[所述][mpp deployed]。这实现了[主要目标][news22 multipath]之一——该目标在一年前的闪电规范 1.1 会议上设定，用以[显著改善 LN 钱包的用户体验][news22 ux]。
 
-## 假期发布安排
+## 假期发布安排 {#节假日出版安排}
 
 我们不会在 12 月 25 日或 1 月 1 日发布 Newsletter。作为替代，我们将在 12 月 28 日星期六发布第二份年度回顾特别报告。常规 Newsletter 将于 1 月 8 日星期三恢复发布。
 

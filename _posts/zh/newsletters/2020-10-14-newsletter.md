@@ -77,7 +77,7 @@ lang: zh
 
 - [Eclair 0.4.2][] 是一个新发布，为 Eclair 插件提供了更多能力，增加了对[锚定输出][topic anchor outputs]的实验性支持，并允许用户发送和接收[自发支付][topic spontaneous payments]。此外还包含若干 API 变更和错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中的值得注意的变更。*
 

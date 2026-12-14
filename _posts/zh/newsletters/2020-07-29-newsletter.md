@@ -21,7 +21,7 @@ lang: zh
 
   ZmnSCPxj [指出][zmnscpxj re-funding]，同样的基本思路大体上可以用于在链下更新注资交易，例如在 [taproot][topic taproot] 和 [SIGHASH_ANYPREVOUT][topic sighash_anyprevout] 落地之后，就可以使用基于 [eltoo][topic eltoo] 的通道承诺。在 ZmnSCPxj 的设想中，现有注资交易的输出会付给一笔新的注资交易，而后者保持在链下。如果通道以双方共同关闭告终，原注资交易的输出就付给最终的通道余额；否则，链下的次级注资交易可以发布到链上，并按相应的单边关闭协议了结通道。
 
-## 实地报告：在 River 使用描述符与 PSBT
+## 实地报告：在 River 使用描述符与 PSBT {#现场报告在-river-中使用-descriptors-和-psbt}
 
 {% include articles/zh/river-descriptors-psbt.md %}
 
@@ -52,7 +52,7 @@ lang: zh
 
 - [Bitcoin Core 0.20.1rc1][Bitcoin Core 0.20.1] 是一个即将到来的维护版本的候选发布。除了错误修复以及这些修复带来的一些 RPC 行为变化之外，计划发布的版本还兼容较新版本的 [HWI][topic HWI]，并能用上 HWI 对为应对[手续费超额支付攻击][fee overpayment attack] 而发布的硬件钱包固件的支持。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 
@@ -95,7 +95,7 @@ lang: zh
 [news94 keysend plugin]: /zh/newsletters/2020/04/22/#c-lightning-3611
 [news107 keysend rpc]: /zh/newsletters/2020/07/22/#c-lightning-3792
 [meeting xscript]: http://www.erisian.com.au/meetbot/bitcoin-core-dev/2020/bitcoin-core-dev.2020-07-23-19.00.log.html#l-63
-[news107 notable]: /zh/newsletters/2020/07/22/#值得注意的代码与文档变更
+[news107 notable]: /zh/newsletters/2020/07/22/#值得注意的代码和文档更改
 [bolts #688 eclair tests]: https://github.com/lightningnetwork/lightning-rfc/pull/688#issuecomment-656737250
 [public fibre network]: http://bitcoinfibre.org/public-network.html
 [wtxid relay backport]: https://github.com/bitcoin/bitcoin/pull/19606

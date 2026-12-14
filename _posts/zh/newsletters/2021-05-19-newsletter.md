@@ -23,7 +23,7 @@ lang: zh
 - **<!--cve-2021-31876-bip125-implementation-discrepancy-follow-up-->****CVE-2021-31876 中 BIP125 实现差异的后续：**
   在[上周的 Newsletter][news148 cve] 发布后，围绕 [BIP125][] 选择性手续费替换（[RBF][topic rbf]）与 Bitcoin Core 实现之间差异的讨论还在继续。Olaoluwa Osuntokun [确认][btcd #1719] `btcd` 全节点按规范实现了 BIP125，也就是说它确实允许子交易基于继承来的信号被替换。Ruben Somsen [指出][somsen note]，空间链（spacechains）——一种单向锚定的[侧链][topic sidechains]——的某个假设变体会受该问题影响。另一方面，Antoine “Darosior” Poinsot [提到][poinsot mention]，Revault 的[保险库][topic vaults]架构不会受影响。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -41,7 +41,7 @@ lang: zh
 
 - [LND 0.13.0-beta.rc2][LND 0.13.0-beta] 是一个候选发布，新增了对使用已修剪的比特币全节点的支持，允许使用原子多路径支付（[AMP][topic multipath payments]）收发支付，并增强了 [PSBT][topic psbt] 相关能力，此外还有其他改进和错误修复。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo] 中值得注意的变更。*
 

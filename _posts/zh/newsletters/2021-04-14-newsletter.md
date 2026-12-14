@@ -48,12 +48,12 @@ lang: zh
   a2="两个：testdummy 和 schnorr/taproot (BIPs 340-342)，在代码库中枚举于 [src/consensus/params.h#L25-31](https://github.com/bitcoin/bitcoin/blob/e72e062e/src/consensus/params.h#L25-L31)。"
   a2link="https://bitcoincore.reviews/19438#l-96"
 
-  q3="**<!--q3-->**如果 taproot 软分叉被激活，之后我们又想埋藏这种激活方法，那么在合并此 PR 的前提下，需要对 Bitcoin Core 做哪些改动？"
+  q3="**<!--q3-->**如果 taproot 软分叉被激活，之后我们又想埋藏（bury）这种激活方法，那么在合并此 PR 的前提下，需要对 Bitcoin Core 做哪些改动？"
   a3="与当前代码相比，主要改动会大大简化：把 `DEPLOYMENT_TAPROOT` 一行从 `DeploymentPos` 枚举器移到 `BuriedDeployment` 枚举器中。最重要的是，[不需要改动任何验证逻辑][burying taproot]。"
   a3link="https://bitcoincore.reviews/19438#l-227"
 %}
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

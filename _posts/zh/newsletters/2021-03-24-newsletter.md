@@ -57,7 +57,7 @@ lang: zh
 - **<!--weekly-taproot-activation-meetings-->****每周的 taproot 激活会议：**
   为讨论 [taproot][topic taproot] 激活的相关细节，已安排在连续十周里每周二 19:00 UTC 于 [##taproot-activation][] IRC 频道举行会议，首次[会议][activation meeting log]已于昨天（3 月 23 日）举行。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -85,7 +85,7 @@ lang: zh
 
 - [C-Lightning 0.10.0-rc1][C-Lightning 0.10.0] 是该 LN 节点软件下一个主要版本的候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo] 中的值得注意的变更。*
 

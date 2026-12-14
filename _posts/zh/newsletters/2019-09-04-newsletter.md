@@ -40,7 +40,7 @@ lang: zh
 
   该提案的主要缺点在于，它要求提议者（Alice）知道收款方（Bob）的公钥。如今几乎所有交易输出都支付给不直接包含公钥的地址，不过如果提议的 [taproot][bip-taproot] 软分叉获得激活并得到广泛采用，这种情况可能会改变。在此之前，SNICKER 提案建议扫描那些已在区块链上暴露公钥的重复使用地址，或者改用创建该 UTXO 的交易输入中的公钥。关于该提案更详细的介绍，请参见 [Gibson 的博客文章][snicker blog]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

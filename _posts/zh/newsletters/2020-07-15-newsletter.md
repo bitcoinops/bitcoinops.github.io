@@ -19,7 +19,7 @@ lang: zh
 
   noinput 与 anyprevout 两份提案的主要区别在于：noinput 需要自己的一个全新 segwit 版本，而 anyprevout 复用了拟议的 [BIP342][]（[tapscript][topic tapscript] 规范）中的一项升级特性。两份提案的其他差异在[修订后的文本][anyprevout revisions]中说明。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

@@ -31,7 +31,7 @@ endcomment %}
 
 - **<!--where-can-i-find-the-miniscript-policy-language-specification-->**[我在哪里可以找到 miniscript 策略语言规范？]({{bse}}93764) Andrew Chow 和 Pieter Wuille 解释说，目前没有规范说明 [miniscript][topic miniscript] 策略语言如何编译成 miniscript；C++ 和 Rust 的现有实现实际上会穷举每一种可能性，并选择使 `scriptWitness` 大小最小的那种 miniscript。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

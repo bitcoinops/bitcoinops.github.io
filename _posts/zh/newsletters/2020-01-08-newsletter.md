@@ -26,7 +26,7 @@ lang: zh
 
 - **<!--encoded-descriptors-->****编码后的描述符：** Chris Belcher 在 Bitcoin-Dev 邮件列表上[征询][belcher descriptors]对 Base64 编码[输出脚本描述符][topic descriptors]的意见，目的是让描述符更容易复制粘贴（同时也让普通用户不必直面它那种类似代码的语法）。至少有一份回复反对这个想法；支持该想法的其他回复则各自提出了不同的编码格式。到目前为止，讨论没有得出明确结论。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT][bolts repo] 中值得注意的变更。*
 

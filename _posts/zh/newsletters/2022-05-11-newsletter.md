@@ -38,7 +38,7 @@ lang: zh
   a3link="https://bitcoincore.reviews/21726#l-92"
 %}
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#notable-code-and-documentation-changes}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[Core Lightning][core lightning repo]、[Eclair][eclair repo]、[LDK][ldk repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]上值得注意的变更。*
 

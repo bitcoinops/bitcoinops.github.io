@@ -20,11 +20,11 @@ lang: zh
 
 - **<!--qr-codes-for-large-transactions-->****大型交易的 QR 码：** QR 码实际最多只能容纳约 3 KB 的数据，这足以容纳典型的用户交易，却远不足以容纳用户通常能发送的体积最大的交易。Riccardo Casatta 和 Christopher Allen 分别向 Bitcoin-Dev 邮件列表发帖（[1][casatta qr]，[2][allen qr]），请求就此展开讨论，希望能最终将一种方法标准化：用可视方式传递[部分签名比特币交易][topic psbt]（PSBT）以及比特币钱包交互中其他可能很大的数据块。请参见 Specter DIY 仓库中的[先前讨论][qr old]，并在 Airgapped Signing 仓库中[继续讨论][qr new]。
 
-## 实地报告：在企业环境中运行 LN 节点
+## 实地报告：在企业环境中运行 LN 节点 {#实地报告在企业环境中运行闪电网络节点}
 
 {% include articles/zh/suredbits-enterprise-ln.md %}
 
-## 最近转录的演讲与对话
+## 最近转录的演讲与对话 {#最近转录的演讲和对话}
 
 *[Bitcoin Transcripts][] 是比特币技术演讲与讨论转录稿的汇集地。在这个新的 <!-- TODO: remove "new" next month --> 月度栏目中，我们挑选上个月的部分转录内容重点介绍。*
 
@@ -46,7 +46,7 @@ lang: zh
 
 - [Bitcoin Core 0.20.0rc1][bitcoin core 0.20.0] 是 Bitcoin Core 下一个大版本的候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[Rust-Lightning][rust-lightning repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

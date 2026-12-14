@@ -25,7 +25,7 @@ lang: zh
 
 - **<!--testing-taproot-->****测试 taproot：** 针对 Bitcoin-Dev 邮件列表上的一个[请求][schildbach taproot wallet]，Anthony Towns 提供了[分步指南][towns taproot wallet]，说明如何在 [signet][topic signet] 或 testnet 上用 Bitcoin Core 创建一个 [bech32m][topic bech32] 地址来做测试。对测试 taproot 的开发者来说，这些说明可能比 Optech [此前提供][p4tr signet]的更好用。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -47,7 +47,7 @@ lang: zh
 - **<!--electrs-0-9-0-released-->****Electrs 0.9.0 发布：**
   [Electrs 0.9.0][] 现在改用比特币的 P2P 协议，而不再从磁盘或 JSON RPC 读取区块。升级细节请参阅[升级指南][Electrs 0.9.0 upgrading guide]。
 
-## 准备 Taproot #18：冷知识
+## 准备 Taproot #18：冷知识 {#准备-taproot-18琐事}
 
 *本[系列][series preparing for taproot]每周一篇，讨论开发者和服务提供商如何为 taproot 即将在区块高度 {{site.trb}} 激活做好准备。*
 
@@ -59,7 +59,7 @@ lang: zh
 
 - [BDK 0.12.0][] 新增 Sqlite 数据存储支持及其他改进。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]的值得注意的变更。*
 

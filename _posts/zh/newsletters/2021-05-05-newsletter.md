@@ -41,7 +41,7 @@ lang: zh
 
 - [BTCPay 1.1.0][] 是该自托管支付处理软件的最新主要版本。它支持 [Lightning Loop][news53 lightning loop]，把 [WebAuthN/FIDO2][fido2 website] 增加为一种双因素认证选项，做了多项 UI 改进，并标志着今后的版本号将改用[语义化版本控制][semantic versioning website]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[比特币改进提案（BIPs）][bips repo]以及[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

@@ -29,7 +29,7 @@ lang: zh
 
 - **<!--proposed-service-for-storing-relaying-and-broadcasting-presigned-transactions-->****提案：存储、中继与广播预签名交易的服务：** Jacob Swambo 向 Bitcoin-Dev 邮件列表发出[征求意见][swambo rfc]，希望创建一套软件和协议，让应用能把预签名交易存放在第三方服务处，以便日后广播。该软件或许还能根据特定条件是否满足，来判断何时广播这些交易。这对[保险库][topic vaults]、[瞭望塔][topic watchtowers] 之类的软件可能有用。Swambo 请任何对这个想法感兴趣的人——尤其是想在自己协议中使用它的人——与他联系。
 
-## 最近转录的演讲与对话
+## 最近转录的演讲与对话 {#最近转录的演讲和对话}
 
 *[Bitcoin Transcripts][] 汇集了比特币技术演讲与讨论的转录稿。在这个月度栏目中，我们挑选上个月的部分转录稿加以介绍。*
 
@@ -53,7 +53,7 @@ lang: zh
 
 - [LND 0.10.3-beta.rc1][lnd 0.10.3-beta]：这个候选版本与 0.10.2 的 RC 相互独立，除包含 0.10.2 中的错误修复外，还包含一次包重构。详情请参见 LND 开发者 Olaoluwa Osuntokun 的邮件列表[帖子][osuntokun rcs]。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口][hwi]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

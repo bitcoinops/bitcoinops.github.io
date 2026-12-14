@@ -42,7 +42,7 @@ lang: zh
 
   拟议协议与 Wasabi 当前协议有大量差异（例如以带密钥验证的匿名凭证取代盲签名），因此其作者正在征求意见、批评，以及有关如何最有效使用该协议的建议。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -54,7 +54,7 @@ lang: zh
 
 - **<!--react-native-library-photon-lib-announced-->****React Native 库 photon-lib 发布：** [Tankred Hase 分享][photon-lib tweet]了一个新的库 [photon-lib][]，用于通过 React Native 构建比特币钱包功能。该库支持 HD 钱包和轻客户端功能，但仍在开发中，尚未达到生产可用的程度。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[Bitcoin 改进提案（BIPs）][bips repo]和[闪电网络 BOLT 规范][bolts repo]中的值得注意的变更。*
 

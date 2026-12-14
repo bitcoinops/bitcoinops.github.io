@@ -55,7 +55,7 @@ wiki page for changes -->{% endcomment %}
 
 {% include specials/bech32/zh/14-security.md %}
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo]中的值得注意的变更。*
 
@@ -84,7 +84,7 @@ wiki page for changes -->{% endcomment %}
 {% include linkers/issues.md issues="15024,2696,1009,15834,3133,3140,3134,2700,2699,555,2672,14897,15776" %}
 [bech32 series]: /zh/bech32-sending-support/
 [bech32 pos ref]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2017-May/014396.html
-[news43 merges]: /zh/newsletters/2019/04/23/#值得注意的代码与文档变更
+[news43 merges]: /zh/newsletters/2019/04/23/#值得注意的代码和文档变化
 [cl rc]: https://github.com/ElementsProject/lightning/tags
 [lnd rc]: https://github.com/LightningNetwork/lnd/releases
 [snigirev post]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2019-June/002009.html

@@ -31,7 +31,7 @@ lang: zh
 
 - **<!--new-psbt-version-proposed-->****新版本 PSBT 的提案：** [BIP174][] 这一[部分签名比特币交易（PSBT）][topic psbt]规范的作者 Andrew Chow [提出][psbt2]了 PSBT 的一个新版本。新版本会包含若干不向后兼容的特性，不过在很大程度上会与当前的版本 0 PSBT 相同。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -70,7 +70,7 @@ lang: zh
 
 - **<!--n-->**Bitcoin Core 0.20.2rc1 和 0.19.2rc1 预计将在本 Newsletter 发布后[上线][bitcoincore.org/bin]。它们包含若干错误修复，例如 [Newsletter #110][news110 bcc19620] 中描述的一项改进，可防止它们反复下载自己尚不理解的未来 taproot 交易。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 
@@ -104,7 +104,7 @@ lang: zh
 
 [Newsletter #87][news87 negotiation] 错误地声称“旧版本的 Bitcoin Core 如果某些消息未按特定顺序出现，将终止新连接”。我们当时依据的是一种看法：`version` 消息之后必须紧接着 Bitcoin 0.2.9（2010 年 5 月）引入的 `verack` 消息。Optech 贡献者随后对 Bitcoin Core 旧版本所做的代码审查和测试并未证实这一说法，我们已经对原文添加了更正。对此错误深表歉意。
 
-## 假期发布计划
+## 假期发布计划 {#假期出版计划}
 
 节日快乐！本期是我们今年最后一期常规 Newsletter。下周我们将发布年度特别回顾版。常规发布将于 1 月 6 日（周三）恢复。
 

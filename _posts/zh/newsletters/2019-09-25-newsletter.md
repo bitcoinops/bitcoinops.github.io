@@ -51,7 +51,7 @@ Behrad Khodayar 回答了他自己提出的问题：为什么把 550 MiB 选为�
 - **<!--how-do-orphan-blocks-affect-the-network-->**[孤块如何影响网络？]({{bse}}90577)
 Pieter Wuille 澄清说，自 0.10.0 版本以来，Bitcoin Core 使用 [headers-first][] IBD（初始区块下载），这消除了孤块的可能性（根据提问者的定义）。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范（BOLTs）][bolts repo]中值得注意的变更。*
 

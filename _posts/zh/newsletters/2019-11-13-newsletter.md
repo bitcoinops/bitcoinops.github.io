@@ -53,7 +53,7 @@ lang: zh
 
 - **<!--new-topic-index-on-optech-website-->****Optech 网站新增主题索引：** 我们[宣布][topics announcement]在 Optech 网站上新增了一个主题索引，让读者可以轻松找到我们在站内提到某一主题的所有位置。该索引上线时包含 40 个主题，我们希望在未来一年里把它扩充到约 100 个主题。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

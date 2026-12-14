@@ -9,7 +9,7 @@ lang: zh
 ---
 本周的 Newsletter 总结了关于激活 `OP_CHECKTEMPLATEVERIFY` 的讨论，并照例收录了 Bitcoin Stack Exchange 精选问答、最新的软件发布与候选发布，以及热门比特币基础设施软件的近期变更。
 
-## 新闻
+## 新闻 {#news}
 
 - **<!--discussion-about-activating-ctv-->****关于激活 CTV 的讨论：**
   Jeremy Rubin 在 Bitcoin-Dev 邮件列表上[发帖][rubin ctv-st]，说明了他计划发布的一款软件。该软件允许矿工开始通过信号表明自己是否打算执行 [BIP119][] 中为拟议的 [OP_CHECKTEMPLATEVERIFY][topic op_checktemplateverify]（CTV）操作码所定的规则。如果在接下来几个 2,016 个区块（两周）的难度调整周期中的任意一个里，有 90% 的区块发出积极信号，那么任何使用 Rubin 软件的用户将从 11 月初左右开始自行强制执行 CTV 的规则。

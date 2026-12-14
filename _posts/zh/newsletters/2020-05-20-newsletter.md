@@ -21,7 +21,7 @@ lang: zh
 
   在评论该协议时，Lloyd Fournier [指出][fournier elegance]该协议一个使用三笔交易的简化版本颇具“优雅”。Dmitry Petukhov [发帖][petukhov tla+]介绍了自己用 [TLA<sup>+</sup> 形式化规范语言][tla+ lang]为该协议编写的[规范][sas tla+ spec]，用以帮助检验协议的正确性。
 
-## 服务和客户端软件的变更
+## 服务和客户端软件的变更 {#服务和客户端软件的更改}
 
 *在本月栏目中，我们重点介绍 Bitcoin 钱包与服务的一些有趣更新。*
 
@@ -43,7 +43,7 @@ lang: zh
 
 - [LND 0.10.1-beta.rc1][] 是 LND 下一个维护版本的首个候选发布。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[Rust-Lightning][rust-lightning repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

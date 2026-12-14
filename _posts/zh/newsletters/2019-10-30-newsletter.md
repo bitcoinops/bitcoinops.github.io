@@ -28,7 +28,7 @@ lang: zh
 
 - **<!--publication-of-videos-and-study-material-from-schnorr-taproot-workshop-->****发布 Schnorr/Taproot 工作坊的视频和学习材料：**Optech 发布了一篇[博客文章][taproot workshop]，其中包含指向视频、Jupyter notebook、GitHub 仓库的链接，以及上个月在旧金山和纽约市举办的 schnorr 与 taproot 工作坊产出的更多资料。这些材料讲解了两个提案的基本原理，带领学习者实际动手使用它们，并介绍了如何充分利用它们为比特币新增功能的策略。
 
-  我们鼓励所有关心这些未来可能加入比特币的功能的开发者阅读这些学习材料，尤其是参与 [taproot 审查][taproot review] 的开发者——该审查在[上周的 Newsletter][tr] 中介绍过。
+  我们鼓励所有关心这些未来可能加入比特币的功能的开发者阅读这些学习材料，尤其是参与 [taproot 审查][taproot review] 的开发者——该审查在[上周的周报][tr]中介绍过。
 
 ## Bitcoin Stack Exchange 精选问答
 
@@ -46,7 +46,7 @@ lang: zh
 - **<!--why-doesn-t-rbf-include-restrictions-on-the-outputs-->**[为什么 RBF 没有对输出进行限制？]({{bse}}90858)
   Andrew Chow 探讨了 [BIP125][] 自愿启用的手续费替换（RBF）中的一些设计选择，并将其与首次所见安全的手续费替换（FSS-RBF）方案作了比较。Chow 指出了 FSS-RBF 的缺点，但也提醒不要接受任何未确认的交易。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 
@@ -58,7 +58,6 @@ lang: zh
 {% include linkers/issues.md issues="17165,17265,688" %}
 [bitcoin core 0.19.0]: https://bitcoincore.org/bin/bitcoin-core-0.19.0/
 [c-lightning 0.7.3]: https://github.com/ElementsProject/lightning/releases/tag/v0.7.3
-[tr]: https://github.com/ajtowns/taproot-review
 [tr rsvp]: https://forms.gle/iiPaphTcYC5AZZKC8
 [core 0.18.0]: https://bitcoincore.org/en/releases/0.18.0/#build-system-changes
 [pr14451]: /zh/newsletters/2018/10/30/#bitcoin-core-14451

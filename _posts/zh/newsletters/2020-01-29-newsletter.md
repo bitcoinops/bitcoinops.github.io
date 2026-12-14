@@ -36,7 +36,7 @@ lang: zh
 
 - **<!--how-is-the-size-of-a-bitcoin-transaction-calculatedd-->**[比特币交易的体积是如何计算的？]({{bse}}92689) 用户 Septem151 按字段逐一给出了详细说明，介绍 segwit 与非 segwit 交易的权重单位（vbyte）是如何计算出来的。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档变更}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络 BOLT][bolts repo] 中值得注意的变更。*
 

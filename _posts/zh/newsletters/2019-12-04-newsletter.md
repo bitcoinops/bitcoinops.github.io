@@ -33,7 +33,7 @@ lang: zh
 
 - **<!--proposed-watchtower-bolt-->****提议的瞭望塔 BOLT：** Sergi Delgado Segura 向 Lightning-Dev 邮件列表[发布][watchtower protocol]了他和 Patrick McCorry 一直在编写的一份 BOLT 草案。[瞭望塔][topic watchtowers]是代表可能离线的 LN 节点广播惩罚交易的服务，可挽回那些因旧通道状态被确认上链而本会损失的资金。这份拟议规范的目标是让所有 LN 实现都能与任何瞭望塔互操作，而不是每种 LN 实现都得配一套自己的瞭望塔实现。
 
-## 值得注意的代码与文档变更
+## 值得注意的代码与文档变更 {#值得注意的代码和文档更改}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[比特币改进提案（BIPs）][bips repo]和[闪电网络规范][bolts repo]中值得注意的变更。*
 

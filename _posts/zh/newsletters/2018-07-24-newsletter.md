@@ -61,7 +61,7 @@ git log --merges b25a4c2284babdf1e8cf0ec3b1402200dd25f33f..07ce278455757fb46dab9
 
 - **<!--bitcoin-core-13652-->**[Bitcoin Core #13652][]：[`abandontransaction`][rpc abandontransaction] RPC 已修复，现在会放弃全部后代交易，而不只是直接子交易。
 
-## 下期预告
+## 下期预告 {#即将到来的亮点}
 
 下期 Newsletter 将刊登 Xapo 开发者 Anthony Towns 的实地报告，讲述他们如何合并约 400 万个 UTXO，为未来可能的手续费上涨做准备。
 
