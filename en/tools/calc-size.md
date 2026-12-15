@@ -67,6 +67,10 @@ size:
 
 ## Legend: data field sizes
 
+The total virtual size is the transaction weight divided by four, rounded
+up to the next integer. The breakdown shows each part’s weight divided by
+four without rounding.
+
 All sizes in parenthesis in the *overhead*, *input*, and *output*
 sections are [vbytes][].  Sizes in the *common elements* section are bytes.
 
@@ -347,7 +351,7 @@ function calculateMixed(inputs, outputs) {
   var size = rows.reduce(function (total, row) {
     return total + row.size * row.count;
   }, overhead);
-  return {size: size, overhead: overhead, rows: rows};
+  return {size: size, vsize: Math.ceil(size), overhead: overhead, rows: rows};
 }
 
 function readRows(containerId) {
@@ -412,9 +416,9 @@ function addRow(containerId, type, count) {
 function updateTotal() {
   var results = calculateMixed(readRows("input-rows"), readRows("output-rows"));
 
-  var html = "<b>Total size:</b> " + results.size + " vbytes<br><br>"
+  var html = "<b>Total virtual size:</b> " + results.vsize + " vB<br><br>"
     + "<table>"
-    + "<tr><th>Part</th><th>Count</th><th>Size (vbytes)</th><th>Total vbytes</th></tr>"
+    + "<tr><th>Part</th><th>Count</th><th>Weight / 4 per item</th><th>Total weight / 4</th></tr>"
     + "<tr><td>Overhead</td><td>1</td><td>" + results.overhead + "</td><td>" + results.overhead + "</td></tr>";
 
   results.rows.forEach(function (row) {
@@ -448,13 +452,18 @@ function testSizes() {
   var outputs = [{type: "p2wpkh", count: 2}];
   var mixed = calculateMixed([{type: "p2pkh", count: 1}, {type: "p2wpkh", count: 1}], outputs);
   console.assert(mixed.size == 1155/4, "mixed P2PKH and P2WPKH unexpected size");
+  console.assert(mixed.vsize == 289, "round the total virtual size up once");
   console.assert(mixed.rows[0].size == 148.25, "missing empty witness in P2PKH row");
-  console.assert(437 == calculateMixed(
+  var twoLegacy = calculateMixed(
     [{type: "p2wpkh", count: 1}, {type: "p2pkh", count: 2}], outputs
-  ).size, "one empty witness per legacy input");
-  console.assert(399.25 == calculateMixed(
+  );
+  console.assert(twoLegacy.size == 437, "one empty witness per legacy input");
+  console.assert(twoLegacy.vsize == 437, "do not round individual inputs");
+  var multisig = calculateMixed(
     [{type: "p2sh2_3", count: 1}, {type: "p2tr", count: 1}], [{type: "p2pkh", count: 1}]
-  ).size, "mixed P2SH and P2TR unexpected size");
+  );
+  console.assert(multisig.size == 399.25, "mixed P2SH and P2TR unexpected size");
+  console.assert(multisig.vsize == 400, "round up even a quarter vbyte");
   console.assert(220 == calculateMixed(
     [{type: "p2pkh", count: 1}, {type: "p2wpkh", count: 0}], outputs
   ).size, "zero-count inputs and segwit outputs must not enable witness serialization");
