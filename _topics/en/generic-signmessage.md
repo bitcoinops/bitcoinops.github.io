@@ -85,6 +85,9 @@ optech_mentions:
   - title: "Significant update to BIP322 advances the specification to Complete"
     url: /en/newsletters/2026/05/22/#significant-updates-to-bip322-generic-signed-message-format
 
+  - title: "Ledger Bitcoin app 2.6.0 adds support for BIP322 generic signmessage"
+    url: /en/newsletters/2026/12/11/#ledger-bitcoin-app-2-6-0-adds-bip322-message-signing
+
 ## Optional.  Same format as "primary_sources" above
 # see_also:
 #   - title:

@@ -236,6 +236,18 @@ optech_mentions:
   - title: "Proposal to derive wallet label sync storage locations and encryption keys from descriptors"
     url: /en/newsletters/2026/10/02/#proposal-for-wallet-label-synchronization
 
+  - title: "Proposed descriptor syntax for importing hash preimages as wallet secrets"
+    url: /en/newsletters/2026/10/23/#descriptor-syntax-for-hash-preimages
+
+  - title: "Draft BIP139 defines a JSON wallet metadata export format"
+    url: /en/newsletters/2026/10/30/#bips-2130
+
+  - title: "BIPs #2251 adds BIP394 specifying the `rawtr()` output script descriptor"
+    url: /en/newsletters/2026/11/13/#bips-2251
+
+  - title: "Draft BIP defining a canonical form for output script descriptors"
+    url: /en/newsletters/2026/12/11/#draft-bip-for-canonical-descriptors
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Miniscript

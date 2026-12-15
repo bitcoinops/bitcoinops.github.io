@@ -118,6 +118,21 @@ optech_mentions:
   - title: "Fingerprinting nodes on anonymity networks using P2P addr messages"
     url: /en/newsletters/2025/06/27/#fingerprinting-nodes-using-addr-messages
 
+  - title: "Hole punching coordinated through a node's own Tor service"
+    url: /en/newsletters/2026/11/06/#continued-discussion-of-tcp-hole-punching-for-home-nodes
+
+  - title: "Disclosure of Bitcoin Core vulnerability giving inbound Tor connections whitelist permissions"
+    url: /en/newsletters/2026/11/13/#inbound-tor-connections-wrongly-receive-whitelist-permissions
+
+  - title: "Bitcoin Core #36142 fixes command injection through the Tor control endpoint"
+    url: /en/newsletters/2026/11/13/#bitcoin-core-36142
+
+  - title: "Bitcoin Core #36757 ignores a Tor or I2P peer's view of the node's address to fix a privacy leak"
+    url: /en/newsletters/2026/11/20/#bitcoin-core-36757
+
+  - title: "Wallet rebroadcast reveals the clearnet IP address of nodes with both Tor and clearnet peers"
+    url: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Dandelion
