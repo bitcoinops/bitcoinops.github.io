@@ -269,7 +269,17 @@ FIXME
 
 {:#payjoinadoption}
 
-- **Payjoin:** FIXME
+- **Payjoin:** Armin Sabouri [analyzed][news399 payjoin] how differences
+  between the spender's and receiver's wallets can let an observer divide a
+  [payjoin][topic payjoin] transaction's inputs and outputs by owner and
+  potentially recover the payment amount. [BIP77][], the asynchronous version
+  of the protocol, was [updated][news409 bip77] to specify how a receiver
+  replies to a spender that supports only the original [BIP78][]. Payjoin Dev
+  Kit [released][news419 pdk] its first stable version with both protocols,
+  and Bull Bitcoin [made][news432 bull] payjoin the default for exchange
+  orders from its mobile wallet. BTCPay Server [removed][news435 btcpay] its
+  BIP78 support, citing a risk of duplicate payments and wallets' move to
+  BIP77.
 
 {:#lnjamming}
 
@@ -860,6 +870,11 @@ December 22. The discussion is also recorded and will be available from our
 [news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
 [pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[news399 payjoin]: /en/newsletters/2026/04/03/#wallet-fingerprinting-risks-for-payjoin-privacy
+[news409 bip77]: /en/newsletters/2026/06/12/#bips-2186
+[news419 pdk]: /en/newsletters/2026/08/21/#payjoin-dev-kit-rust-payjoin-1-0-0-released
+[news432 bull]: /en/newsletters/2026/11/20/#bull-bitcoin-makes-payjoin-the-default-for-exchange-orders
+[news435 btcpay]: /en/newsletters/2026/12/11/#btcpay-server-7899
 [news402 jamming]: /en/newsletters/2026/04/24/#onion-message-jamming-in-the-lightning-network
 [news416 bit]: /en/newsletters/2026/07/31/#bolts-1343
 [news428 lnd]: /en/newsletters/2026/10/23/#lnd-10919
