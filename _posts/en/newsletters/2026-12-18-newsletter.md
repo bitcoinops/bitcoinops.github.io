@@ -252,7 +252,17 @@ FIXME
 
 {:#fingerprinting}
 
-- **Node fingerprinting:** FIXME
+- **Node fingerprinting:** Naiyoma [posted][news404 fingerprinting] candidate
+  fixes for the [attack][yir25 fingerprinting] that identifies the same node
+  on multiple networks, such as IPv4 and [Tor][topic anonymity networks], by
+  comparing the timestamps in its `addr` messages. Bitcoin Core stops sharing
+  addresses with timestamps over 30 days old, so making timestamps newer could
+  keep departed nodes' addresses circulating and making them older could drop
+  addresses too early. Daniela Brozzoni [suggested][fingerprinting reply]
+  keeping real timestamps for addresses on the requester's network and randomly
+  aging the rest, which Naiyoma supported. Bitcoin Core later
+  [fixed][news432 port] a separate leak that could reveal a node's clearnet
+  listening port to a malicious Tor or I2P peer.
 
 {:#utxosetsharing}
 
@@ -676,6 +686,10 @@ December 22. The discussion is also recorded and will be available from our
 [news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
 [news403 fuse]: /en/newsletters/2026/05/01/#binary-fuse-filters-as-an-alternative-to-bip158-s-gcs
 [news420 range]: /en/newsletters/2026/08/28/#request-for-comments-on-using-block-range-filters
+[news404 fingerprinting]: /en/newsletters/2026/05/08/#possible-solutions-to-node-fingerprinting
+[yir25 fingerprinting]: /en/newsletters/2025/12/19/#fingerprinting
+[fingerprinting reply]: https://delvingbitcoin.org/t/fingerprinting-nodes-possible-solutions/2466/2
+[news432 port]: /en/newsletters/2026/11/20/#bitcoin-core-36757
 [news405 utxoshare]: /en/newsletters/2026/05/15/#bip-proposal-for-utxo-set-sharing-over-p2p-network
 [news434 stark]: /en/newsletters/2026/12/04/#stark-proof-of-the-utxo-set-at-block-972-500
 [news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
