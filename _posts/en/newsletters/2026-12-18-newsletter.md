@@ -115,7 +115,18 @@ excerpt: >
 
 {:#pcntheory}
 
-- **Payment channel network theory:** FIXME
+- **Payment channel network theory:** René Pickhardt [published][news389
+  channel theory] a comprehensive study on the Lightning Network called "A
+  Mathematical Theory of Payment Channel Networks". In his work, Pickhardt
+  provides a geometric framework to analyze several phenomena observable on
+  Lightning, such as channel depletion and capital inefficiencies, and how
+  these are interconnected. Based on the conclusions drawn during his study,
+  Pickhardt started a discussion on whether the [Ark protocol][topic ark] could
+  be used more as [channel factories][topic channel factories] to improve
+  efficiency of Lightning rather than an end-user payment solution (see
+  [Newsletter #387][news387 channel factories]). Later on, in August,
+  8144225309 published an implementation of SuperScalar, ZmnSCPxj's channel
+  factory design (see [Newsletter #419][news419 superscalar]).
 
 {:#privatebroadcast}
 
@@ -708,6 +719,9 @@ December 22. The discussion is also recorded and will be available from our
 [news386 feature]: /en/newsletters/2026/01/02/#peer-feature-negotiation
 [news410 bip434]: /en/newsletters/2026/06/19/#bitcoin-core-35221
 [news426 aliases]: /en/newsletters/2026/10/09/#dynamic-one-byte-message-type-ids-for-bip324
+[news389 channel theory]: /en/newsletters/2026/01/23/#a-mathematical-theory-of-payment-channel-networks
+[news387 channel factories]: /en/newsletters/2026/01/09/#using-ark-as-a-channel-factory
+[news419 superscalar]: /en/newsletters/2026/08/21/#superscalar-implementation-announced
 [news388 private]: /en/newsletters/2026/01/16/#bitcoin-core-29415
 [news402 core31]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
 [news413 private]: /en/newsletters/2026/07/10/#bitcoin-core-31-1
