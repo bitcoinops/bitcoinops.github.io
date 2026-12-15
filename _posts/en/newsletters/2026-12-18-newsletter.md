@@ -527,7 +527,68 @@ FIXME
 
 ## Summary 2026: Major releases of popular infrastructure projects
 
-FIXME
+- [BTCPay Server 2.3.0][] added its Subscriptions feature to the user
+  interface and API and improved payment requests.
+
+- [Bitcoin Inquisition 29.2][] implemented the proposed
+  [consensus cleanup][topic consensus cleanup] soft fork (BIP54) for testing
+  on [signet][topic signet] and disabled [testnet4][topic testnet].
+
+- [Rust Bitcoin 0.33.0-beta][] introduced a `bitcoin-consensus-encoding`
+  crate, added encoding traits for P2P network messages, and began rejecting
+  transactions with duplicate inputs or output sums above `MAX_MONEY` during
+  decoding.
+
+- [BDK wallet 3.0.0][] added UTXO locking that persists across restarts,
+  structured wallet events, and import and export of the Caravan wallet
+  format.
+
+- [Bitcoin Core 31.0][] implemented the [cluster mempool](#clustermempool)
+  design, added the `-privatebroadcast` option for
+  [private transaction broadcast](#privatebroadcast), shipped with embedded
+  `asmap` data that users can enable for protection against
+  [eclipse attacks][topic eclipse attacks], and raised the default `-dbcache`
+  to 1024 MiB on systems with at least 4096 MiB of RAM.
+
+- [Core Lightning 26.04][] enabled [splicing][topic splicing] by default,
+  added `splicein` and `spliceout` commands and parallel pathfinding in
+  `askrene`, and removed support for the legacy onion format.
+
+- [Eclair v0.14.0][] added splicing and simple taproot channels as
+  [specified](#lnspecs) in the BOLTs, added experimental zero-fee commitments
+  and peer scoring, and removed support for channels without
+  [anchor outputs][topic anchor outputs].
+
+- [Core Lightning 26.06][] began deprecating `pay` in favor of `xpay` and
+  added several new RPCs and experimental support for [BOLT12][topic offers]
+  payment proofs.
+
+- [LND 0.21.0-beta][] added basic [onion message][topic onion messages]
+  forwarding, production-ready simple taproot channels with [RBF][topic rbf]
+  fee bumping for cooperative closes, reorg protection for channel closes, and
+  faster initial sync for Neutrino-backed nodes.
+
+- [BTCPay Server 2.4.0][] added global search, passkey authentication, guided
+  multisig wallet setup, and more granular wallet permissions.
+
+- [Bitcoin Inquisition 29.4][] activated on signet the proposed
+  `OP_TEMPLATEHASH` opcode ([BIP446][]), which pushes a hash of the spending
+  transaction onto the stack.
+
+- [Libsecp256k1 0.8.0][] added a [silent payments][topic silent payments]
+  module, allowed applications to supply hardware-optimized SHA256 compression
+  implementations, and sped up signature verification by up to about 11% in
+  some builds.
+
+- [Bitcoin Core 32.1][], released after 32.0 was tagged but never fully
+  released, added mempool-based [fee estimation][topic fee estimation], made
+  version 2 [PSBTs][topic psbt] the default, added watch-only wallet exports,
+  and sped up block validation.
+
+- [BTCPay Server 2.5.0][] removed [payjoin][topic payjoin] support, began
+  requiring a confirmation before settling invoices paid onchain, removed its
+  cloud storage backends, and added optional expiration dates and path
+  restrictions for API keys.
 
 </div>
 
@@ -851,7 +912,20 @@ December 22. The discussion is also recorded and will be available from our
 [news423 utreexo]: /en/newsletters/2026/09/18/#improvements-in-utreexo-initial-block-download
 [news401 utreexod]: /en/newsletters/2026/04/17/#utreexod-0-5-released
 [news435 floresta]: /en/newsletters/2026/12/11/#floresta-0-10-0-adds-swiftsync
+[BTCPay Server 2.3.0]: /en/newsletters/2026/01/02/#btcpay-server-2-3-0
+[Bitcoin Inquisition 29.2]: /en/newsletters/2026/02/13/#bitcoin-inquisition-29-2
+[Rust Bitcoin 0.33.0-beta]: /en/newsletters/2026/02/27/#rust-bitcoin-0-33-0-beta
+[BDK wallet 3.0.0]: /en/newsletters/2026/03/13/#bdk-wallet-3-0-0-rc-1
 [Bitcoin Core 31.0]: /en/newsletters/2026/04/24/#bitcoin-core-31-0
+[Core Lightning 26.04]: /en/newsletters/2026/04/24/#core-lightning-26-04
+[Eclair v0.14.0]: /en/newsletters/2026/05/29/#eclair-v0-14-0
+[Core Lightning 26.06]: /en/newsletters/2026/06/05/#core-lightning-26-06
+[LND 0.21.0-beta]: /en/newsletters/2026/06/12/#lnd-0-21-0-beta
+[BTCPay Server 2.4.0]: /en/newsletters/2026/06/26/#btcpay-server-2-4-0
+[Bitcoin Inquisition 29.4]: /en/newsletters/2026/07/24/#bitcoin-inquisition-29-4
+[Libsecp256k1 0.8.0]: /en/newsletters/2026/08/07/#libsecp256k1-0-8-0
+[Bitcoin Core 32.1]: /en/newsletters/2026/10/30/#bitcoin-core-32-1
+[BTCPay Server 2.5.0]: /en/newsletters/2026/12/11/#btcpay-server-2-5-0
 [yir25 compactblockstats]: /en/newsletters/2025/12/19/#compactblockstats
 [news431 compact]: /en/newsletters/2026/11/13/#continued-discussion-of-compact-block-reconstruction-stats
 [news397 fibre]: /en/newsletters/2026/03/20/#fibre-network-relaunched
