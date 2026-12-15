@@ -211,6 +211,39 @@ optech_mentions:
   - title: "Erick Cestari and Matt Morehouse disclosed two DoS vulnerabilities in Eclair's channel opening"
     url: /en/newsletters/2026/10/16/#disclosure-of-two-dos-vulnerabilities-fixed-in-eclair-v0-14-1
 
+  - title: "Nishant Bansal responsibly disclosed a channel announcement DoS vulnerability in Core Lightning"
+    url: /en/newsletters/2026/10/30/#cln-self-referential-channel-announcement-dos-disclosure
+
+  - title: "Project Loupe's LLM scan found a TCP urgent data memory exhaustion crash in Bitcoin Core"
+    url: /en/newsletters/2026/10/30/#bitcoin-core-36665
+
+  - title: "Project Loupe's LLM scan found unbounded memory growth on paused pre-BIP31 peers in Bitcoin Core"
+    url: /en/newsletters/2026/10/30/#bitcoin-core-36667
+
+  - title: "Project Loupe's LLM scan found an undo-file offset overflow in Bitcoin Core"
+    url: /en/newsletters/2026/10/30/#bitcoin-core-36669
+
+  - title: "Niklas Gögge responsibly disclosed a Bitcoin Core bug halting block template creation after reorgs"
+    url: /en/newsletters/2026/11/13/#block-template-creation-halted-by-truc-sibling-eviction-during-reorg
+    date: 2025-09-26
+
+  - title: "Martin Zumsande and Antoine Poinsot responsibly disclosed a Bitcoin Core Tor permissions bug"
+    url: /en/newsletters/2026/11/13/#inbound-tor-connections-wrongly-receive-whitelist-permissions
+    date: 2025-09-12
+
+  - title: "Eugene Siegel responsibly disclosed a block processing stall vulnerability in Bitcoin Core"
+    url: /en/newsletters/2026/11/13/#block-processing-stall-via-witness-malleation
+    date: 2025-04-28
+
+  - title: "rorp disclosed a `start_batch` memory-exhaustion DoS vulnerability in Eclair"
+    url: /en/newsletters/2026/11/20/#disclosure-of-a-dos-vulnerability-in-eclair
+
+  - title: "Greg Sanders responsibly disclosed a duplicate orphan announcement node stall in Bitcoin Core"
+    url: /en/newsletters/2026/11/27/#disclosure-of-a-medium-severity-vulnerability-in-bitcoin-core
+
+  - title: "Nishant Bansal disclosed a duplicate funding outpoint DoS vulnerability in Core Lightning"
+    url: /en/newsletters/2026/11/27/#disclosure-of-a-dos-vulnerability-in-cln
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: "Common Vulnerabilities and Exposures (CVEs)"
