@@ -83,7 +83,19 @@ excerpt: >
 
 {:#bipprocess}
 
-- **BIP3 and BIP editors:** FIXME
+- **BIP3 and BIP editors:** Following the discussion that went on [in
+  2025][yir25 bip3] about updating the BIP process, [BIP3][] was
+  [deployed][news388 bip3] this January, replacing BIP2. Among other changes,
+  it reduces the number of statuses for a BIP from nine to four (Draft,
+  Complete, Deployed, and Closed), introduces a changelog section to keep track
+  of significant changes in a BIP, and abolishes the comment system. In August,
+  Luke Dashjr was [removed][news418 dashjr removal] from the list of BIP
+  editors. In November, Mark "Murch" Erhardt [resurfaced][news433 bip editors]
+  a proposal to refresh the BIP editor team, citing a backlog of submissions
+  awaiting editor review. Erhardt preferred a team of three editors who all
+  contribute regularly and added that volunteers could serve a limited term.
+  During the same discussion, several people volunteered and BIP editor
+  Olaoluwa Osuntokun indicated plans to step down at the end of the year.
 
 {:#featurenegotiation}
 
@@ -689,6 +701,10 @@ December 22. The discussion is also recorded and will be available from our
 [yirs 2023]: /en/newsletters/2023/12/20/
 [yirs 2024]: /en/newsletters/2024/12/20/
 [yirs 2025]: /en/newsletters/2025/12/19/
+[yir25 bip3]: /en/newsletters/2025/12/19/#bip3
+[news388 bip3]: /en/newsletters/2026/01/16/#bip-process-updated
+[news433 bip editors]: /en/newsletters/2026/11/27/#discussion-on-refreshing-bip-editors
+[news418 dashjr removal]: /en/newsletters/2026/08/14/#bips-2248
 [news386 feature]: /en/newsletters/2026/01/02/#peer-feature-negotiation
 [news410 bip434]: /en/newsletters/2026/06/19/#bitcoin-core-35221
 [news426 aliases]: /en/newsletters/2026/10/09/#dynamic-one-byte-message-type-ids-for-bip324
