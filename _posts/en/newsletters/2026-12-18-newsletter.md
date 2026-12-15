@@ -279,7 +279,16 @@ FIXME
 
 {:#bip322}
 
-- **BIP322 generic signed messages:** FIXME
+- **BIP322 generic signed messages:** Oliver Gugger [proposed][news406 bip322]
+  changes to [BIP322][topic generic signmessage], the 2018 draft that lets a
+  wallet sign a message for any script it could spend. The
+  [merged][news405 bip322] update makes breaking changes, prefixing each
+  signature with its variant and including UTXO information in
+  [proofs of funds][topic proof of reserves] so their witnesses can be
+  validated offline. It also specifies PSBT-based signing with a field that
+  lets signing devices display the message. The BIP was advanced to Complete,
+  and the [Ledger Bitcoin app][news435 ledger] and
+  [Passport Core][news435 passport] later added support.
 
 {:#holepunching}
 
@@ -692,6 +701,10 @@ December 22. The discussion is also recorded and will be available from our
 [news432 port]: /en/newsletters/2026/11/20/#bitcoin-core-36757
 [news405 utxoshare]: /en/newsletters/2026/05/15/#bip-proposal-for-utxo-set-sharing-over-p2p-network
 [news434 stark]: /en/newsletters/2026/12/04/#stark-proof-of-the-utxo-set-at-block-972-500
+[news406 bip322]: /en/newsletters/2026/05/22/#significant-updates-to-bip322-generic-signed-message-format
+[news405 bip322]: /en/newsletters/2026/05/15/#bips-2141
+[news435 ledger]: /en/newsletters/2026/12/11/#ledger-bitcoin-app-2-6-0-adds-bip322-message-signing
+[news435 passport]: /en/newsletters/2026/12/11/#passport-core-firmware-2-4-0-adds-miniscript-support
 [news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
 [news365 natpmp]: /en/newsletters/2025/08/01/#bitcoin-core-33004
 [news430 holepunch]: /en/newsletters/2026/11/06/#continued-discussion-of-tcp-hole-punching-for-home-nodes
