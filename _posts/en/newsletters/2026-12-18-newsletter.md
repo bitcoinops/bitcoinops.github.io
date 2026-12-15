@@ -314,7 +314,17 @@ FIXME
 
 {:#bip95}
 
-- **Testnet5:** FIXME
+- **Testnet5:** In June, Pol Espinasa and Fabian Jahr [proposed][news409
+  testnet5] testnet5 to replace [testnet4][topic testnet]. Persistent
+  exploitation of testnet4's exception allowing minimum-difficulty blocks after
+  long gaps caused frequent small reorgs. The resulting [BIP95][] removes the
+  exception, raises the minimum difficulty about a millionfold, and enforces
+  the proposed [consensus cleanup][topic consensus cleanup] rules of BIP54 from
+  block 1 so miners can test software against them. Anthony Towns [set
+  up][news431 testnet5] a public pool for mining the genesis block, which
+  commits to a mainnet block hash so nobody could mine blocks in advance. The
+  block was [mined][news432 testnet5] in November, and [Rust Bitcoin][news433
+  rust] and [Sparrow][news435 sparrow] later added support.
 
 <div markdown="1" class="callout" id="softforks">
 
@@ -708,6 +718,11 @@ December 22. The discussion is also recorded and will be available from our
 [news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
 [news365 natpmp]: /en/newsletters/2025/08/01/#bitcoin-core-33004
 [news430 holepunch]: /en/newsletters/2026/11/06/#continued-discussion-of-tcp-hole-punching-for-home-nodes
+[news409 testnet5]: /en/newsletters/2026/06/12/#draft-bip-for-testnet5
+[news431 testnet5]: /en/newsletters/2026/11/13/#testnet5-genesis-block-to-be-mined
+[news432 testnet5]: /en/newsletters/2026/11/20/#bips-2356
+[news433 rust]: /en/newsletters/2026/11/27/#rust-bitcoin-7160
+[news435 sparrow]: /en/newsletters/2026/12/11/#sparrow-2-5-7-adds-testnet5-support
 [news401 secp]: /en/newsletters/2026/04/17/#formal-verification-of-secp256k1-modular-scalar-multiplication
 [news419 libshrincs]: /en/newsletters/2026/08/21/#libshrincs-formally-verified-hash-based-signatures
 [news414 btcverified]: /en/newsletters/2026/07/17/#formal-verification-of-the-bitcoin-protocol
