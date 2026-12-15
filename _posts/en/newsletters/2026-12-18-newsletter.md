@@ -251,7 +251,17 @@ FIXME
 
 {:#lnjamming}
 
-- **Onion message and channel jamming:** FIXME
+- **Onion message and channel jamming:** In April, Erick Cestari
+  [described][news402 jamming] how attackers could jam [onion messages][topic
+  onion messages], which nodes relay for free, by flooding the network until
+  peers hit their rate limits and drop legitimate messages. Cestari surveyed
+  four mitigations, from upfront fees to rate limits that trace spam toward its
+  source. The LN specification later [added][news416 bit] a feature bit for
+  nodes that accept onion messages only from channel peers. For [channel
+  jamming][topic channel jamming attacks], LND [implemented][news428 lnd] an
+  experimental, log-only version of the reputation scheme [simulated][yir25
+  channeljamming] last year, and Antoine Riard [proposed][news418 cmtc] a
+  contract that would charge fees based on how long a payment is held.
 
 {:#clustermempool}
 
@@ -759,6 +769,11 @@ December 22. The discussion is also recorded and will be available from our
 [news393 pipes]: /en/newsletters/2026/02/20/#bitcoin-pipes-v2
 [pipes cost]: https://delvingbitcoin.org/t/bitcoin-pipes-v2/2249
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[news402 jamming]: /en/newsletters/2026/04/24/#onion-message-jamming-in-the-lightning-network
+[news416 bit]: /en/newsletters/2026/07/31/#bolts-1343
+[news428 lnd]: /en/newsletters/2026/10/23/#lnd-10919
+[yir25 channeljamming]: /en/newsletters/2025/12/19/#channeljamming
+[news418 cmtc]: /en/newsletters/2026/08/14/#conditional-message-transfer-contract-to-solve-jamming
 [yir25 clustermempool]: /en/newsletters/2025/12/19/#clustermempool
 [news386 1p1c]: /en/newsletters/2026/01/02/#bitcoin-core-33892
 [news386 sfl]: /en/newsletters/2026/01/02/#bitcoin-core-32545
