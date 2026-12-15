@@ -163,7 +163,17 @@ excerpt: >
 
 {:#dustdisposal}
 
-- **Dust attack mitigations:** FIXME
+- **Dust attack mitigations:** Bubb1es [proposed][news391 dust disposal] a way
+  to dispose of UTXOs sent during [dust attacks][topic output linking]. Wallets
+  usually take care of a dust output by labeling or locking it, but that
+  marking can be lost when a wallet is restored from its keys. Bubb1es proposed
+  instead to make that UTXO unspendable by creating a transaction spending the
+  whole value and having an OP_RETURN output. Later on, in May, a dedicated
+  specification, [BIP451][], was merged to define a standardized way for
+  wallets to correctly dispose of those outputs (see [Newsletter #404][news404
+  bip451]). The draft BIP requires spending the dust UTXO to a single
+  zero-value OP_RETURN output, with the entire input value paid as transaction
+  fees.
 
 {:#descriptors}
 
@@ -753,6 +763,8 @@ December 22. The discussion is also recorded and will be available from our
 [news434 rebroadcast]: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
 [yir25 opreturn]: /en/newsletters/2025/12/19/#opreturn
 [news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
+[news391 dust disposal]: /en/newsletters/2026/02/06/#discussion-of-dust-attack-mitigations
+[news404 bip451]: /en/newsletters/2026/05/08/#bips-2150
 [news395 nversion]: /en/newsletters/2026/03/06/#draft-bip-for-expanded-nversion-nonce-space-for-miners
 [news409 bip323]: /en/newsletters/2026/06/12/#bitcoin-core-34779
 [news398 splicing]: /en/newsletters/2026/03/27/#bolts-1160
