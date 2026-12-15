@@ -194,7 +194,20 @@ FIXME
 
 {:#lnspecs}
 
-- **Splicing, taproot channels, and zero-fee commitments:** FIXME
+- **Splicing, taproot channels, and zero-fee commitments:**
+  [Splicing][topic splicing], which lets peers add or remove channel funds
+  without closing the channel, was [merged][news398 splicing] into the LN
+  specification in March, following last year's
+  [implementation progress][yir25 lnsplicing]. In May, the specification added
+  [simple taproot channels][news404 taproot], which use MuSig2 to make
+  cooperative closes smaller and more private but must stay
+  [unannounced][topic unannounced channels] pending a
+  [gossip upgrade][news429 gossip], and [zero-fee commitments][news404 0fc],
+  which leave fee payment to a child transaction so peers no longer need to
+  agree on a feerate. Core Lightning 26.04 [enabled][news402 cln] splicing by
+  default, LND 0.21.0-beta [added][news409 lnd] production-ready simple
+  taproot channels, and Eclair 0.14.0 [supported][news407 eclair] all three,
+  with zero-fee commitments experimental.
 
 {:#nosoftfork}
 
@@ -732,6 +745,14 @@ December 22. The discussion is also recorded and will be available from our
 [news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
 [news395 nversion]: /en/newsletters/2026/03/06/#draft-bip-for-expanded-nversion-nonce-space-for-miners
 [news409 bip323]: /en/newsletters/2026/06/12/#bitcoin-core-34779
+[news398 splicing]: /en/newsletters/2026/03/27/#bolts-1160
+[yir25 lnsplicing]: /en/newsletters/2025/12/19/#lnsplicing
+[news404 taproot]: /en/newsletters/2026/05/08/#bolts-995
+[news429 gossip]: /en/newsletters/2026/10/30/#lnd-11164
+[news404 0fc]: /en/newsletters/2026/05/08/#bolts-1228
+[news402 cln]: /en/newsletters/2026/04/24/#core-lightning-26-04
+[news409 lnd]: /en/newsletters/2026/06/12/#lnd-0-21-0-beta
+[news407 eclair]: /en/newsletters/2026/05/29/#eclair-v0-14-0
 [yir25 garbled]: /en/newsletters/2025/12/19/#garbledlocks
 [news390 argo]: /en/newsletters/2026/01/30/#argo-a-garbled-circuits-scheme-with-more-efficient-off-chain-computation
 [news392 blisk]: /en/newsletters/2026/02/13/#blisk-boolean-circuit-logic-integrated-into-the-single-key
