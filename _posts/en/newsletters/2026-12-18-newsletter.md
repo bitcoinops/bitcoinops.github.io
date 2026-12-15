@@ -177,7 +177,19 @@ excerpt: >
 
 {:#descriptors}
 
-- **Descriptor extensions:** FIXME
+- **Descriptor extensions:** Several extensions to [output descriptors][topic
+  descriptors] were proposed this year. Craig Raw [proposed][news387 sp desc] a
+  new top-level descriptor expression `sp()` for [silent payments][topic silent
+  payments], specified in [BIP392][]. He also [proposed][news394 annot desc] a
+  specification for adding useful metadata in the form of annotations to
+  descriptors in [BIP393][]. Jean Pablo [proposed][news419 rawtr] `rawtr()` to
+  express a P2TR output directly by its output key, which was specified in
+  [BIP394][]. NTL [proposed][news423 unspend] a specification to make the
+  [taproot][topic taproot] keypath unspendable, while João Dias
+  [proposed][news428 hash preim] to add a private form for hash fragments to
+  [miniscript][topic miniscript]. Finally, Raw [proposed][news435 canon]
+  another BIP to define a canonical form to write a descriptor in a
+  deterministic way.
 
 <div markdown="1" class="callout" id="vulns">
 
@@ -765,6 +777,12 @@ December 22. The discussion is also recorded and will be available from our
 [news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
 [news391 dust disposal]: /en/newsletters/2026/02/06/#discussion-of-dust-attack-mitigations
 [news404 bip451]: /en/newsletters/2026/05/08/#bips-2150
+[news387 sp desc]: /en/newsletters/2026/01/09/#draft-bip-for-silent-payment-descriptors
+[news394 annot desc]: /en/newsletters/2026/02/27/#draft-bip-for-output-script-descriptor-annotations
+[news419 rawtr]: /en/newsletters/2026/08/21/#draft-bip-for-rawtr-output-script-descriptor
+[news423 unspend]: /en/newsletters/2026/09/18/#new-bip-draft-for-unspendable-internal-keys
+[news428 hash preim]: /en/newsletters/2026/10/23/#descriptor-syntax-for-hash-preimages
+[news435 canon]: /en/newsletters/2026/12/11/#draft-bip-for-canonical-descriptors
 [news395 nversion]: /en/newsletters/2026/03/06/#draft-bip-for-expanded-nversion-nonce-space-for-miners
 [news409 bip323]: /en/newsletters/2026/06/12/#bitcoin-core-34779
 [news398 splicing]: /en/newsletters/2026/03/27/#bolts-1160
