@@ -112,6 +112,9 @@ optech_mentions:
   - title: "OP_SUCCESSx opcodes as generic tapscript upgrade hooks"
     url: /en/newsletters/2026/07/31/#was-the-op-successx-reservation-in-bip342-designed-with-specific-opcode-families-in-mind
 
+  - title: "Five-document update to tapleaf 0xc2 and the Great Script Restoration"
+    url: /en/newsletters/2026/12/04/#tapleaf-0xc2-and-the-great-script-restoration
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Taproot

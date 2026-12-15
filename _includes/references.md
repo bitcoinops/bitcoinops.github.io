@@ -177,6 +177,7 @@ for details --> {% endcomment %}
 [BIP329]: https://github.com/bitcoin/bips/blob/master/bip-0329.mediawiki
 [BIP330]: https://github.com/bitcoin/bips/blob/master/bip-0330.mediawiki
 [BIP331]: https://github.com/bitcoin/bips/blob/master/bip-0331.mediawiki
+[BIP333]: https://github.com/bitcoin/bips/blob/master/bip-0333.md
 [BIP337]: https://github.com/bitcoin/bips/blob/master/bip-0337.mediawiki
 [BIP338]: https://github.com/bitcoin/bips/blob/master/bip-0338.mediawiki
 [BIP339]: https://github.com/bitcoin/bips/blob/master/bip-0339.mediawiki
@@ -215,6 +216,7 @@ for details --> {% endcomment %}
 [BIP391]: https://github.com/bitcoin/bips/blob/master/bip-0391.mediawiki
 [BIP392]: https://github.com/bitcoin/bips/blob/master/bip-0392.mediawiki
 [BIP393]: https://github.com/bitcoin/bips/blob/master/bip-0393.mediawiki
+[BIP394]: https://github.com/bitcoin/bips/blob/master/bip-0394.mediawiki
 [BIP431]: https://github.com/bitcoin/bips/blob/master/bip-0431.mediawiki
 [BIP434]: https://github.com/bitcoin/bips/blob/master/bip-0434.md
 [BIP433]: https://github.com/bitcoin/bips/blob/master/bip-0433.mediawiki
@@ -222,11 +224,15 @@ for details --> {% endcomment %}
 [BIP441]: https://github.com/bitcoin/bips/blob/master/bip-0441.mediawiki
 [BIP442]: https://github.com/bitcoin/bips/blob/master/bip-0442.md
 [BIP443]: https://github.com/bitcoin/bips/blob/master/bip-0443.mediawiki
+[BIP445]: https://github.com/bitcoin/bips/blob/master/bip-0445.md
 [BIP446]: https://github.com/bitcoin/bips/blob/master/bip-0446.md
 [BIP448]: https://github.com/bitcoin/bips/blob/master/bip-0448.md
 [BIP449]: https://github.com/bitcoin/bips/blob/master/bip-0449.md
 [BIP450]: https://github.com/bitcoin/bips/blob/master/bip-0450.mediawiki
 [BIP451]: https://github.com/bitcoin/bips/blob/master/bip-0451.md
+[BIP458]: https://github.com/bitcoin/bips/blob/master/bip-0458.mediawiki
+[BIP459]: https://github.com/bitcoin/bips/blob/master/bip-0459.mediawiki
+[BIP460]: https://github.com/bitcoin/bips/blob/master/bip-0460.mediawiki
 [BIP461]: https://github.com/bitcoin/bips/blob/master/bip-0461.md
 
 {% for i in (1..10) %}
@@ -275,3 +281,5 @@ version of BitcoinCore.org's RPC docs-->{% endcomment %}
 [rpc scantxoutset]:   {{rpc_prefix}}/blockchain/scantxoutset/
 [rpc verifytxoutproof]:   {{rpc_prefix}}/blockchain/verifytxoutproof/
 [BIP332]: https://github.com/bitcoin/bips/blob/master/bip-0332.md
+
+[BIP139]: https://github.com/bitcoin/bips/blob/master/bip-0139.md
