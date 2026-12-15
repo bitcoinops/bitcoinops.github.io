@@ -158,7 +158,16 @@ FIXME
 
 {:#nversion}
 
-- **nVersion nonce space:** FIXME
+- **nVersion nonce space:** Matt Corallo [proposed][news395 nversion]
+  reserving 24 bits of the block header's `nVersion` field as extra nonce
+  space for miners, up from 16. That lets mining hardware try 256 times as
+  many headers before it needs new work from its controller. Some devices had
+  already started using bits of `nTime` for the same purpose, which can
+  distort block timestamps. The proposal was published as [BIP323][], which
+  would replace [BIP320][] and leaves 5 bits for
+  [soft fork signaling][topic soft fork activation]. Bitcoin Core now
+  [excludes][news409 bip323] the reserved bits from its warning about unknown
+  soft forks.
 
 {:#lnspecs}
 
@@ -691,6 +700,8 @@ December 22. The discussion is also recorded and will be available from our
 [news434 rebroadcast]: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
 [yir25 opreturn]: /en/newsletters/2025/12/19/#opreturn
 [news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
+[news395 nversion]: /en/newsletters/2026/03/06/#draft-bip-for-expanded-nversion-nonce-space-for-miners
+[news409 bip323]: /en/newsletters/2026/06/12/#bitcoin-core-34779
 [yir25 garbled]: /en/newsletters/2025/12/19/#garbledlocks
 [news390 argo]: /en/newsletters/2026/01/30/#argo-a-garbled-circuits-scheme-with-more-efficient-off-chain-computation
 [news392 blisk]: /en/newsletters/2026/02/13/#blisk-boolean-circuit-logic-integrated-into-the-single-key
