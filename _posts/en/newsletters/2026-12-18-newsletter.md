@@ -490,7 +490,16 @@ FIXME
 
 {:#hwi}
 
-- **HWI maintenance mode:** FIXME
+- **HWI maintenance mode:** Also in August, Ava Chow [announced][news420 hwi]
+  that the Hardware Wallet Interface ([HWI][topic hwi]), which lets Bitcoin
+  Core and other software communicate with hardware signing devices, will take
+  no new features or devices beyond completing the [MuSig2][topic musig]
+  support begun in [HWI 3.2.0][news392 hwi]. A release with MuSig2 will likely
+  be its last, and the repository will be archived once a replacement is ready.
+  Chow said HWI's Python codebase prevents it from being [reproducibly
+  built][topic reproducible builds] and shipped with Bitcoin Core, and named
+  [BHWI][bhwi], a Rust implementation under development, as a promising
+  successor.
 
 <div markdown="1" class="callout" id="ark">
 
@@ -921,6 +930,9 @@ December 22. The discussion is also recorded and will be available from our
 [news432 staletip]: /en/newsletters/2026/11/20/#continued-discussion-of-stale-tip-relay
 [news420 replay]: /en/newsletters/2026/08/28/#discussion-on-universal-opt-in-replay-protection
 [news430 replay]: /en/newsletters/2026/11/06/#opt-in-replay-protection-prototype
+[news420 hwi]: /en/newsletters/2026/08/28/#hwi-repository-to-enter-maintenance-mode
+[bhwi]: https://github.com/wizardsardine/bhwi
+[news392 hwi]: /en/newsletters/2026/02/13/#hwi-3-2-0
 [news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
 [babilonia fingerprint]: https://delvingbitcoin.org/t/babilonia-probabilistic-coinjoin-and-covert-betting/2704/6
 [news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
