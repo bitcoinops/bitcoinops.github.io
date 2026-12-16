@@ -111,7 +111,18 @@ excerpt: >
 
 {:#cosigners}
 
-- **Co-signer vaults and policies:** FIXME
+- **Co-signer vaults and policies:** Johan T. Halseth [posted][news386 vault]
+  a prototype [vault][topic vaults]-like scheme whose co-signers use a blinded
+  version of [MuSig2][topic musig] so they learn as little as possible about
+  what they sign. Before signing a withdrawal, the co-signers require a
+  zero-knowledge proof that the blinded transaction has the vault's relative
+  timelock. Sigbash [announced][news393 sigbash] a version of its co-signing
+  service that uses MuSig2 and zero-knowledge proofs to enforce a user's
+  policy without seeing the transactions it signs, and last year's
+  [chain code delegation][yir25 ccdelegation] proposal was
+  [published][news392 bip89] as [BIP89][]. In October, Luke Carriere
+  [posted][news430 policies] a draft standardizing the policies co-signers
+  enforce so that wallets and co-signers from different designs interoperate.
 
 {:#pcntheory}
 
@@ -999,6 +1010,11 @@ December 22. The discussion is also recorded and will be available from our
 [news386 feature]: /en/newsletters/2026/01/02/#peer-feature-negotiation
 [news410 bip434]: /en/newsletters/2026/06/19/#bitcoin-core-35221
 [news426 aliases]: /en/newsletters/2026/10/09/#dynamic-one-byte-message-type-ids-for-bip324
+[news386 vault]: /en/newsletters/2026/01/02/#building-a-vault-using-blinded-co-signers
+[news393 sigbash]: /en/newsletters/2026/02/20/#sigbash-v2-announced
+[yir25 ccdelegation]: /en/newsletters/2025/12/19/#ccdelegation
+[news392 bip89]: /en/newsletters/2026/02/13/#bips-2004
+[news430 policies]: /en/newsletters/2026/11/06/#bip-draft-for-standardized-co-signer-spending-policies
 [news389 channel theory]: /en/newsletters/2026/01/23/#a-mathematical-theory-of-payment-channel-networks
 [news387 channel factories]: /en/newsletters/2026/01/09/#using-ark-as-a-channel-factory
 [news419 superscalar]: /en/newsletters/2026/08/21/#superscalar-implementation-announced
