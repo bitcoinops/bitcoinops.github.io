@@ -792,7 +792,19 @@ Ark server.
 
 {:#stratumv2}
 
-- **Stratum v2 and Mining IPC:** FIXME
+- **Stratum v2 and Mining IPC:** MARA Foundation [announced][news432 sv2]
+  MARA's first block mined using [Stratum v2][topic pooled mining], and
+  Foundry said it had begun testing the protocol on its pool. Earlier in the
+  year, Bitcoin Core's inter-process communication ([IPC][yir25 stratumv2])
+  mining interface gained methods for [submitting][news408 ipc] complete
+  blocks and [looking up][news413 ipc] mempool transactions, both useful when
+  miners propose their own block templates. The Stratum v2 reference
+  implementation later began using the submission method. Eric Price
+  [analyzed][news423 vardiff] how pool software that adjusts a miner's share
+  difficulty only when shares arrive can hold a slowing miner's difficulty too
+  high. In December, mutatrum [posted][news435 local] a draft BIP for Stratum
+  Local, a protocol for mining against one's own node over a trusted local
+  network through that interface.
 
 <div markdown="1" class="callout" id="optech">
 
@@ -1153,5 +1165,11 @@ December 22. The discussion is also recorded and will be available from our
 [news397 fibre]: /en/newsletters/2026/03/20/#fibre-network-relaunched
 [news421 spc]: /en/newsletters/2026/09/04/#using-silent-payments-for-miner-payouts-in-coinbase-transaction
 [news428 landfall]: /en/newsletters/2026/10/23/#landfall-wallet-for-lightning-mining-payouts
+[news432 sv2]: /en/newsletters/2026/11/20/#stratum-v2-releases-and-pool-adoption
+[yir25 stratumv2]: /en/newsletters/2025/12/19/#stratumv2
+[news408 ipc]: /en/newsletters/2026/06/05/#bitcoin-core-34644
+[news413 ipc]: /en/newsletters/2026/07/10/#bitcoin-core-34020
+[news423 vardiff]: /en/newsletters/2026/09/18/#vardiff-controllers-that-strand-slowing-miners
+[news435 local]: /en/newsletters/2026/12/11/#draft-bip-for-a-local-mining-protocol
 [newsletters]: /en/newsletters/
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
