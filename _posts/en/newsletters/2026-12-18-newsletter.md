@@ -577,7 +577,45 @@ cross-input signature aggregation, which has [its own item](#cisa).
 
 ## Summary 2026: Ark
 
-FIXME
+[Ark][topic ark] is a protocol in which many users share onchain outputs
+through trees of presigned transactions coordinated by a server. Each user's
+portion, called a virtual UTXO (VTXO), can be transferred offchain with the
+server's cooperation or withdrawn onchain without it.
+
+In January, Second's Bark implementation [moved][news393 hark] to hashlock Ark
+(hArk), which lets users who are offline during a round delegate signing for
+their new VTXOs to a set of cosigners, trusting that the cosigners do not all
+collude. Second [opened][news410 bark] a public Bark server on mainnet in
+June, following last year's [launch][news381 arkade] of Arkade, another
+implementation. Lightning Labs [released][news415 wavelength] an alpha of
+Wavelength, a payments toolkit that uses an Ark-like settlement layer, on test
+networks in July and made it [available][news432 wavelength] to everyone on
+mainnet in October. New wallets [Arké][news410 arke] and [Noah][news410 noah]
+were built on Bark, [Ibis Wallet][news428 ibis] added Ark support using it,
+and Alby Hub [shipped][news410 alby] an experimental Ark backend. Because
+implementations construct VTXOs differently, Jgmcalpine [proposed][news395
+vpack] V-PACK, a common format and verifier that aims to let hardware signers
+check a VTXO's unilateral exit path.
+
+René Pickhardt [asked][news387 channel factories] whether Ark's best use might
+be as an LN [channel factory][topic channel factories], batching channel
+opens, closes, and [splices][topic splicing] in its transaction trees to
+reduce onchain costs at the expense of additional liquidity. Greg Sanders
+replied that hArk could be used to move a channel's state from one tree to the
+next.
+
+Second [wrote][hark explained] that most [covenant][topic covenants] proposals
+would let it enforce Ark's tree structure without presigned transactions, so
+users who are offline during a round would not need cosigners. Steven Roose
+[demonstrated][news419 ark] Bark using `OP_TEMPLATEHASH` on signet (see the
+[soft fork summary](#softforks)). Ademan [described][news421 bond] a bond that
+could be slashed with proof that an Ark server assigned the same preallocated
+VTXO to more than one [just-in-time channel][topic jit channels]. The design
+needs `OP_CHECKSIGFROMSTACK` and a template opcode such as `OP_TEMPLATEHASH`.
+In a discussion of [mining pool payouts](#miningpayouts), Roose
+[wrote][news432 payouts] that a covenant would let a coinbase transaction
+output commit to an Ark transaction tree paying every miner who uses the same
+Ark server.
 
 </div>
 
@@ -1057,6 +1095,19 @@ December 22. The discussion is also recorded and will be available from our
 [news420 hwi]: /en/newsletters/2026/08/28/#hwi-repository-to-enter-maintenance-mode
 [bhwi]: https://github.com/wizardsardine/bhwi
 [news392 hwi]: /en/newsletters/2026/02/13/#hwi-3-2-0
+[news393 hark]: /en/newsletters/2026/02/20/#second-releases-hark-based-ark-software
+[news410 bark]: /en/newsletters/2026/06/19/#bark-live-on-bitcoin-mainnet
+[news381 arkade]: /en/newsletters/2025/11/21/#arkade-launches
+[news415 wavelength]: /en/newsletters/2026/07/24/#wavelength-alpha-released
+[news432 wavelength]: /en/newsletters/2026/11/20/#wavelength-released-on-mainnet
+[news410 arke]: /en/newsletters/2026/06/19/#arke-ark-wallet-announced
+[news410 noah]: /en/newsletters/2026/06/19/#noah-ark-wallet-announced
+[news428 ibis]: /en/newsletters/2026/10/23/#ibis-wallet-v5-0-beta-released
+[news410 alby]: /en/newsletters/2026/06/19/#alby-hub-v1-23-0-released
+[news395 vpack]: /en/newsletters/2026/03/06/#a-standard-for-stateless-vtxo-verification
+[hark explained]: https://second.tech/blog/hark-explained/
+[news421 bond]: /en/newsletters/2026/09/04/#bip448-and-csfs-ctv-demos-and-applications
+[news432 payouts]: /en/newsletters/2026/11/20/#framework-for-decentralized-mining-pool-payouts
 [news422 babilonia]: /en/newsletters/2026/09/11/#a-protocol-for-probabilistic-coinjoin-and-covert-betting
 [babilonia fingerprint]: https://delvingbitcoin.org/t/babilonia-probabilistic-coinjoin-and-covert-betting/2704/6
 [news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
