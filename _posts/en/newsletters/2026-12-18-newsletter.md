@@ -777,7 +777,18 @@ Ark server.
 
 {:#miningpayouts}
 
-- **Mining pool payouts:** FIXME
+- **Mining pool payouts:** 7d5x9 [analyzed][news432 payouts] how decentralized
+  [mining pools][topic pooled mining] can pay miners directly from coinbase
+  transactions. When a pool has more miners than coinbase outputs, the post
+  argued, any rule ranking miners by work lets a large miner split its
+  hashrate across identities to crowd out the smallest ones. Miners vary the
+  coinbase transaction for extra nonce space, so unilateral exits from an
+  output shared by all miners cannot be presigned. 7d5x9 believes that leaves
+  the output controlled by a key or threshold of keys absent a soft fork such
+  as [BIP448](#softforks). Earlier, average_gary [proposed][news421 spc]
+  coinbase payouts to [silent payment][topic silent payments] addresses, and
+  the proof-of-concept Landfall wallet [showed][news428 landfall] how to
+  receive OCEAN pool payouts over LN.
 
 {:#stratumv2}
 
@@ -1140,5 +1151,7 @@ December 22. The discussion is also recorded and will be available from our
 [yir25 compactblockstats]: /en/newsletters/2025/12/19/#compactblockstats
 [news431 compact]: /en/newsletters/2026/11/13/#continued-discussion-of-compact-block-reconstruction-stats
 [news397 fibre]: /en/newsletters/2026/03/20/#fibre-network-relaunched
+[news421 spc]: /en/newsletters/2026/09/04/#using-silent-payments-for-miner-payouts-in-coinbase-transaction
+[news428 landfall]: /en/newsletters/2026/10/23/#landfall-wallet-for-lightning-mining-payouts
 [newsletters]: /en/newsletters/
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
