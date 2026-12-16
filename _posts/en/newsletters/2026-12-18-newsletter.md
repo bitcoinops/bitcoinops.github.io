@@ -687,7 +687,18 @@ FIXME
 
 {:#lngap}
 
-- **Offchain contracts:** FIXME
+- **Offchain contracts:** In October, Adam Gibson [proposed][news427 lngap]
+  LN-GAP, a protocol for running two-party contracts such as a chess game
+  inside an LN channel, with disputes settled onchain in a constant number of
+  transactions. A committee attests whether each signed move was published on
+  time, so a player who stalls can be penalized, but a majority of its members
+  colluding with one player could steal funds. Gibson's [Lichen][news428
+  lichen] replaces the committee with an onchain [BitVMX][topic acc] dispute.
+  It lets users of a layer 2 redeem a single issuer's tokens for bitcoin
+  without trusting the issuer, up to the amount locked in their contract with
+  it. Gibson later [reported][lichen update] switching the dispute to BABE,
+  which uses garbled circuits and takes about five transactions instead of more
+  than 20.
 
 {:#walletbackups}
 
@@ -1066,6 +1077,9 @@ December 22. The discussion is also recorded and will be available from our
 [Libsecp256k1 0.8.0]: /en/newsletters/2026/08/07/#libsecp256k1-0-8-0
 [Bitcoin Core 32.1]: /en/newsletters/2026/10/30/#bitcoin-core-32-1
 [BTCPay Server 2.5.0]: /en/newsletters/2026/12/11/#btcpay-server-2-5-0
+[news427 lngap]: /en/newsletters/2026/10/16/#offchain-contracts-in-lightning-channels
+[news428 lichen]: /en/newsletters/2026/10/23/#trust-minimized-exits-from-a-single-issuer-layer-2
+[lichen update]: https://gnusha.org/pi/bitcoindev/eed59d04-8620-4b04-b97e-48d2432e74fbn@googlegroups.com/
 [news399 metadata]: /en/newsletters/2026/04/03/#draft-bip-for-a-wallet-backup-metadata-format
 [news429 bip139]: /en/newsletters/2026/10/30/#bips-2130
 [news424 bip138]: /en/newsletters/2026/09/25/#bips-1951
