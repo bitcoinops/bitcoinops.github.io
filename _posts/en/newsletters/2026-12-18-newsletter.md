@@ -619,7 +619,18 @@ FIXME
 
 {:#walletbackups}
 
-- **Wallet backups and metadata:** FIXME
+- **Wallet backups and metadata:** Several proposals addressed wallet data
+  that a seed backup alone cannot restore. Pyth [proposed][news399 metadata] a
+  JSON format, since [published][news429 bip139] as draft [BIP139][], for
+  exporting a wallet's [descriptors][topic descriptors], transactions,
+  [labels][topic wallet labels], and PSBTs to another wallet. [BIP138][], also
+  by Pyth, [specifies][news424 bip138] encrypting descriptor backups and BIP139
+  exports so that one of the descriptor's xpubs is enough to decrypt them,
+  letting a co-signer restore a multisig descriptor from their own seed. Liana
+  [adopted][news432 liana] the scheme. [BIP128][] now [defines][news395 bip128]
+  a format for storing presigned timelock recovery transactions. Jakub
+  [proposed][news425 labels] synchronizing [BIP329][] labels through an
+  untrusted store between wallets that share a descriptor.
 
 ## November
 
@@ -953,6 +964,12 @@ December 22. The discussion is also recorded and will be available from our
 [Libsecp256k1 0.8.0]: /en/newsletters/2026/08/07/#libsecp256k1-0-8-0
 [Bitcoin Core 32.1]: /en/newsletters/2026/10/30/#bitcoin-core-32-1
 [BTCPay Server 2.5.0]: /en/newsletters/2026/12/11/#btcpay-server-2-5-0
+[news399 metadata]: /en/newsletters/2026/04/03/#draft-bip-for-a-wallet-backup-metadata-format
+[news429 bip139]: /en/newsletters/2026/10/30/#bips-2130
+[news424 bip138]: /en/newsletters/2026/09/25/#bips-1951
+[news432 liana]: /en/newsletters/2026/11/20/#liana-v16-0-released
+[news395 bip128]: /en/newsletters/2026/03/06/#bips-2068
+[news425 labels]: /en/newsletters/2026/10/02/#proposal-for-wallet-label-synchronization
 [yir25 compactblockstats]: /en/newsletters/2025/12/19/#compactblockstats
 [news431 compact]: /en/newsletters/2026/11/13/#continued-discussion-of-compact-block-reconstruction-stats
 [news397 fibre]: /en/newsletters/2026/03/20/#fibre-network-relaunched
