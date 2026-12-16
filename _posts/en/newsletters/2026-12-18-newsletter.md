@@ -417,7 +417,79 @@ FIXME
 
 ## Summary 2026: Soft fork proposals
 
-FIXME
+This summary covers the year's consensus change proposals other than
+post-quantum proposals, which are in the [quantum summary](#quantum), and
+cross-input signature aggregation, which has [its own item](#cisa).
+
+- *Consensus cleanup:* The [consensus cleanup][topic consensus cleanup]
+  proposal ([BIP54][]) was [implemented][news392 inquisition] in Bitcoin
+  Inquisition and is enforced from block 1 on [testnet5](#bip95). Antoine
+  Poinsot [demonstrated][news403 slow] on [signet][topic signet] the kind of
+  slow-to-validate blocks it prevents. Bitcoin Core's block templates now
+  [follow][news422 template] both of its timestamp rules, and libbitcoin
+  [implemented][news434 bip54] the full set of rules.
+
+  Discussion [continued][news391 bip54] on the rule fixing the coinbase
+  transaction's `nLockTime`, which some worried takes potential nonce space
+  from miners, and on the rule invalidating transactions whose
+  witness-stripped size is 64 bytes. Jeremy Rubin [described][news408 64byte]
+  possible uses for such transactions and [proposed][news412 merkle] instead
+  invalidating blocks whose merkle tree contains an internal node with a
+  preimage that could be parsed as one. Several replies preferred BIP54's
+  simpler rule, and its rationale was [updated][news414 rationale] to
+  describe the alternative. Josh Doman [asked][news386 relax] whether BIP54's
+  timestamp rules should be relaxed so that the overflow of block timestamps
+  in 2106 could be fixed with a soft fork.
+
+- *Transaction templates:* `OP_TEMPLATEHASH` was [published][news397 bip448]
+  as draft [BIP446][], along with [BIP448][], which bundles it with
+  `OP_CHECKSIGFROMSTACK` ([CSFS][topic op_checksigfromstack]) and
+  `OP_INTERNALKEY`. Antoine Poinsot [described][news395 tooling] preliminary
+  work adding the bundle to [miniscript][topic miniscript] and
+  [PSBTs][topic psbt], and Bitcoin Inquisition [activated][news415
+  inquisition] `OP_TEMPLATEHASH` on signet. Greg Sanders [migrated][news390
+  symmetry] an [LN-Symmetry][topic eltoo] proof of concept to the bundle.
+  AaronZhang [ran][news434 symmetry] a toy LN-Symmetry channel on signet in
+  which a newer state replaced a deliberately published old one. Steven Roose
+  [demonstrated][news419 ark] an [Ark](#ark) implementation using the opcode.
+
+  Ademan [released][news408 vault] a [vault][topic vaults] built from
+  `OP_CHECKTEMPLATEVERIFY` ([CTV][topic op_checktemplateverify]) alone, and
+  Lillian Wang [compared][news425 vaults] vault constructions under several
+  covenant proposals. John Law [described][news425 depots] depots, in which
+  many users' LN channels share one output and each small claim is replaced
+  by a chance at a large one. Depots need both CTV and CSFS.
+
+- *Other opcode proposals:* Draft BIPs were published for
+  [`OP_TXHASH`][news390 txhash] (BIP346), [`OP_PAIRCOMMIT`][news395
+  paircommit] (BIP442), and [`OP_TWEAKADD`][news407 tweakadd] (BIP449).
+  billymcbip [proposed][news386 cc] `OP_CHECKCONSOLIDATION` to make
+  consolidating outputs that share a `scriptPubKey` cheaper.
+
+- *Script Restoration:* The varops budget, which limits the validation cost
+  of scripts, and the [tapscript][topic tapscript] version that restores
+  opcodes disabled in 2010 were [published][news400 gsr] as draft [BIP440][]
+  and [BIP441][]. In November, Julian Moik and Rusty Russell [posted][news434
+  gsr] an overview of the five documents now specifying that tapscript
+  version, which also add an `OP_TX` introspection opcode, CSFS,
+  `OP_TWEAKADD`, and reusable macros. They proposed activating all five
+  together as one soft fork.
+
+- *Embedded data:* [BIP110][], a proposed one-year restriction on some
+  types of data-carrying techniques within transactions, was
+  [published][news392 bip110] and then [marked][news418 bip110] Closed after
+  nodes enforcing it split in August onto a chain that stalled. MrHash
+  [drafted][news417 segdata] Segregated Data, a prunable block region for
+  arbitrary data.
+
+- *Other proposals:* Asher Haim [urged][news386 2106] developers to prepare to
+  migrate block timestamps from 32 to 64 bits before they overflow in 2106.
+  Josh Doman [proposed][news417 expiry] letting a spend expire if its parent
+  transaction confirmed too late, which avoids the [free relay][topic free
+  relay] problem of earlier transaction expiry proposals. Ori Newman
+  [argued][news430 bip300] that a miner with 26% of hashrate could indefinitely
+  censor a withdrawal under the [drivechains][topic sidechains] proposal
+  (BIP300).
 
 </div>
 
@@ -926,6 +998,36 @@ December 22. The discussion is also recorded and will be available from our
 [news432 testnet5]: /en/newsletters/2026/11/20/#bips-2356
 [news433 rust]: /en/newsletters/2026/11/27/#rust-bitcoin-7160
 [news435 sparrow]: /en/newsletters/2026/12/11/#sparrow-2-5-7-adds-testnet5-support
+[news392 inquisition]: /en/newsletters/2026/02/13/#bitcoin-inquisition-29-2
+[news403 slow]: /en/newsletters/2026/05/01/#bip54-demonstration-of-slow-blocks-on-signet
+[news422 template]: /en/newsletters/2026/09/11/#bitcoin-core-35949
+[news434 bip54]: /en/newsletters/2026/12/04/#continued-discussion-of-bip54
+[news391 bip54]: /en/newsletters/2026/02/06/#addressing-remaining-points-on-bip54
+[news408 64byte]: /en/newsletters/2026/06/05/#bip54-64-byte-transactions-and-potential-legitimate-uses
+[news412 merkle]: /en/newsletters/2026/07/03/#prohibit-merkle-internal-node-preimages-that-encode-minimal-64-byte-transactions
+[news414 rationale]: /en/newsletters/2026/07/17/#bips-2208
+[news386 relax]: /en/newsletters/2026/01/02/#relax-bip54-timestamp-restriction-for-2106-soft-fork
+[news397 bip448]: /en/newsletters/2026/03/20/#bips-1974
+[news395 tooling]: /en/newsletters/2026/03/06/#extensions-to-standard-tooling-for-templatehash-csfs-ik-support
+[news415 inquisition]: /en/newsletters/2026/07/24/#bitcoin-inquisition-29-4
+[news390 symmetry]: /en/newsletters/2026/01/30/#ln-symmetry-update
+[news434 symmetry]: /en/newsletters/2026/12/04/#ln-symmetry-channel-on-signet
+[news419 ark]: /en/newsletters/2026/08/21/#op-templatehash-ark-demonstration
+[news408 vault]: /en/newsletters/2026/06/05/#ctv-only-vault-proof-of-concept
+[news425 vaults]: /en/newsletters/2026/10/02/#comparing-covenant-proposals-for-vaults
+[news425 depots]: /en/newsletters/2026/10/02/#depots-for-probabilistic-lightning-channels
+[news390 txhash]: /en/newsletters/2026/01/30/#bips-1500
+[news395 paircommit]: /en/newsletters/2026/03/06/#bips-1699
+[news407 tweakadd]: /en/newsletters/2026/05/29/#bips-1944
+[news386 cc]: /en/newsletters/2026/01/02/#op-checkconsolidation-to-enable-cheaper-consolidations
+[news400 gsr]: /en/newsletters/2026/04/10/#bips-2118
+[news434 gsr]: /en/newsletters/2026/12/04/#tapleaf-0xc2-and-the-great-script-restoration
+[news392 bip110]: /en/newsletters/2026/02/13/#bips-2017
+[news418 bip110]: /en/newsletters/2026/08/14/#bips-2225
+[news417 segdata]: /en/newsletters/2026/08/07/#segregated-data-segdata-bip-draft
+[news386 2106]: /en/newsletters/2026/01/02/#year-2106-timestamp-overflow-uint64-migration
+[news417 expiry]: /en/newsletters/2026/08/07/#input-triggered-transaction-expiry
+[news430 bip300]: /en/newsletters/2026/11/06/#bip300-bundle-censorship
 [news401 secp]: /en/newsletters/2026/04/17/#formal-verification-of-secp256k1-modular-scalar-multiplication
 [news419 libshrincs]: /en/newsletters/2026/08/21/#libshrincs-formally-verified-hash-based-signatures
 [news414 btcverified]: /en/newsletters/2026/07/17/#formal-verification-of-the-bitcoin-protocol
