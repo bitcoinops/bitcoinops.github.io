@@ -912,7 +912,16 @@ cross-input signature aggregation, which has [its own item](#cisa).
 
 {:#staticbinaries}
 
-- **Static Bitcoin Core binaries:** FIXME
+- **Static Bitcoin Core binaries:** In August, Michael Ford (fanquake)
+  [announced][news418 static bin] test builds for Bitcoin Core's static release
+  binaries on Linux, using the existing [Guix infrastructure][topic
+  reproducible builds] and removing the last remaining runtime dependencies.
+  Current Linux release binaries load the C library (glibc) from the user's
+  operating system, so they only run on systems with a compatible version and
+  execute some code outside the binary that reproducible builds let users
+  verify. Ford released test binaries for `bitcoind` and the other command-line
+  utilities. The work, which started back in 2022, required several changes to
+  external dependencies, such as the GCC compiler and glibc itself.
 
 {:#replayprotection}
 
@@ -1536,6 +1545,7 @@ December 22. The discussion is also recorded and will be available from our
 [yir25 stalerates]: /en/newsletters/2025/12/19/#stalerates
 [news423 staletip]: /en/newsletters/2026/09/18/#bips-2241
 [news432 staletip]: /en/newsletters/2026/11/20/#continued-discussion-of-stale-tip-relay
+[news418 static bin]: /en/newsletters/2026/08/14/#static-bitcoin-core-binaries-available-for-testing
 [news420 replay]: /en/newsletters/2026/08/28/#discussion-on-universal-opt-in-replay-protection
 [news430 replay]: /en/newsletters/2026/11/06/#opt-in-replay-protection-prototype
 [news420 hwi]: /en/newsletters/2026/08/28/#hwi-repository-to-enter-maintenance-mode
