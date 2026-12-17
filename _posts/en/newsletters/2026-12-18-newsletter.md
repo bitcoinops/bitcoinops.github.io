@@ -396,7 +396,72 @@ exploit requires. Operators still need a patched kernel.
 
 ## Summary 2026: Silent payments
 
-FIXME
+[Silent payments][topic silent payments], specified in [BIP352][], let a
+receiver publish one reusable address without linking the payments made to it
+onchain. Several wallets could already send to these addresses. In 2026, new
+specifications, a libsecp256k1 module, and faster scanning servers addressed the
+harder part: receiving, which requires checking every eligible transaction for a
+payment.
+
+BIP352 itself received one protocol change. In February, Sebastian Falbesoner
+[described][news392 kmax] how a block filled with outputs to a single recipient
+could take that recipient several minutes to scan. The BIP now [limits][news395
+kmax] a transaction to 2,323 outputs per recipient group, the most taproot
+outputs that fit in a standard transaction, which reduces the worst case to tens
+of seconds. The limit is theoretically incompatible with earlier versions, but
+no existing wallet was expected to be affected. The BIP also now [warns][news400
+filter] wallets to keep scanning after finding an output they choose to ignore,
+such as dust, because they could otherwise miss later outputs in the same
+transaction.
+
+Three new BIPs cover wallet backups and spending. Craig Raw's [BIP392][news396
+descriptor] defines `sp()` [descriptors][topic descriptors], and his
+[BIP393][news400 annotations] lets any descriptor carry recovery hints, such as
+the block height where scanning should start. [BIP376][news401 psbt], by nymius,
+adds the [PSBT][topic psbt] fields needed to spend silent payment outputs,
+complementing [BIP375][]'s fields for creating them.
+
+In July, Bitcoin Core's `libbitcoinkernel` library [began exposing][news414
+kernel] the input data that external programs need to scan for silent payments,
+sparing them from parsing raw transactions themselves. Later that month,
+libsecp256k1 [merged][news415 libsecp] a silent payments module for sending and
+for scanning by full nodes, which was [released][news417 libsecp] in version
+0.8.0. Bitcoin Core then [used][news425 core] it to begin its own BIP352
+implementation and soon [fixed][news426 core] a bug that could have caused it to
+miss payments. Users can't send or receive silent payments with Bitcoin Core
+yet: the PRs for [sending][core sp send] and [receiving][core sp receive] were
+still open in mid-December.
+
+Wallet support grew throughout the year:
+
+- *Sending:* [Nunchuk][news393 nunchuk], an [Electrum plugin][news419 electrum],
+  and the [Breez SDK][news432 breez] added support for paying silent payment
+  addresses.
+
+- *Receiving:* Sparrow [added][news410 sparrow] receiving wallets, including for
+  airgapped hardware signing devices, after [adding][news397 sparrow] BIP375
+  support earlier in the year. [Ibis Wallet][news428 ibis sp] also added
+  receiving, and Bull Bitcoin Mobile [added][news432 bull sp] experimental
+  sending and receiving.
+
+- *Scanning:* The Frigate server, [covered][news389 frigate] in January, scans
+  on behalf of wallets and [gained][news401 frigate] support for more types of
+  GPUs. Sparrow's receiving wallets rely on it. The server must be given the
+  wallet's scan key, so its operator can see incoming payments but can't spend
+  them. A separate scanner, [spscand][news432 spscand], lets the Electrum plugin
+  receive payments too and can scan using the user's own node.
+
+Research continued on harder cases. Rob Segers [measured][news422 light] how
+much data light clients must download to scan for themselves. With the BlindBit
+server's current design, they download more than twice as much as they would
+using [compact block filters][topic compact block filters] that cover only
+taproot outputs. In exchange, they get no false matches and don't need to
+download a full block each time they find a match. average_gary
+[proposed][news421 coinbase] paying miners to silent payment addresses directly
+from the coinbase transaction. Oleksandr Kurbatov [described][news429
+multiparty] how signers using [MuSig2][topic musig] or [FROST][topic threshold
+signature] could jointly send a silent payment, which BIP352 doesn't recommend
+because it lacks a security proof. A paper with proofs is under internal review.
 
 </div>
 
@@ -1365,4 +1430,30 @@ December 22. The discussion is also recorded and will be available from our
 [yir ldk 0.2.6]: /en/newsletters/2026/09/11/#ldk-v0-2-6
 [yir ldk 0.2.7]: /en/newsletters/2026/10/09/#ldk-v0-2-7
 [yir ldk 0.2.8]: /en/newsletters/2026/11/13/#ldk-v0-2-8
+[news389 frigate]: /en/newsletters/2026/01/23/#electrum-server-for-testing-silent-payments
+[news392 kmax]: /en/newsletters/2026/02/13/#proposal-to-limit-the-number-of-per-group-silent-payment-recipients
+[news393 nunchuk]: /en/newsletters/2026/02/20/#nunchuk-adds-silent-payment-support
+[news395 kmax]: /en/newsletters/2026/03/06/#bips-2106
+[news396 descriptor]: /en/newsletters/2026/03/13/#bips-2047
+[news397 sparrow]: /en/newsletters/2026/03/20/#sparrow-2-4-0-and-2-4-2-released
+[news400 annotations]: /en/newsletters/2026/04/10/#bips-2099
+[news400 filter]: /en/newsletters/2026/04/10/#bips-2134
+[news401 frigate]: /en/newsletters/2026/04/17/#frigate-1-4-0-released
+[news401 psbt]: /en/newsletters/2026/04/17/#bips-2089
+[news410 sparrow]: /en/newsletters/2026/06/19/#sparrow-wallet-2-5-0-adds-silent-payments-receiving
+[news414 kernel]: /en/newsletters/2026/07/17/#bitcoin-core-35380
+[news415 libsecp]: /en/newsletters/2026/07/24/#libsecp256k1-1765
+[news417 libsecp]: /en/newsletters/2026/08/07/#libsecp256k1-0-8-0
+[news419 electrum]: /en/newsletters/2026/08/21/#silent-payments-sender-plugin-for-electrum
+[news421 coinbase]: /en/newsletters/2026/09/04/#using-silent-payments-for-miner-payouts-in-coinbase-transaction
+[news422 light]: /en/newsletters/2026/09/11/#update-on-silent-payments-light-clients
+[news425 core]: /en/newsletters/2026/10/02/#bitcoin-core-35301
+[news426 core]: /en/newsletters/2026/10/09/#bitcoin-core-36338
+[news428 ibis sp]: /en/newsletters/2026/10/23/#ibis-wallet-v5-0-beta-released
+[news429 multiparty]: /en/newsletters/2026/10/30/#silent-payments-for-multiparty-wallets
+[news432 breez]: /en/newsletters/2026/11/20/#breez-sdk-adds-silent-payment-sending
+[news432 bull sp]: /en/newsletters/2026/11/20/#bull-bitcoin-makes-payjoin-the-default-for-exchange-orders
+[news432 spscand]: /en/newsletters/2026/11/20/#silent-payments-scanner-for-electrum-plugin
+[core sp send]: https://github.com/bitcoin/bitcoin/pull/35302
+[core sp receive]: https://github.com/bitcoin/bitcoin/pull/32966
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
