@@ -1305,7 +1305,33 @@ guests in 2026:
 
 {:#cryptoupgrade}
 
-- **Cryptography upgrade design:** FIXME
+- **Cryptography upgrade design:** In December, four days after nine developers
+  made post-quantum signatures their [top priority](#quantum), Antoine Poinsot
+  [posted][news435 design] a high-level design from the same nine and one other
+  developer for an output type that lets users migrate away from secp256k1.
+  Like [BIP360][] P2MR, it commits to a merkle tree of scripts. As first
+  posted, leaves of one version required a signature from the hash-based
+  SHRINCS scheme, alone or together with one for the larger elliptic curve
+  P-521. Leaves of the other accepted P-521 signatures without SHRINCS,
+  preserving small signatures and BIP32-style public key derivation while
+  elliptic curves remain secure. Those leaves could later be disabled, so
+  wallets were expected, by convention and not by consensus rule, to give every
+  output a SHRINCS path. A tripwire would have disabled those leaves once
+  anyone signed for a P-521 public key generated so that nobody knows its
+  private key.
+
+  After objections that the design made no use of secp256k1, both leaf versions
+  gained options requiring a secp256k1 signature in addition to a P-521 one,
+  but no path relies on secp256k1 alone. Many replies objected to making the
+  tripwire mandatory. Pieter Wuille argued that an opt-in tripwire would not be
+  adopted widely enough to avoid long-term reliance on P-521, and Salvatore
+  Ingala suggested one that wallets adopt by default, since opting in costs
+  users nothing. Among the alternatives offered, Jesse Posner suggested a first
+  soft fork with only P2MR and SHRINCS. On December 17, the group
+  [posted][waystone] a revised proposal, named Waystone, that drops the
+  tripwire and the expectation that every output have a SHRINCS path.
+  Discussion was ongoing at the time of writing, with the developers' draft
+  proposals expected by the end of January 2027.
 
 *We thank all of the Bitcoin contributors named above, plus the many
 others whose work was just as important, for another incredible year of
@@ -1604,6 +1630,7 @@ December 22. The discussion is also recorded and will be available from our
 [news413 ipc]: /en/newsletters/2026/07/10/#bitcoin-core-34020
 [news423 vardiff]: /en/newsletters/2026/09/18/#vardiff-controllers-that-strand-slowing-miners
 [news435 local]: /en/newsletters/2026/12/11/#draft-bip-for-a-local-mining-protocol
+[news435 design]: /en/newsletters/2026/12/11/#design-for-a-bitcoin-cryptography-upgrade
 [newsletters]: /en/newsletters/
 [news429 policy]: /en/newsletters/2026/10/30/#bitcoin-core-security-policy-update
 [news420 cln embargo]: /en/newsletters/2026/08/28/#prepare-for-an-upcoming-core-lightning-security-release
