@@ -527,7 +527,17 @@ because it lacks a security proof. A paper with proofs is under internal review.
 
 {:#kofnln}
 
-- **Nested MuSig2 for LN nodes:** FIXME
+- **Nested MuSig2 for LN nodes:** ZmnSCPxj [proposed][news401 musigln] to
+  leverage nested [MuSig2][topic musig] to create k-of-n multisignature
+  Lightning nodes. The proposal would modify the BOLTs specifications to allow
+  nodes to create revocation keys without using a shachain, which is not
+  suitable for k-of-n multisignature schemes. ZmnSCPxj noted the trade-off that
+  the node's channel peers would need to store individual revocation keys
+  instead of the compact shachain representation, tripling the on-disk space
+  needed for channel history. Because nested MuSig2 is an n-of-n protocol,
+  ZmnSCPxj added that the k-of-n threshold could come from FROST, specified in
+  [BIP445][news435 FROST] in December, whose signing protocol is similar to
+  MuSig2's.
 
 {:#kernelapi}
 
@@ -1401,6 +1411,8 @@ December 22. The discussion is also recorded and will be available from our
 [news395 cost]: /en/newsletters/2026/03/06/#bitcoin-core-34616
 [news418 ratelimit]: /en/newsletters/2026/08/14/#replacing-per-peer-transaction-rate-limiting-with-global-rate-limits
 [news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
+[news401 musigln]: /en/newsletters/2026/04/17/#discussion-of-using-nested-musig2-in-the-lightning-network
+[news435 FROST]: /en/newsletters/2026/12/11/#bips-2070
 [news403 fuse]: /en/newsletters/2026/05/01/#binary-fuse-filters-as-an-alternative-to-bip158-s-gcs
 [news420 range]: /en/newsletters/2026/08/28/#request-for-comments-on-using-block-range-filters
 [news404 fingerprinting]: /en/newsletters/2026/05/08/#possible-solutions-to-node-fingerprinting
