@@ -593,7 +593,142 @@ because it lacks a security proof. A paper with proofs is under internal review.
 
 ## Summary 2026: Quantum
 
-FIXME
+Bitcoin's signatures are secure only while nobody can compute a private key
+from its public key. A sufficiently powerful quantum computer could do so,
+allowing theft of any coins whose public key is known. Work on [quantum
+resistance][topic quantum resistance] this year [continued][yir25 quantum] to
+address which post-quantum signature schemes Bitcoin could use, which output
+types would carry them, and what should happen to coins that are not migrated.
+In December, concern that advances in cryptanalysis could weaken Bitcoin's
+current signatures without a quantum computer led nine developers, who said
+they knew of no concrete attack, to make post-quantum signatures their top
+priority.
+
+- *Signature schemes:* Much of the work focused on hash-based signatures, whose
+  security rests only on a hash function such as SHA256. Mikhail Kudinov and
+  Jonas Nick's [evaluation][news386 hash], published at the end of last year,
+  found ways to shrink them but no efficient way to derive child public keys
+  from parent public keys and no practical multisignature or threshold schemes.
+  The smallest hash-based signatures are stateful, and a signer that loses its
+  state, for example by restoring a backup, can reuse a one-time key and let an
+  observer forge signatures. Nick's [SHRINCS][news391 shrincs] signs statefully
+  in normal operation and falls back to larger stateless signatures when its
+  state may have been lost. Its [draft BIP][news421 shrincs] (since assigned
+  BIP363) specifies stateful signatures starting at 548 bytes and a 5,777-byte
+  stateless fallback, compared with 64 bytes for schnorr. SHRINCS also received
+  a [library][news419 libshrincs] with machine-checked proofs of its one-time
+  signature component and a first [security analysis][news434 shrincs].
+  [SHRIMPS][news399 shrimps] is a related design for keys used from several
+  devices.
+
+  Conduition [reported][news391 slhdsa] that optimized verification of SLH-DSA
+  hash-based signatures performed about as well under load as single-threaded
+  schnorr verification. Developers [compared][news412 lattice] hash-based
+  schemes with smaller lattice-based ones such as [Falcon][news391 falcon], and
+  Conduition [wrote][news399 isogeny] that isogeny-based schemes are smaller
+  still and could preserve BIP32-style derivation. Pieter Wuille
+  [described][news412 bop2] BoP-2, which combines schnorr with a post-quantum
+  scheme so that someone who breaks either one cannot alter the combined
+  signature. Conduition [listed][news434 stack] options for signatures above
+  Script's 520-byte stack element limit, which even the smallest SHRINCS
+  signature exceeds. To offset signature size, remix7531 [benchmarked][news412
+  stark] aggregating many signature verifications into one STARK proof, and
+  Conduition [sketched][news425 snark] compressing a block's post-quantum
+  signatures into one SNARK. Conduition also [designed][news403 hd] BIP32-like
+  wallets that derive fallback SPHINCS keys alongside secp256k1 keys.
+
+- *Output types:* [BIP360][] was [published][news393 p2mr], specifying
+  pay-to-merkle-root (P2MR), an output type like taproot without the keypath
+  spend. Its outputs commit to a script tree's merkle root and not to a public
+  key, so an output itself reveals no public key. Protecting keys revealed
+  while spending still requires a post-quantum signature scheme. Ethan Heilman
+  [proposed][news395 agility] that P2MR scripts include a costlier fallback
+  signature algorithm in case the primary one breaks. Wuille [replied][news395
+  limits] that Bitcoin as a whole depends on every signature scheme adopted at
+  scale, so moving to a new one eventually requires disabling the old. Antoine
+  Poinsot [argued][news403 pqout] for a plain post-quantum output type, so that
+  letting users migrate would not wait on deciding whether to disable
+  quantum-vulnerable spends.
+
+  Wuille [argued][news412 trigger] that an output type keeping cheap elliptic
+  curve spends offers unclear quantum resistance unless users are confident
+  those spends will be disabled, and proposed writing that expectation into
+  consensus with a tripwire. The tripwire disables the type's elliptic curve
+  spends once anyone spends from a public key generated so that nobody knows
+  its private key. Wuille wrote that the tripwire is not expected to trigger
+  and that, because users must always be prepared for disabling, a later soft
+  fork that disables those spends could not be considered confiscatory. A
+  second mechanism would let a hashrate majority trigger the disabling.
+
+  Wuille's [comparison][news417 pqout] of candidate output types favored
+  deploying two. P2TRv2, a taproot-like type with those triggers, would keep
+  today's transaction costs to ease migration before a sufficiently powerful
+  quantum computer exists. A longer-term P2MR-based type with a [new witness
+  style][news417 pqwit] would let elliptic curve and post-quantum spends be
+  priced independently. Conduition [argued][news421 pqout] that pairing P2TRv2
+  with [cross-input signature aggregation](#cisa) would give users a fee
+  incentive to migrate, but several developers [preferred][news425 pqout] not
+  to bundle the two.
+
+- *Unmigrated coins:* A census by duncan0k [found][news434 census] 35.6% of the
+  UTXO set's value in outputs whose public key or script is already onchain.
+  Tadge Dryja [described][news434 framework] a dilemma in recovering coins
+  whose owners have not prepared. Requiring proof of a secret that alone
+  controls the coins, such as a BIP32 seed, destroys coins not derived from
+  one, including every output from before BIP32 existed. Accepting information
+  that merely has not been published, such as the public key behind a hashed
+  address, allows theft by anyone the owner shared it with.
+
+  Jameson Lopp [examined][news408 game] the incentives of market participants
+  if an attacker suddenly gained large amounts of bitcoin, and the updated
+  [Hourglass][news395 hourglass] proposal aims to limit that impact by allowing
+  one P2PK spend per block that removes at most one bitcoin from its output.
+  [BIP361][] was [published][news402 bip361], outlining a first phase that
+  prohibits sending to quantum-vulnerable addresses and a second in which ECDSA
+  and schnorr spends must also satisfy a quantum-safe rescue protocol. Olaoluwa
+  Osuntokun [implemented][news403 recovery] a long-discussed mechanism for such
+  a rescue, a zk-STARK proof that a key was derived from a BIP32 seed, which an
+  attacker who computed only the private key could not produce.
+
+  Shinobi [proposed][news417 layered] accepting any of several recovery methods
+  for hashed addresses, since no single method covers every way keys have been
+  generated. Conduition's [DropKick][news421 dropkick] has users commit to a
+  post-quantum key before revealing proof of ownership, and James Tagg's
+  [QSAVE][news430 qsave] would send unmigrated coins spent without a second
+  factor to recovery outputs instead of destroying them. Other ideas included
+  bitKingAE's [proof-of-decay][news430 decay], which gradually reduces the
+  value of exposed outputs that are not moved, and Cory Fields's [thought
+  experiment][news434 landmines] in which anyone spending a legacy output must
+  post collateral that a prepared owner could claim.
+
+- *Other protocols:* Osuntokun [outlined][news408 bip324] options for a
+  post-quantum upgrade of [BIP324][] encrypted transport, which would not need
+  a consensus change, and [analyzed][news408 ln] LN layer by layer, concluding
+  that it would likely have to give up its single node key. Ahmet Kurt
+  [proposed][news424 pqln] PQLN, which upgrades LN's offchain layers and leaves
+  its onchain parts for a consensus change.
+
+In December, nine developers [said][news434 statement] that making post-quantum
+signatures available in Bitcoin was their top priority. The statement
+attributed the faster timeline to recent events, including discoveries that AI
+labs have described as weaknesses in the mathematics underlying some widely
+used cryptography and that government agencies have cited in urging a faster
+move to post-quantum cryptography. The signers wrote that they were not aware
+of any concrete attacks and had no non-public information. They intend to draft
+proposals by the end of January 2027 for a signature scheme, its integration
+into Script, and at least one new output type.
+
+Four days after the statement, its signers and one other developer posted a
+high-level design (see [Cryptography upgrade design](#cryptoupgrade)) whose
+immediate concern is not a quantum computer but eroding confidence in secp256k1
+after those reports. As first posted, it used a P2MR-like output type, SHRINCS
+as its long-term signature scheme, and a tripwire on its elliptic curve spends,
+which use the larger P-521 curve. The tripwire would have applied only to the
+new output type, and the authors wrote that as a group they take no position on
+freezing or burning vulnerable coins. After many objections, the group dropped
+the tripwire in a [revision][waystone] posted on December 17. The design and
+many alternative proposals were still being actively discussed at the time of
+writing.
 
 </div>
 
@@ -1270,6 +1405,46 @@ December 22. The discussion is also recorded and will be available from our
 [news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
 [news365 natpmp]: /en/newsletters/2025/08/01/#bitcoin-core-33004
 [news430 holepunch]: /en/newsletters/2026/11/06/#continued-discussion-of-tcp-hole-punching-for-home-nodes
+[yir25 quantum]: /en/newsletters/2025/12/19/#quantum
+[news386 hash]: /en/newsletters/2026/01/02/#hash-based-signatures-for-bitcoin-s-post-quantum-future
+[news391 shrincs]: /en/newsletters/2026/02/06/#shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups
+[news421 shrincs]: /en/newsletters/2026/09/04/#shrincs-draft-bip
+[news434 shrincs]: /en/newsletters/2026/12/04/#shrincs-security-analysis
+[news399 shrimps]: /en/newsletters/2026/04/03/#shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices
+[news391 slhdsa]: /en/newsletters/2026/02/06/#slh-dsa-verification-can-compete-with-ecc
+[news412 lattice]: /en/newsletters/2026/07/03/#lattice-based-signatures
+[news391 falcon]: /en/newsletters/2026/02/06/#falcon-post-quantum-signature-scheme-proposal
+[news399 isogeny]: /en/newsletters/2026/04/03/#compact-isogeny-pqc-can-replace-hd-wallets-key-tweaking-silent-payments
+[news412 bop2]: /en/newsletters/2026/07/03/#bird-of-prey-2-bop-2-non-malleable-schnorr-and-pq-signatures
+[news434 stack]: /en/newsletters/2026/12/04/#post-quantum-signatures-on-the-stack
+[news412 stark]: /en/newsletters/2026/07/03/#benchmarking-slh-dsa-stark-aggregation
+[news425 snark]: /en/newsletters/2026/10/02/#block-wide-signature-aggregation-via-snarks
+[news403 hd]: /en/newsletters/2026/05/01/#post-quantum-hd-wallets-with-fallback-sphincs-keys
+[news393 p2mr]: /en/newsletters/2026/02/20/#bips-1670
+[news395 agility]: /en/newsletters/2026/03/06/#algorithm-agility-for-bitcoin
+[news395 limits]: /en/newsletters/2026/03/06/#the-limitations-of-cryptographic-agility-in-bitcoin
+[news403 pqout]: /en/newsletters/2026/05/01/#discussion-of-a-post-quantum-output-type
+[news412 trigger]: /en/newsletters/2026/07/03/#triggering-ec-disabling-with-a-nums-point-spend-or-hashrate-majority
+[news417 pqout]: /en/newsletters/2026/08/07/#pqc-output-type-discussion
+[news417 pqwit]: /en/newsletters/2026/08/07/#segwit-commitment-to-post-quantum-witness-data
+[news421 pqout]: /en/newsletters/2026/09/04/#continued-discussion-of-pqc-output-types
+[news425 pqout]: /en/newsletters/2026/10/02/#continued-discussion-of-pqc-output-types
+[news434 census]: /en/newsletters/2026/12/04/#census-of-exposed-outputs
+[news434 framework]: /en/newsletters/2026/12/04/#post-quantum-recovery-framework
+[news408 game]: /en/newsletters/2026/06/05/#quantum-attack-game-theory
+[news395 hourglass]: /en/newsletters/2026/03/06/#hourglass-v2-update
+[news402 bip361]: /en/newsletters/2026/04/24/#bips-1895
+[news403 recovery]: /en/newsletters/2026/05/01/#post-quantum-bip86-recovery-using-zk-stark-proofs-of-bip32-seeds
+[news417 layered]: /en/newsletters/2026/08/07/#layered-quantum-recovery-of-hashed-addresses
+[news421 dropkick]: /en/newsletters/2026/09/04/#dropkick-commit-reveal-pqc-rescue
+[news430 qsave]: /en/newsletters/2026/11/06/#qsave-for-unmigrated-coins
+[news430 decay]: /en/newsletters/2026/11/06/#proof-of-decay-for-unmigrated-outputs
+[news434 landmines]: /en/newsletters/2026/12/04/#quantum-landmines-and-vulnerable-coin-auctions
+[news408 bip324]: /en/newsletters/2026/06/05/#a-post-quantum-path-for-bip324
+[news408 ln]: /en/newsletters/2026/06/05/#post-quantum-lightning-discussion
+[news424 pqln]: /en/newsletters/2026/09/25/#proposal-for-a-post-quantum-lightning-network
+[news434 statement]: /en/newsletters/2026/12/04/#joint-statement-on-post-quantum-signature-prioritization
+[waystone]: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789
 [news409 testnet5]: /en/newsletters/2026/06/12/#draft-bip-for-testnet5
 [news431 testnet5]: /en/newsletters/2026/11/13/#testnet5-genesis-block-to-be-mined
 [news432 testnet5]: /en/newsletters/2026/11/20/#bips-2356
