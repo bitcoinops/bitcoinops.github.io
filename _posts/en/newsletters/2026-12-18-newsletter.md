@@ -50,6 +50,7 @@ excerpt: >
 * July
   * [Formal verification](#formalverification)
   * [Cross-input signature aggregation](#cisa)
+  * [BOLT12 offers](#offers)
 * August
   * [Stale tip relay](#staletiprelay)
   * [Static Bitcoin Core binaries](#staticbinaries)
@@ -894,6 +895,19 @@ cross-input signature aggregation, which has [its own item](#cisa).
   be aggregated. BIP460 and the two aggregation schemes it uses were
   [published][news430 cisa] as draft BIPs in November.
 
+{:#offers}
+
+- **BOLT12 offers:** In July, [payer proofs][topic proof of payment] were
+  [added][news416 proofs] to the BOLT12 specification of [offers][topic
+  offers], which was [merged][yir24 offers] in 2024. A payment preimage proves
+  that an invoice was paid but not by whom. A payer proof also proves that the
+  spender requested the invoice and can omit selected invoice fields. Earlier,
+  BLIP42 [specified][news406 contacts] how an invoice request can carry a
+  contact secret and the spender's own offer, letting the receiver recognize
+  known contacts and pay them back. LND [began][news410 lnd] implementing
+  offers and by December had [merged][news435 lnd] support for receiving offer
+  payments, disabled by default, but not for paying offers.
+
 ## August
 
 {:#staletiprelay}
@@ -1577,6 +1591,11 @@ December 22. The discussion is also recorded and will be available from our
 [yir25 dahlias]: /en/newsletters/2025/12/19/#dahlias
 [news417 cisa]: /en/newsletters/2026/08/07/#cisa-for-taproot-keypath-spends-bip460
 [news430 cisa]: /en/newsletters/2026/11/06/#bips-2205
+[news416 proofs]: /en/newsletters/2026/07/31/#bolts-1346
+[yir24 offers]: /en/newsletters/2024/12/20/#offers
+[news406 contacts]: /en/newsletters/2026/05/22/#blips-42
+[news410 lnd]: /en/newsletters/2026/06/19/#lnd-10789
+[news435 lnd]: /en/newsletters/2026/12/11/#lnd-11713
 [news417 staletip]: /en/newsletters/2026/08/07/#draft-bip-for-stale-tip-relay
 [yir25 stalerates]: /en/newsletters/2025/12/19/#stalerates
 [news423 staletip]: /en/newsletters/2026/09/18/#bips-2241
