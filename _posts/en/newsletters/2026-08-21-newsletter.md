@@ -21,7 +21,11 @@ infrastructure software.
   released in June 2026. Operators running an older version should
   upgrade. To Teinturier's knowledge, no one was affected by the vulnerability.
 
-  Before that version, an LND node would forget about a collaboratively closed
+  *Correction (2026-12-17): this item originally said that LND 0.20.0 fixed the
+  vulnerability. The first release with the fix is 0.21.0, so operators running
+  any 0.20 version should upgrade.*
+
+  Before 0.21.0, an LND node would forget about a collaboratively closed
   channel immediately after the first onchain confirmation, losing the protection
   against chain reorgs. In case of a reorg, an attacker could publish an old, revoked
   commitment transaction for the channel and because the node had already
