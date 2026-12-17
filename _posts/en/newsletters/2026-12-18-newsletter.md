@@ -160,7 +160,18 @@ excerpt: >
 
 {:#hornet}
 
-- **Hornet Node:** FIXME
+- **Hornet Node:** Toby Sharp [announced][news391 hornet] a highly parallel
+  UTXO database for Hornet Node, Sharp's experimental client built around an
+  executable specification of Bitcoin's consensus rules. In Sharp's preliminary
+  benchmarks on a 32-core machine with 128 GB of RAM, Hornet Node revalidated
+  the mainnet chain in 15 minutes, compared with 167 minutes for Bitcoin Core
+  30.0. Both skipped script and signature checks. In April, Sharp
+  [completed][news402 hornet] the specification of block validation rules other
+  than script execution, which is left for future work. At the time, it had 34
+  rules, each stated in English and checked by its own C++ function. The code,
+  which wasn't public in February, is now [available][hornet gh]. Sharp hopes a
+  complete specification will eventually allow [formal
+  verification](#formalverification) that Bitcoin clients follow it.
 
 {:#opreturnstats}
 
@@ -1631,4 +1642,7 @@ December 22. The discussion is also recorded and will be available from our
 [news432 spscand]: /en/newsletters/2026/11/20/#silent-payments-scanner-for-electrum-plugin
 [core sp send]: https://github.com/bitcoin/bitcoin/pull/35302
 [core sp receive]: https://github.com/bitcoin/bitcoin/pull/32966
+[news391 hornet]: /en/newsletters/2026/02/06/#a-constant-time-parallelized-utxo-database
+[news402 hornet]: /en/newsletters/2026/04/24/#hornet-node-s-declarative-executable-specification-of-bitcoin-consensus-rules
+[hornet gh]: https://github.com/tobysharp/hornet
 [recap space]: https://x.com/i/spaces/1brXeKNLoyoaWR
