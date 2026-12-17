@@ -1133,7 +1133,17 @@ Ark server.
 
 {:#antiexfil}
 
-- **Anti-exfil signing:** FIXME
+- **Anti-exfil signing:** A compromised hardware signing device can leak its
+  seed through the nonces it chooses for otherwise valid signatures. In
+  November, Connor Avila [posted][news431 antiexfil] two draft BIPs to
+  standardize [exfiltration-resistant signing][topic exfiltration-resistant
+  signing], which some devices already support. The first specifies a two-round
+  protocol for [schnorr][topic schnorr signatures] and ECDSA in which the host
+  software contributes randomness to each nonce and checks that the device used
+  it. The second adds [PSBT][topic psbt] fields for running it.
+  [BIP461][news424 bip461], merged in September, instead specifies
+  deterministic ECDSA signing, so a mismatch between two independent signers
+  given the same key and message reveals a deviation.
 
 {:#compactblocks}
 
@@ -1619,6 +1629,8 @@ December 22. The discussion is also recorded and will be available from our
 [news432 liana]: /en/newsletters/2026/11/20/#liana-v16-0-released
 [news395 bip128]: /en/newsletters/2026/03/06/#bips-2068
 [news425 labels]: /en/newsletters/2026/10/02/#proposal-for-wallet-label-synchronization
+[news431 antiexfil]: /en/newsletters/2026/11/13/#draft-bips-for-anti-exfil-signing
+[news424 bip461]: /en/newsletters/2026/09/25/#bips-2224
 [yir25 compactblockstats]: /en/newsletters/2025/12/19/#compactblockstats
 [news431 compact]: /en/newsletters/2026/11/13/#continued-discussion-of-compact-block-reconstruction-stats
 [news397 fibre]: /en/newsletters/2026/03/20/#fibre-network-relaunched
