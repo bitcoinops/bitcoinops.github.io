@@ -541,7 +541,18 @@ because it lacks a security proof. A paper with proofs is under internal review.
 
 {:#kernelapi}
 
-- **Bitcoin Kernel C API:** FIXME
+- **Bitcoin Kernel C API:** Following the introduction of `bitcoinkernel` APIs
+  [in 2025][yir2025 c api], several additions have been made to the library.
+  One PR [added][news390 header api] methods for block header manipulation and
+  validation, while a follow-up PR [extended][news401 header ser] the API for
+  header serialization. Developers [added][news398 timelock api] interfaces for
+  accessing [timelock][topic timelocks] fields and for context-free checks of
+  [blocks][news400 cont free blocks] and [transactions][news404 cont free
+  trans]. APIs were extended to add support for [retrieving ancestors by block
+  height][news403 ancestor] and to expose each transaction input's [witness
+  stack and `scriptSig`][news414 witness]. Notably, [Floresta 0.9.0][news401
+  floresta] replaced libbitcoinconsensus with Bitcoin Kernel for approximately
+  15x faster script validation.
 
 ## May
 
@@ -1413,6 +1424,15 @@ December 22. The discussion is also recorded and will be available from our
 [news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
 [news401 musigln]: /en/newsletters/2026/04/17/#discussion-of-using-nested-musig2-in-the-lightning-network
 [news435 FROST]: /en/newsletters/2026/12/11/#bips-2070
+[yir2025 c api]: /en/newsletters/2025/12/19/#bitcoin-kernel-c-api-introduced
+[news390 header api]: /en/newsletters/2026/01/30/#bitcoin-core-33822
+[news401 header ser]: /en/newsletters/2026/04/17/#bitcoin-core-34401
+[news398 timelock api]: /en/newsletters/2026/03/27/#bitcoin-core-34846
+[news400 cont free blocks]: /en/newsletters/2026/04/10/#bitcoin-core-33908
+[news404 cont free trans]: /en/newsletters/2026/05/08/#bitcoin-core-33796
+[news403 ancestor]: /en/newsletters/2026/05/01/#bitcoin-core-34885
+[news414 witness]: /en/newsletters/2026/07/17/#bitcoin-core-35380
+[news401 floresta]: /en/newsletters/2026/04/17/#floresta-0-9-0-released
 [news403 fuse]: /en/newsletters/2026/05/01/#binary-fuse-filters-as-an-alternative-to-bip158-s-gcs
 [news420 range]: /en/newsletters/2026/08/28/#request-for-comments-on-using-block-range-filters
 [news404 fingerprinting]: /en/newsletters/2026/05/08/#possible-solutions-to-node-fingerprinting
