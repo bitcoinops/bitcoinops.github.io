@@ -14,5 +14,9 @@ env:
     - NOKOGIRI_USE_SYSTEM_LIBRARIES=true # speeds up installation of html-proofer
 
 before_install:
+  ## The Travis image has a packages.redis.io apt source signed with a key
+  ## that Redis replaced on 2026-12-16, which makes `apt-get update` fail.
+  ## Nothing here uses Redis, so drop that source.
+  - sudo rm -f $(sudo grep -rl packages.redis.io /etc/apt/sources.list.d)
   - sudo apt-get update
   - sudo apt-get install -y optipng
