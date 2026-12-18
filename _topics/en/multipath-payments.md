@@ -117,6 +117,9 @@ optech_mentions:
   - title: "Discussion about the effect of base fees on multipath payment costs"
     url: /en/newsletters/2021/08/25/#zero-base-fee-ln-discussion
 
+  - title: More efficient approximation for planning multipath payments
+    url: /en/newsletters/2022/03/23/#payment-delivery-algorithm-update
+
   - title: "BOLTs #1031 allows paying slightly more than the requested amount when using multipath"
     url: /en/newsletters/2022/11/16/#bolts-1031
 
@@ -125,6 +128,9 @@ optech_mentions:
 
   - title: "LDK #2156 adds support for keysend payments that use simplified multipath payments"
     url: /en/newsletters/2023/06/21/#ldk-2156
+
+  - title: "Core Lightning's renepay plugin uses a flow model to plan multipath payments"
+    url: /en/newsletters/2023/08/09/#core-lightning-6376
 
   - title: "Dynamic Payment Switching and Splitting (PSS) proposed for improved payment privacy"
     url: /en/newsletters/2023/10/04/#payment-splitting-and-switching
@@ -155,5 +161,13 @@ value HTLCs that are more likely to
 individually succeed, so a spender with sufficient liquidity can use
 almost all of their funds at once no matter how many channels those
 funds are split across.
+
+When planning a multipath payment, the spender needs to choose both the
+paths and the amount to send along each one.  A payment flow describes
+how much each channel carries across all the paths.  If two paths share
+a channel, that channel needs enough outbound liquidity for both parts
+together.  The spender usually doesn't know remote channel balances, so
+a planner such as Core Lightning's `renepay` uses estimates of available
+liquidity to choose a split likely to succeed.
 
 {% include references.md %}
