@@ -25,9 +25,9 @@ lang: zh
 
 - **<!--timestamping-design-->时间戳设计：** Bitcoin-Dev 邮件列表上关于基于比特币的 [Open Timestamps][]（OTS）系统设计的旷日持久的辩论似乎在本周有了[结论][poelstra timestamping]。争论的根源看起来是因为存在着两种不同的时间戳系统设计：
 
-    - *加盖时间戳的存在证明（TSPoE）：*一个比特币交易承诺了一个哈希摘要，而该哈希摘要承诺了一个文档。当交易在区块中得到确认时，承诺的创建者可以向第三方证明该文件在新建此区块时存在。值得注意的是，每个时间戳交易可以完全独立于其他时间戳交易，这意味着可以多次为同一个文档加上时间戳，而时间戳之间没有联系。
+    - **<!--time-stamped-proofs-of-existence-tspoe-->**{:#tspoe}*加盖时间戳的存在证明（TSPoE）：*一个比特币交易承诺了一个哈希摘要，而该哈希摘要承诺了一个文档。当交易在区块中得到确认时，承诺的创建者可以向第三方证明该文件在新建此区块时存在。值得注意的是，每个时间戳交易可以完全独立于其他时间戳交易，这意味着可以多次为同一个文档加上时间戳，而时间戳之间没有联系。
 
-    - *事件排序 (EO)：*一系列交易都以特定方式相互关联，每个交易都以允许系统中任何用户查看到所有承诺的方式提交了文档。对于在该系统下被加盖两次或多次时间戳的任何文档，都可以确定它第一次加盖时间戳的时间。
+    - **<!--event-ordering-eo-->**{:#eo}*事件排序 (EO)：*一系列交易都以特定方式相互关联，每个交易都以允许系统中任何用户查看到所有承诺的方式提交了文档。对于在该系统下被加盖两次或多次时间戳的任何文档，都可以确定它第一次加盖时间戳的时间。
 
   TSPoE 系统借助 OTS 实现，本质上非常高效。它使用相同数量的全局存储空间为无限数量的文档添加时间戳，因为每个请求时间戳的人都会负责存储他们的时间戳证明。该系统还具有概念和实现都简单的优点。
 
@@ -35,7 +35,7 @@ lang: zh
 
   上文中的讨论并未引发任何系统已公布的修改或提案，例如： Open Timestamps 或交易赞助（讨论的原始主题，请参阅 [Newsletter #116][news116 Sponsorship]）。这似乎的确让一些讨论参与者感到意外，因为他们每个人都可能对“时间戳”所隐含的内容有不同的观念。
 
-- **新的 RIDDLE 防女巫攻击方法：** Adam “Waxwing” Gibson 在 Bitcoin-Dev 邮件列表[发布了][gibson riddle post]一个使用比特币 UTXO 集并可提供相当好的隐私的[防女巫攻击][sybil]的[提案][gibson riddle gist]。用户可以生成一个 UTXO 的列表，其中一个 UTXO 属于该用户，其余的属于其他用户。该用户之后创建一个签名。该签名可被证明是来自列表中的一个 UTXO 的所有者，但不知道是哪个所有者所创建的。
+- **<!--new-riddle-anti-sybil-method-->**{:#riddle}**新的 RIDDLE 防女巫攻击方法：** Adam “Waxwing” Gibson 在 Bitcoin-Dev 邮件列表[发布了][gibson riddle post]一个使用比特币 UTXO 集并可提供相当好的隐私的[防女巫攻击][sybil]的[提案][gibson riddle gist]。用户可以生成一个 UTXO 的列表，其中一个 UTXO 属于该用户，其余的属于其他用户。该用户之后创建一个签名。该签名可被证明是来自列表中的一个 UTXO 的所有者，但不知道是哪个所有者所创建的。
 
   一个恶意用户可以生成许多这样的证明，但在用尽可选的证明之前只能生成有限数量的证明，从而限制了他们过度消耗稀缺网络资源的能力。恶意用户也可以尽可能长时间地使用一个 UTXO，然后花费它来获得一个新的 UTXO，但这会产生交易费用。这种高成本也会阻止滥用。服务可以通过限制用户可选择的 UTXO 来进一步限制女巫攻击。例如，一项服务可能只接受价值 1 BTC 且一年未使用的 UTXO 的签名。
 
@@ -53,13 +53,13 @@ lang: zh
 
 *在这个月度专题中，我们重点介绍比特币钱包和服务的有意思的变更。*
 
-- **Zeus 添加了对 Taproot 的支持：**
+- **<!--zeus-adds-taproot-support-->**{:#zeus-taproot}**Zeus 添加了对 Taproot 的支持：**
   [Zeus v0.6.5-rc1][] 添加了对 LND v0.15+ 后端的 [taproot][topic taproot] 发送和接收的支持。
 
-- **Wasabi 钱包 2.0 发布：**
+- **<!--wasabi-wallet-2-0-released-->**{:#wasabi-2-0}**Wasabi 钱包 2.0 发布：**
   这个[混币][topic coinjoin]软件的[发布][wasabi 2.0]实现了 [WabiSabi 协议][news194 wabisabi]以及其他改进。
 
-- **Sparrow 添加 Taproot 硬件签名：**
+- **<!--sparrow-adds-taproot-hardware-signing-->**{:#sparrow-taproot}**Sparrow 添加 Taproot 硬件签名：**
   通过升级到 [HWI 2.1.0][]，Sparrow [1.6.4][sparrow 1.6.4] 添加了对某些硬件签名设备的 Taproot 签名支持。
 
 ## 软件的新版本和候选版本
@@ -89,7 +89,7 @@ lang: zh
 [bdk 0.19.0]: https://github.com/bitcoindevkit/bdk/releases/tag/v0.19.0
 [rbf discussion]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-June/020557.html
 [hertzbleed]: https://www.hertzbleed.com/
-[news116 sponsorship]: /en/newsletters/2020/09/23/#transaction-fee-sponsorship
+[news116 sponsorship]: /zh/newsletters/2020/09/23/#transaction-fee-sponsorship
 [poelstra timestamping]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-June/020569.html
 [gibson riddle post]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-June/020555.html
 [gibson riddle gist]: https://gist.github.com/AdamISZ/51349418be08be22aa2b4b469e3be92f
@@ -99,6 +99,6 @@ lang: zh
 [zmnscpxj riddle]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-June/003607.html
 [Zeus v0.6.5-rc1]: https://github.com/ZeusLN/zeus/releases/tag/v0.6.5-rc1
 [wasabi 2.0]: https://github.com/zkSNACKs/WalletWasabi/releases/tag/v2.0.0.0
-[news194 wabisabi]: /en/newsletters/2022/04/06/#wabisabi-alternative-to-payjoin
-[HWI 2.1.0]: /en/newsletters/2022/03/23/#hwi-2-1-0-rc-1
+[news194 wabisabi]: /zh/newsletters/2022/04/06/#wabisabi-alternative-to-payjoin
+[HWI 2.1.0]: /zh/newsletters/2022/03/23/#hwi-2-1-0-rc-1
 [sparrow 1.6.4]: https://github.com/sparrowwallet/sparrow/releases/tag/1.6.4

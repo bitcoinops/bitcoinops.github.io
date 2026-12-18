@@ -43,7 +43,7 @@ lang: zh
 
   Jager 称 CircuitBreaker 为“处理通道阻塞和垃圾邮件的一种简单而不完美的方法”。寻找和部署协议级变更的工作仍在继续。这种变更将更全面地减轻对阻塞攻击的担忧，但 CircuitBreaker 作为一种看似合理的解决方案脱颖而出。它与当前的闪电网络协议兼容，任何 LND 用户都可以立即将其部署在他们的转发节点上。CircuitBreaker 是 MIT 许可并且概念上很简单，因此它应该有可能适配或移植到其他闪电网络实现上。
 
-- **监控全面 RBF 替换：** 开发人员 0xB10C 在 Bitcoin-Dev 邮件列表中[发布][0xb10c rbf]，他们已经开始提供[可公开访问][rbf mpo]的监控其不包含 BIP125 信号的 Bitcoin Core 节点交易池中的交易替换。他们的节点允许使用 `mempoolfullrbf` 配置选项进行全面 RBF 替换（参见[周报 #208][news208 rbf]）。
+- **<!--monitoring-of-full-rbf-replacements-->**{:#rbf}**监控全面 RBF 替换：** 开发人员 0xB10C 在 Bitcoin-Dev 邮件列表中[发布][0xb10c rbf]，他们已经开始提供[可公开访问][rbf mpo]的监控其不包含 BIP125 信号的 Bitcoin Core 节点交易池中的交易替换。他们的节点允许使用 `mempoolfullrbf` 配置选项进行全面 RBF 替换（参见[周报 #208][news208 rbf]）。
 
   用户和服务可以使用该网站作为大型矿池目前可能正在确认未标信号的替换交易（如果有的话）的指标。但是，我们提醒读者，即使矿工在当时似乎没有在挖未标信号的交易替换，也无法保证能在 0 确认的交易中收到付款。
 
@@ -76,7 +76,7 @@ lang: zh
 - [<!--why-aren-t-3-party-or-more-channels-realistically-possible-in-lightning-today-->为什么 3 方（或更多方）通道在今天的闪电网络中不现实？]({{bse}}116257)
   Murch 解释说，由于闪电网络通道目前使用的惩罚机制是在违约时将*所有*通道资金分配给单个交易对手方，将这一惩罚机制扩展到处理正常交易的多个接收者可能会过于复杂，并且实施起来会产生过多的开销。然后他解释了 [eltoo 的][topic eltoo]机制以及它如何处理多方通道。
 
-- [<!--with-legacy-wallets-deprecated-will-bitcoin-core-be-able-to-sign-messages-for-an-address-->随着历史钱包被弃用，Bitcoin Core 是否能够为地址签名消息？]({{bse}}116187)
+- **<!--with-legacy-wallets-deprecated-will-bitcoin-core-be-able-to-sign-messages-for-an-address-->**{:#with-legacy-wallets-deprecated-will-bitcoin-core-be-able-to-sign-messages-for-an-address-bitcoin-core}[随着历史钱包被弃用，Bitcoin Core 是否能够为地址签名消息？]({{bse}}116187)
   Pieter Wuille 对 Bitcoin Core 在[弃用中的历史钱包][news125 legacy descriptor wallets]和对旧地址类型（如 P2PKH 地址）持续支持，甚至在较新的[描述符][topic descriptors]钱包中持续支持之间的进行了区分。虽然消息签名目前仅适用于 P2PKH 地址，但围绕 [BIP322][topic generic signmessage] 的一些工作可允许跨其他地址类型进行消息签名。
 
 - [<!--how-do-i-set-up-a-time-decay-multisig-->如何设置一个随时间衰减的多重签名？]({{bse}}116035)
@@ -123,8 +123,8 @@ lang: zh
 [core lightning 22.11.1]: https://github.com/ElementsProject/lightning/releases/tag/v22.11.1
 [news224 fat]: /zh/newsletters/2022/11/02/#ln-routing-failure-attribution
 [law factory]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-December/003782.html
-[news166 tluv]: /en/newsletters/2021/09/15/#covenant-opcode-proposal
-[news189 evict]: /en/newsletters/2022/03/02/#proposed-opcode-to-simplify-shared-utxo-ownership
+[news166 tluv]: /zh/newsletters/2021/09/15/#covenant-opcode-proposal
+[news189 evict]: /zh/newsletters/2022/03/02/#proposed-opcode-to-simplify-shared-utxo-ownership
 [law tp]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-October/003732.html
 [jager jam]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-December/003781.html
 [circuitbreaker]: https://github.com/lightningequipment/circuitbreaker
@@ -133,10 +133,10 @@ lang: zh
 [news208 rbf]: /zh/newsletters/2022/07/13/#bitcoin-core-25353
 [tlv]: https://github.com/lightning/bolts/blob/master/01-messaging.md#type-length-value-format
 [483 pending htlcs]: https://github.com/lightning/bolts/blob/master/02-peer-protocol.md#rationale-7
-[news188 phantom]: /en/newsletters/2022/02/23/#ldk-1199
+[news188 phantom]: /zh/newsletters/2022/02/23/#ldk-1199
 [LDK phantom payments]: https://lightningdevkit.org/blog/introducing-phantom-node-payments/
-[news125 legacy descriptor wallets]: /en/newsletters/2020/11/25/#how-will-the-migration-tool-from-a-bitcoin-core-legacy-wallet-to-a-descriptor-wallet-work
-[news74 policy miniscript]: /en/newsletters/2019/11/27/#what-is-the-difference-between-bitcoin-policy-language-and-miniscript
+[news125 legacy descriptor wallets]: /zh/newsletters/2020/11/25/#how-will-the-migration-tool-from-a-bitcoin-core-legacy-wallet-to-a-descriptor-wallet-work
+[news74 policy miniscript]: /zh/newsletters/2019/11/27/#what-is-the-difference-between-bitcoin-policy-language-and-miniscript
 [lily v1.2.0]: https://github.com/Lily-Technologies/lily-wallet/releases/tag/v1.2.0
 [vortex tweet]: https://twitter.com/benthecarman/status/1590886577940889600
 [vortex github]: https://github.com/ln-vortex/ln-vortex

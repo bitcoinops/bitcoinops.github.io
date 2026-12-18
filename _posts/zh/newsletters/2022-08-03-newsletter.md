@@ -41,4 +41,4 @@ lang: zh
 [raw desc]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-July/020799.html
 [petukhov desc]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-July/020804.html
 [unix epoch time]: https://en.wikipedia.org/wiki/Unix_time
-[news178 eclair 2061]: /en/newsletters/2021/12/08/#eclair-2061
+[news178 eclair 2061]: /zh/newsletters/2021/12/08/#eclair-2061

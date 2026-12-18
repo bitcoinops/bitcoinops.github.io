@@ -33,22 +33,22 @@ lang: zh
 
 *在这个月度专题中，我们重点介绍比特币钱包和服务的有意思的更新。*
 
-- **Sparrow 1.7.0 发布：**
+- **<!--sparrow-1-7-0-released-->**{:#sparrow-1-7-0}**Sparrow 1.7.0 发布：**
   [Sparrow 1.7.0][sparrow 1.7.0] 添加了支持基于 [Replace-By-Fee (RBF)][topic rbf] 实现的交易取消功能以及其他更新。
 
-- **Blixt 钱包添加了对 taproot 的支持：**
+- **<!--blixt-wallet-adds-taproot-support-->**{:#blixt-taproot}**Blixt 钱包添加了对 taproot 的支持：**
   [Blixt Wallet v0.6.0][blixt v0.6.0] 添加了对 [taproot][topic taproot] 地址的发送和接收的支持。
 
-- **Spectre-DIY v1.8.0 发布：**
+- **<!--specter-diy-v1-8-0-released-->**{:#spectre-diy-v1-8-0}**Spectre-DIY v1.8.0 发布：**
   [Spectre-DIY v1.8.0][Specter-DIY v1.8.0] 现在支持[可重现构建（reproducible build）][topic reproducible builds]和 [taproot][topic taproot] keypath 花费。
 
-- **Trezor Suite 添加选币控制功能：**
+- **<!--trezor-suite-adds-coin-control-features-->**{:#trezor-suite}**Trezor Suite 添加选币控制功能：**
   在[最近的博文][trezor coin control]中，Trezor 宣布Trezor Suite 现在支持[选币控制][topic coin selection]功能。
 
-- **Strike 添加了 taproot 发送支持：**
+- **<!--strike-adds-taproot-send-support-->**{:#strike-taproot}**Strike 添加了 taproot 发送支持：**
   Strike 的钱包现在允许发送到 [bech32m][topic bech32] 地址。
 
-- **Kollider 交易所上线，支持闪电网络：**
+- **<!--kollider-exchange-launches-with-lightning-support-->**{:#kollider}**Kollider 交易所上线，支持闪电网络：**
   Kollider [公布了][kollider launch] 具有闪电网络存取功能的交易所以及一款基于浏览器的闪电网络钱包。
 
 ## 新版本和候选版本
@@ -81,12 +81,12 @@ lang: zh
 [lnd 0.15.5-beta.rc1]: https://github.com/lightningnetwork/lnd/releases/tag/v0.15.5-beta.rc1
 [bcc testing]: https://github.com/bitcoin-core/bitcoin-devwiki/wiki/24.0-Release-Candidate-Testing-Guide
 [news222 rbf]: /zh/newsletters/2022/10/19/#transaction-replacement-option
-[news223 rbf]: /zh/newsletters/2022/10/26/#continued-discussion-about-full-rbf-rbf
+[news223 rbf]: /zh/newsletters/2022/10/26/#continued-discussion-about-full-rbf
 [news224 rbf]: /zh/newsletters/2022/11/02/#mempool-consistency
 [cln filter doc]: https://github.com/rustyrussell/lightning/blob/a6f38a2c1a47c5497178c199691047320f2c55bc/doc/lightningd-rpc.7.md#field-filtering
 [ingala matt]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-November/021182.html
 [merkle trees]: https://en.wikipedia.org/wiki/Merkle_tree
-[news222 rollup]: /zh/newsletters/2022/10/19/#rollup
+[news222 rollup]: /zh/newsletters/2022/10/19/#validity-rollups-research
 [st unjam post]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-November/003740.html
 [st unjam paper]: https://raw.githubusercontent.com/s-tikhomirov/ln-jamming-simulator/master/unjamming-lightning.pdf
 [sparrow 1.7.0]: https://github.com/sparrowwallet/sparrow/releases/tag/1.7.0
