@@ -41,6 +41,11 @@ plugins:
   - jekyll-feed
   - jekyll-redirect-from
 
+# jekyll-feed looks for a source file before generating a default feed.
+# The English source sets its public permalink to /feed.xml.
+feed:
+  path: en/feed.xml
+
 # Exclude from processing.
 exclude:
    - Gemfile
