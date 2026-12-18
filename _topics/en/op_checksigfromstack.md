@@ -174,54 +174,59 @@ features for Bitcoin users:
   same key to derive the private key used to create them, allowing
   them to spend any other funds secured by that key.
 
-- **Transaction introspection:** If the same pubkey and signature pair
-  are valid both with `OP_CSFS` and `OP_CHECKSIG`, then the contents
-  of the arbitrary message passed to `OP_CSFS` is identical to the
-  serialized spending transaction (and other data) implicitly used
-  with `OP_CHECKSIG`.  This makes it possible to put a validated copy
-  of the spending transaction on the script evaluation stack where
-  other opcodes can run tests on it in order to enforce restrictions
-  on the spending transaction.
-
-  For example, if `OP_CSFS` had been available in 2015 and 2016, it
-  would've been possible to implement the features of [BIP65][]
-  `OP_CHECKLOCKTIMEVERIFY` (CLTV) and [BIP112][]
-  `OP_CHECKSEQUENCEVERIFY` (CSV) using without any consensus changes
-  just by writing a verification script.
-
-  Looking forward, `OP_CSFS` could also allow scripts to [implement
-  the features][oconnor generic] of the proposed [SIGHASH_ANYPREVOUT][topic
-  sighash_anyprevout] signature hash, as
-  well as other opcode proposals such as
-  [OP_CHECKTEMPLATEVERIFY][topic op_checktemplateverify].
-  Additionally, `OP_CSFS` would allow the creation of
-  [covenants][topic covenants] that restrict the way in which a set
-  of bitcoins may be spent---for example, a [vault][topic vaults] may
-  restrict its spending transaction to a small set of acceptable
-  scriptPubKeys to limit the risk of theft.
-
-  The strength of `OP_CSFS` is that it provides full introspection
-  of the signing transaction in a completely generic way.  Its
-  weakness is that it requires essentially adding a complete copy of
-  the signing transaction to the stack, which may significantly
-  increase the size of transactions that want to use `OP_CSFS` for
-  introspection.  By comparison, single-purpose introspection
-  opcodes such as CLTV and CSV use minimal overhead, but adding each
-  new special introspection opcode requires a consensus change and
-  it may not be possible to disable their use (even if they become
-  unpopular) without risking someone losing money.
-
 ### Relationship to OP_CAT
 
 Proposals to add `OP_CSFS` to Bitcoin are often combined with
-proposals to restore the [OP_CAT][topic op_cat] opcode [removed][dead cat] as part
-of the response to the [value overflow incident][].  This opcode
-[catenates][] two elements, appending one to the other.  This makes it
-possible to construct a message (such as a serialized transaction) by
-appending together individual parts of the message (e.g. the fields of
-a transaction).  Initializing the stack with the message already split
-into parts simplifies the writing of scripts that perform tests on
-those parts.
+proposals to restore the [OP_CAT][topic op_cat] opcode [removed][dead cat]
+as part of the response to the [value overflow incident][].
+`OP_CAT` [catenates][] two stack elements, appending one to the
+other.  This allows a script to check individual parts of a message
+before assembling them into the single element that `OP_CSFS`
+expects.
+
+#### Transaction introspection
+
+On its own, `OP_CSFS` verifies a signature on a message supplied on
+the stack.  It doesn't tell the script whether the message describes
+the spending transaction.
+
+For example, suppose a script requires the spending transaction to
+have a specific `nLockTime`.  For a [taproot][topic taproot] spend
+using the default signature hash type, the spender can supply the
+four-byte `nLockTime` and the other parts of the [signature
+message][BIP341] as separate stack elements.  The script checks the
+locktime, uses `OP_CAT` to put the field at its required position
+in the message, and computes the [signature hash][BIP342].
+
+The script uses [BIP348][] `OP_CSFS` to verify a signature on that
+hash.  It also uses `OP_CHECKSIG` to verify the same signature with
+the same 32-byte pubkey against the spending transaction.  If both
+checks pass, the script can rely on the supplied locktime matching
+the transaction's actual locktime.
+
+If `OP_CSFS` and `OP_CAT` had been available in 2015 and 2016,
+it would've been possible to implement the features of
+[BIP65][] `OP_CHECKLOCKTIMEVERIFY` (CLTV) and [BIP112][]
+`OP_CHECKSEQUENCEVERIFY` (CSV) without adding new opcodes, just by
+writing a verification script.
+
+`OP_CSFS` combined with `OP_CAT` could also allow scripts to
+[implement the features][oconnor generic] of the proposed
+[SIGHASH_ANYPREVOUT][topic sighash_anyprevout] signature hash, as
+well as other opcode proposals such as
+[OP_CHECKTEMPLATEVERIFY][topic op_checktemplateverify].
+Additionally, the combination would allow the creation of
+[covenants][topic covenants] that restrict the way in which a set
+of bitcoins may be spent---for example, a [vault][topic vaults] may
+restrict its spending transaction to a small set of acceptable
+scriptPubKeys to limit the risk of theft.
+
+This approach lets scripts check different fields committed to by
+a signature, but supplying the data needed to reconstruct the
+signature hash can significantly increase transaction size.
+Single-purpose opcodes such as CLTV and CSV use minimal overhead,
+but adding each new opcode requires a consensus change.  Disabling
+it later could prevent users from spending funds.
 
 {% include references.md %}
 [dead cat]: https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82#diff-8458adcedc17d046942185cb709ff5c3R94
