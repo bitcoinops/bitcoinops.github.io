@@ -1567,7 +1567,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news413 private]: /en/newsletters/2026/07/10/#bitcoin-core-31-1
 [news425 private]: /en/newsletters/2026/10/02/#bitcoin-core-36312
 [news426 private]: /en/newsletters/2026/10/09/#bitcoin-core-36277
-[news434 rebroadcast]: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
+[news434 rebroadcast]: /pt/newsletters/2026/12/04/#vinculando-enderecos-a-nos-por-meio-da-retransmissao-da-carteira
 [yir25 opreturn]: /en/newsletters/2025/12/19/#opreturn
 [news393 opreturn]: /en/newsletters/2026/02/20/#recent-op-return-output-statistics
 [news391 dust disposal]: /en/newsletters/2026/02/06/#discussion-of-dust-attack-mitigations
@@ -1577,7 +1577,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news419 rawtr]: /en/newsletters/2026/08/21/#draft-bip-for-rawtr-output-script-descriptor
 [news423 unspend]: /en/newsletters/2026/09/18/#new-bip-draft-for-unspendable-internal-keys
 [news428 hash preim]: /en/newsletters/2026/10/23/#descriptor-syntax-for-hash-preimages
-[news435 canon]: /en/newsletters/2026/12/11/#draft-bip-for-canonical-descriptors
+[news435 canon]: /pt/newsletters/2026/12/11/#rascunho-de-bip-para-descriptors-canonicos
 [news395 nversion]: /en/newsletters/2026/03/06/#draft-bip-for-expanded-nversion-nonce-space-for-miners
 [news409 bip323]: /en/newsletters/2026/06/12/#bitcoin-core-34779
 [news398 splicing]: /en/newsletters/2026/03/27/#bolts-1160
@@ -1598,7 +1598,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news409 bip77]: /en/newsletters/2026/06/12/#bips-2186
 [news419 pdk]: /en/newsletters/2026/08/21/#payjoin-dev-kit-rust-payjoin-1-0-0-released
 [news432 bull]: /en/newsletters/2026/11/20/#bull-bitcoin-makes-payjoin-the-default-for-exchange-orders
-[news435 btcpay]: /en/newsletters/2026/12/11/#btcpay-server-7899
+[news435 btcpay]: /pt/newsletters/2026/12/11/#btcpay-server-7899
 [news402 jamming]: /en/newsletters/2026/04/24/#onion-message-jamming-in-the-lightning-network
 [news416 bit]: /en/newsletters/2026/07/31/#bolts-1343
 [news428 lnd]: /en/newsletters/2026/10/23/#lnd-10919
@@ -1611,7 +1611,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news418 ratelimit]: /en/newsletters/2026/08/14/#replacing-per-peer-transaction-rate-limiting-with-global-rate-limits
 [news420 estimator]: /en/newsletters/2026/08/28/#bitcoin-core-34075
 [news401 musigln]: /en/newsletters/2026/04/17/#discussion-of-using-nested-musig2-in-the-lightning-network
-[news435 FROST]: /en/newsletters/2026/12/11/#bips-2070
+[news435 FROST]: /pt/newsletters/2026/12/11/#bips-2070
 [yir2025 c api]: /en/newsletters/2025/12/19/#bitcoin-kernel-c-api-introduced
 [news390 header api]: /en/newsletters/2026/01/30/#bitcoin-core-33822
 [news401 header ser]: /en/newsletters/2026/04/17/#bitcoin-core-34401
@@ -1628,11 +1628,11 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [fingerprinting reply]: https://delvingbitcoin.org/t/fingerprinting-nodes-possible-solutions/2466/2
 [news432 port]: /en/newsletters/2026/11/20/#bitcoin-core-36757
 [news405 utxoshare]: /en/newsletters/2026/05/15/#bip-proposal-for-utxo-set-sharing-over-p2p-network
-[news434 stark]: /en/newsletters/2026/12/04/#stark-proof-of-the-utxo-set-at-block-972-500
+[news434 stark]: /pt/newsletters/2026/12/04/#prova-stark-do-conjunto-de-utxos-no-bloco-972-500
 [news406 bip322]: /en/newsletters/2026/05/22/#significant-updates-to-bip322-generic-signed-message-format
 [news405 bip322]: /en/newsletters/2026/05/15/#bips-2141
-[news435 ledger]: /en/newsletters/2026/12/11/#ledger-bitcoin-app-2-6-0-adds-bip322-message-signing
-[news435 passport]: /en/newsletters/2026/12/11/#passport-core-firmware-2-4-0-adds-miniscript-support
+[news435 ledger]: /pt/newsletters/2026/12/11/#app-bitcoin-da-ledger-2-6-0-adiciona-assinatura-de-mensagens-bip322
+[news435 passport]: /pt/newsletters/2026/12/11/#firmware-passport-core-2-4-0-adiciona-suporte-a-miniscript
 [news406 holepunch]: /en/newsletters/2026/05/22/#tcp-hole-punching-for-bitcoin-nodes-behind-nats
 [news365 natpmp]: /en/newsletters/2025/08/01/#bitcoin-core-33004
 [news430 holepunch]: /en/newsletters/2026/11/06/#continued-discussion-of-tcp-hole-punching-for-home-nodes
@@ -1640,14 +1640,14 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news386 hash]: /en/newsletters/2026/01/02/#hash-based-signatures-for-bitcoin-s-post-quantum-future
 [news391 shrincs]: /en/newsletters/2026/02/06/#shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups
 [news421 shrincs]: /en/newsletters/2026/09/04/#shrincs-draft-bip
-[news434 shrincs]: /en/newsletters/2026/12/04/#shrincs-security-analysis
+[news434 shrincs]: /pt/newsletters/2026/12/04/#analise-de-seguranca-do-shrincs
 [news399 shrimps]: /en/newsletters/2026/04/03/#shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices
 [news391 slhdsa]: /en/newsletters/2026/02/06/#slh-dsa-verification-can-compete-with-ecc
 [news412 lattice]: /en/newsletters/2026/07/03/#lattice-based-signatures
 [news391 falcon]: /en/newsletters/2026/02/06/#falcon-post-quantum-signature-scheme-proposal
 [news399 isogeny]: /en/newsletters/2026/04/03/#compact-isogeny-pqc-can-replace-hd-wallets-key-tweaking-silent-payments
 [news412 bop2]: /en/newsletters/2026/07/03/#bird-of-prey-2-bop-2-non-malleable-schnorr-and-pq-signatures
-[news434 stack]: /en/newsletters/2026/12/04/#post-quantum-signatures-on-the-stack
+[news434 stack]: /pt/newsletters/2026/12/04/#assinaturas-pos-quanticas-na-pilha
 [news412 stark]: /en/newsletters/2026/07/03/#benchmarking-slh-dsa-stark-aggregation
 [news425 snark]: /en/newsletters/2026/10/02/#block-wide-signature-aggregation-via-snarks
 [news403 hd]: /en/newsletters/2026/05/01/#post-quantum-hd-wallets-with-fallback-sphincs-keys
@@ -1660,8 +1660,8 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news417 pqwit]: /en/newsletters/2026/08/07/#segwit-commitment-to-post-quantum-witness-data
 [news421 pqout]: /en/newsletters/2026/09/04/#continued-discussion-of-pqc-output-types
 [news425 pqout]: /en/newsletters/2026/10/02/#continued-discussion-of-pqc-output-types
-[news434 census]: /en/newsletters/2026/12/04/#census-of-exposed-outputs
-[news434 framework]: /en/newsletters/2026/12/04/#post-quantum-recovery-framework
+[news434 census]: /pt/newsletters/2026/12/04/#censo-de-saidas-expostas
+[news434 framework]: /pt/newsletters/2026/12/04/#estrutura-de-recuperacao-pos-quantica
 [news408 game]: /en/newsletters/2026/06/05/#quantum-attack-game-theory
 [news395 hourglass]: /en/newsletters/2026/03/06/#hourglass-v2-update
 [news402 bip361]: /en/newsletters/2026/04/24/#bips-1895
@@ -1670,21 +1670,21 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news421 dropkick]: /en/newsletters/2026/09/04/#dropkick-commit-reveal-pqc-rescue
 [news430 qsave]: /en/newsletters/2026/11/06/#qsave-for-unmigrated-coins
 [news430 decay]: /en/newsletters/2026/11/06/#proof-of-decay-for-unmigrated-outputs
-[news434 landmines]: /en/newsletters/2026/12/04/#quantum-landmines-and-vulnerable-coin-auctions
+[news434 landmines]: /pt/newsletters/2026/12/04/#minas-terrestres-quanticas-e-leiloes-de-moedas-vulneraveis
 [news408 bip324]: /en/newsletters/2026/06/05/#a-post-quantum-path-for-bip324
 [news408 ln]: /en/newsletters/2026/06/05/#post-quantum-lightning-discussion
 [news424 pqln]: /en/newsletters/2026/09/25/#proposal-for-a-post-quantum-lightning-network
-[news434 statement]: /en/newsletters/2026/12/04/#joint-statement-on-post-quantum-signature-prioritization
+[news434 statement]: /pt/newsletters/2026/12/04/#declaracao-conjunta-sobre-a-priorizacao-de-assinaturas-pos-quanticas
 [waystone]: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789
 [news409 testnet5]: /en/newsletters/2026/06/12/#draft-bip-for-testnet5
 [news431 testnet5]: /en/newsletters/2026/11/13/#testnet5-genesis-block-to-be-mined
 [news432 testnet5]: /en/newsletters/2026/11/20/#bips-2356
 [news433 rust]: /en/newsletters/2026/11/27/#rust-bitcoin-7160
-[news435 sparrow]: /en/newsletters/2026/12/11/#sparrow-2-5-7-adds-testnet5-support
+[news435 sparrow]: /pt/newsletters/2026/12/11/#sparrow-2-5-7-adiciona-suporte-a-testnet5
 [news392 inquisition]: /en/newsletters/2026/02/13/#bitcoin-inquisition-29-2
 [news403 slow]: /en/newsletters/2026/05/01/#bip54-demonstration-of-slow-blocks-on-signet
 [news422 template]: /en/newsletters/2026/09/11/#bitcoin-core-35949
-[news434 bip54]: /en/newsletters/2026/12/04/#continued-discussion-of-bip54
+[news434 bip54]: /pt/newsletters/2026/12/04/#continuacao-da-discussao-sobre-a-bip54
 [news391 bip54]: /en/newsletters/2026/02/06/#addressing-remaining-points-on-bip54
 [news408 64byte]: /en/newsletters/2026/06/05/#bip54-64-byte-transactions-and-potential-legitimate-uses
 [news412 merkle]: /en/newsletters/2026/07/03/#prohibit-merkle-internal-node-preimages-that-encode-minimal-64-byte-transactions
@@ -1694,7 +1694,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news395 tooling]: /en/newsletters/2026/03/06/#extensions-to-standard-tooling-for-templatehash-csfs-ik-support
 [news415 inquisition]: /en/newsletters/2026/07/24/#bitcoin-inquisition-29-4
 [news390 symmetry]: /en/newsletters/2026/01/30/#ln-symmetry-update
-[news434 symmetry]: /en/newsletters/2026/12/04/#ln-symmetry-channel-on-signet
+[news434 symmetry]: /pt/newsletters/2026/12/04/#canal-ln-symmetry-na-signet
 [news419 ark]: /en/newsletters/2026/08/21/#op-templatehash-ark-demonstration
 [news408 vault]: /en/newsletters/2026/06/05/#ctv-only-vault-proof-of-concept
 [news425 vaults]: /en/newsletters/2026/10/02/#comparing-covenant-proposals-for-vaults
@@ -1704,7 +1704,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news407 tweakadd]: /en/newsletters/2026/05/29/#bips-1944
 [news386 cc]: /en/newsletters/2026/01/02/#op-checkconsolidation-to-enable-cheaper-consolidations
 [news400 gsr]: /en/newsletters/2026/04/10/#bips-2118
-[news434 gsr]: /en/newsletters/2026/12/04/#tapleaf-0xc2-and-the-great-script-restoration
+[news434 gsr]: /pt/newsletters/2026/12/04/#tapleaf-0xc2-e-a-grande-restauracao-do-script
 [news392 bip110]: /en/newsletters/2026/02/13/#bips-2017
 [news418 bip110]: /en/newsletters/2026/08/14/#bips-2225
 [news417 segdata]: /en/newsletters/2026/08/07/#segregated-data-segdata-bip-draft
@@ -1724,7 +1724,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [yir24 offers]: /en/newsletters/2024/12/20/#offers
 [news406 contacts]: /en/newsletters/2026/05/22/#blips-42
 [news410 lnd]: /en/newsletters/2026/06/19/#lnd-10789
-[news435 lnd]: /en/newsletters/2026/12/11/#lnd-11713
+[news435 lnd]: /pt/newsletters/2026/12/11/#lnd-11713
 [news417 staletip]: /en/newsletters/2026/08/07/#draft-bip-for-stale-tip-relay
 [yir25 stalerates]: /en/newsletters/2025/12/19/#stalerates
 [news423 staletip]: /en/newsletters/2026/09/18/#bips-2241
@@ -1753,7 +1753,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news426 shielded]: /en/newsletters/2026/10/09/#proposal-for-onchain-private-bitcoin-transfers-with-no-consensus-changes
 [news423 utreexo]: /en/newsletters/2026/09/18/#improvements-in-utreexo-initial-block-download
 [news401 utreexod]: /en/newsletters/2026/04/17/#utreexod-0-5-released
-[news435 floresta]: /en/newsletters/2026/12/11/#floresta-0-10-0-adds-swiftsync
+[news435 floresta]: /pt/newsletters/2026/12/11/#floresta-0-10-0-adiciona-swiftsync
 [BTCPay Server 2.3.0]: /en/newsletters/2026/01/02/#btcpay-server-2-3-0
 [Bitcoin Inquisition 29.2]: /en/newsletters/2026/02/13/#bitcoin-inquisition-29-2
 [Rust Bitcoin 0.33.0-beta]: /en/newsletters/2026/02/27/#rust-bitcoin-0-33-0-beta
@@ -1767,7 +1767,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [Bitcoin Inquisition 29.4]: /en/newsletters/2026/07/24/#bitcoin-inquisition-29-4
 [Libsecp256k1 0.8.0]: /en/newsletters/2026/08/07/#libsecp256k1-0-8-0
 [Bitcoin Core 32.1]: /en/newsletters/2026/10/30/#bitcoin-core-32-1
-[BTCPay Server 2.5.0]: /en/newsletters/2026/12/11/#btcpay-server-2-5-0
+[BTCPay Server 2.5.0]: /pt/newsletters/2026/12/11/#btcpay-server-2-5-0
 [news427 lngap]: /en/newsletters/2026/10/16/#offchain-contracts-in-lightning-channels
 [news428 lichen]: /en/newsletters/2026/10/23/#trust-minimized-exits-from-a-single-issuer-layer-2
 [lichen update]: https://gnusha.org/pi/bitcoindev/eed59d04-8620-4b04-b97e-48d2432e74fbn@googlegroups.com/
@@ -1789,18 +1789,18 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news408 ipc]: /en/newsletters/2026/06/05/#bitcoin-core-34644
 [news413 ipc]: /en/newsletters/2026/07/10/#bitcoin-core-34020
 [news423 vardiff]: /en/newsletters/2026/09/18/#vardiff-controllers-that-strand-slowing-miners
-[news435 local]: /en/newsletters/2026/12/11/#draft-bip-for-a-local-mining-protocol
-[news435 design]: /en/newsletters/2026/12/11/#design-for-a-bitcoin-cryptography-upgrade
+[news435 local]: /pt/newsletters/2026/12/11/#rascunho-de-bip-para-um-protocolo-de-mineracao-local
+[news435 design]: /pt/newsletters/2026/12/11/#projeto-para-uma-atualizacao-criptografica-do-bitcoin
 [newsletters]: /en/newsletters/
 [news429 policy]: /en/newsletters/2026/10/30/#bitcoin-core-security-policy-update
 [news420 cln embargo]: /en/newsletters/2026/08/28/#prepare-for-an-upcoming-core-lightning-security-release
 [news424 cln]: /en/newsletters/2026/09/25/#core-lightning-26-06-8
 [news430 btcpay]: /en/newsletters/2026/11/06/#btcpay-server-2-4-7
-[news435 btcpay release]: /en/newsletters/2026/12/11/#btcpay-server-2-5-0
+[news435 btcpay release]: /pt/newsletters/2026/12/11/#btcpay-server-2-5-0
 [news430 loupe]: /en/newsletters/2026/11/06/#ldk-5089
 [news433 orphan]: /en/newsletters/2026/11/27/#disclosure-of-a-medium-severity-vulnerability-in-bitcoin-core
 [news415 coinswap]: /en/newsletters/2026/07/24/#coinswap-v0-2-2-released
-[news435 eclair]: /en/newsletters/2026/12/11/#eclair-v0-14-9
+[news435 eclair]: /pt/newsletters/2026/12/11/#eclair-v0-14-9
 [news387 migration]: /en/newsletters/2026/01/09/#bitcoin-core-wallet-migration-bug
 [news388 core]: /en/newsletters/2026/01/16/#bitcoin-core-30-2
 [news405 uaf]: /en/newsletters/2026/05/15/#bitcoin-core-script-interpreter-remote-crash-disclosure
@@ -1822,9 +1822,9 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [news431 core]: /en/newsletters/2026/11/13/#disclosure-of-three-vulnerabilities-in-bitcoin-core
 [news432 eclair]: /en/newsletters/2026/11/20/#disclosure-of-a-dos-vulnerability-in-eclair
 [news433 cln]: /en/newsletters/2026/11/27/#disclosure-of-a-dos-vulnerability-in-cln
-[news434 eclair]: /en/newsletters/2026/12/04/#eclair-3438
-[news435 ldk]: /en/newsletters/2026/12/11/#ldk-5803
-[news435 ldk release]: /en/newsletters/2026/12/11/#ldk-v0-2-9
+[news434 eclair]: /pt/newsletters/2026/12/04/#eclair-3438
+[news435 ldk]: /pt/newsletters/2026/12/11/#ldk-5803
+[news435 ldk release]: /pt/newsletters/2026/12/11/#ldk-v0-2-9
 [galaxy coldcard]: https://www.galaxy.com/insights/research/coldcard-exploit-abates-as-total-losses-climb-to-at-least-1700-btc
 [news428 bolt11]: /en/newsletters/2026/10/23/#bolts-1357
 [lnd 10523]: https://github.com/lightningnetwork/lnd/pull/10523
@@ -1832,7 +1832,7 @@ dezembro. A discussão também é gravada e ficará disponível na nossa página
 [yir eclair 0.14.3]: /en/newsletters/2026/09/18/#eclair-0-14-3
 [yir eclair 0.14.4]: /en/newsletters/2026/10/23/#eclair-0-14-4
 [yir eclair 0.14.6]: /en/newsletters/2026/10/30/#eclair-0-14-6
-[yir eclair 0.14.7]: /en/newsletters/2026/12/04/#eclair-0-14-7
+[yir eclair 0.14.7]: /pt/newsletters/2026/12/04/#eclair-0-14-7
 [yir btcpay 2.4.3]: /en/newsletters/2026/08/28/#btcpay-server-2-4-3
 [yir btcpay 2.4.4]: /en/newsletters/2026/09/11/#btcpay-server-2-4-4
 [yir btcpay 2.4.5]: /en/newsletters/2026/10/09/#btcpay-server-2-4-5
