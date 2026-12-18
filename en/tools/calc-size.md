@@ -7,8 +7,6 @@ breadcrumbs: false
 size:
   ## Overhead
   nversion: 4
-  nin: 1
-  nout: 1
   marker_and_flag: 0.5
   nlocktime: 4
 
@@ -75,12 +73,11 @@ sections are [vbytes][].  Sizes in the *common elements* section are bytes.
   transaction version number
 
 - **Input count** ([compactSize][]) The number of inputs included in the
-  transaction.  {{page.size.nin}} byte for up to 252
-  inputs
+  transaction.  The count takes 1 byte through 252 and 3 bytes from 253
+  through 65,535.
 
-- **Output count** ([compactSize][]) The number of outputs included in
-  the transaction.  {{page.size.nout}} byte for up to
-  252 outputs
+- **Output count** ([compactSize][]) The number of outputs included in the
+  transaction.  The count uses the same encoding as the input count.
 
 - **nLockTime** ({{page.size.nlocktime}}) The earliest [epoch time][] or block
   height when the transaction may be included in a block
@@ -194,6 +191,19 @@ four.
 - `script_hash` ({{page.size.script_hash_p2wsh}})---**P2WSH only**
 
 <script>
+function compactSizeLength(count) {
+  if (count < 253) {
+    return 1;
+  }
+  if (count < 0x10000) {
+    return 3;
+  }
+  if (count < 0x100000000) {
+    return 5;
+  }
+  return 9;
+}
+
 function calculateTotal(type, inputs, outputs) {
   var types = new Array();
 
@@ -276,7 +286,7 @@ function calculateTotal(type, inputs, outputs) {
   input_size = types[type].input;
   output_size = types[type].output;
 
-  // Calculate the transaction's overhead (the size independent of inputs and outputs)
+  // Calculate the transaction's overhead, including the encoded counts.
   if (types[type].segwit == true) {
     witness_flag = {{page.size.marker_and_flag}};  // segwit marker, segwit flag
   } else  {
@@ -284,8 +294,8 @@ function calculateTotal(type, inputs, outputs) {
   }
   overhead = (
       {{page.size.nversion}} // nVersion
-    + {{page.size.nin}} // number of inputs, TODO: increase for >252 inputs
-    + {{page.size.nout}} // number of outputs, TODO: increase for >252 outputs
+    + compactSizeLength(inputs)
+    + compactSizeLength(outputs)
     + {{page.size.nlocktime}} // nLockTime
     + witness_flag
   )
@@ -347,6 +357,11 @@ function updateTotal() {
 // For now, call this option manually from a console in your browser
 // TODO: automatically run test via Makefile
 function testSizes() {
+  // The count fields widen independently when they reach 253.
+  console.assert(10 == calculateTotal("p2pkh", 252, 252).overhead, "252 inputs and outputs should use one byte per count");
+  console.assert(12 == calculateTotal("p2pkh", 253, 252).overhead, "253 inputs should add two overhead bytes");
+  console.assert(12 == calculateTotal("p2pkh", 252, 253).overhead, "253 outputs should add two overhead bytes");
+
   // txid: 4f10b3fc7b03a5362e40999097d5b43b9d99cb34c02fb3fe6fc2f8eff5d5224a
   console.assert(226 == calculateTotal("p2pkh", 1, 2).size, "1-in, 2-out P2PKH unexpected size");
 
