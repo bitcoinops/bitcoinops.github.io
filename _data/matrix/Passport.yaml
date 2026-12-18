@@ -12,7 +12,7 @@ feature:
   default_receive: "P2WPKH/P2TR"
   bech32: "Full Support (send & receive)"
   bech32m: "Full Support (send & receive)"
-  segwit_change: ""
+  segwit_change: "Yes"
   full_rbf_bump_fee: ""
   full_rbf_cancel_txn: ""
   full_rbf_notification: ""
