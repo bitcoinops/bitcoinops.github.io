@@ -15,11 +15,14 @@ lang: ja
 ## ニュース
 
 - **LNDのチャネル閉鎖における再編成の脆弱性**: Bastien Teinturierは、
-  [0.20.0][lnd v20.0]より前のバージョンのLNDに影響する脆弱性の[責任ある開示][topic responsible disclosures]を
-  Delving Bitcoinに[投稿しました][lnd vuln del]。この脆弱性は2026年2月にリリースされた0.20.0で修正されています。
+  [0.21.0][lnd v0.21.0]より前のバージョンのLNDに影響する脆弱性の[責任ある開示][topic responsible disclosures]を
+  Delving Bitcoinに[投稿しました][lnd vuln del]。この脆弱性は2026年6月にリリースされた0.21.0で修正されています。
   古いバージョンを実行しているオペレーターはアップグレードが必要です。Teinturierの知る限り、この脆弱性による影響を受けた人はいません。
 
-  当該バージョン以前のLNDノードは、協調的に閉鎖されたチャネルについて、
+  *訂正（2026-12-17）: この記事では当初、LND 0.20.0でこの脆弱性が修正されたと記載していました。
+  修正が含まれる最初のリリースは0.21.0であるため、0.20系のバージョンを実行しているオペレーターもアップグレードが必要です。*
+
+  0.21.0より前のLNDノードは、協調的に閉鎖されたチャネルについて、
   クロージングトランザクションが最初にオンチェーンで承認された直後にそのチャネルに関する情報を破棄してしまう挙動がありました。
   これにより、チェーンの再編成に対する保護が失われていました。もし再編成によってその承認が取り消された場合、
   攻撃者はそのチャネルの古い（失効済みの）コミットメントトランザクションをブロードキャストすることができ、
@@ -53,7 +56,7 @@ lang: ja
 
 - **Electrum向けサイレントペイメント送信プラグイン:**
   Ali Sheriefは、シングルシグ・ソフトウェアウォレットであるElectrumデスクトップウォレットに
-  [サイレントペイメント][topic silent payments]（BIP352）の送信機能（受信は非対応）を追加するプラグインを[リリースしました][sp electrum delving]。
+  [サイレントペイメント][topic silent payments]（BIP352）の送信機能（受信は非対応）を追加するプラグインを[リリースしました][sp electrum github]。
 
 - **Superscalarの実装の発表:**
   8144225309氏が、Superscalarの実装を[発表しました][superscalar delving]。Superscalarは、
@@ -209,7 +212,7 @@ Proposals（BIP）][bips repo]、[Lightning BOLTs][bolts repo]、[Lightning BLIP
 {% include linkers/issues.md v=2 issues="10331,2251,32784,35797,35531,35889,35605,3352,3351,3345,8754,11065,842" %}
 
 [payjoin 1.0.0]: https://github.com/payjoin/rust-payjoin/releases/tag/payjoin-1.0.0
-[sp electrum delving]: https://delvingbitcoin.org/t/silent-payments-sender-bip352-plugin-for-electrum/2743
+[sp electrum github]: https://github.com/ZenulAbidin/electrum-silent-payments-sender
 [superscalar delving]: https://delvingbitcoin.org/t/superscalar-an-implementation-report/2705
 [superscalar deepdive]: /en/podcast/2024/10/31/
 [cofund x]: https://x.com/getcofund/status/2085389177193972164
@@ -221,7 +224,7 @@ Proposals（BIP）][bips repo]、[Lightning BOLTs][bolts repo]、[Lightning BLIP
 [bark gitlab]: https://gitlab.com/ark-bitcoin/bark
 [libshrincs delving]: https://delvingbitcoin.org/t/libshrincs-a-c-implementation-with-a-machine-checked-security-proof/2795
 [lnd vuln del]: https://delvingbitcoin.org/t/disclosure-lnd-doesnt-wait-for-enough-confirmations-when-closing-channels/2800
-[lnd v20.0]: https://github.com/lightningnetwork/lnd/releases/tag/v0.20.0-beta
+[lnd v0.21.0]: https://github.com/lightningnetwork/lnd/releases/tag/v0.21.0-beta
 [news389 lnd10331]: /ja/newsletters/2026/01/23/#lnd-10331
 [rawtr ml]: https://groups.google.com/g/bitcoindev/c/CCZN_qQ5C1s
 [SipHash]: https://en.wikipedia.org/wiki/SipHash
