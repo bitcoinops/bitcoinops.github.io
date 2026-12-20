@@ -281,15 +281,20 @@ function calculateTotal(type, inputs, outputs) {
   // Calculate the size of each input and output
   var input_size = types[type].input;
   var output_size = types[type].output;
+  var witness_flag;
 
   // Calculate the transaction's overhead (the size independent of inputs and outputs)
-  var witness_flag = types[type].segwit && inputs > 0 ? {{page.size.marker_and_flag}} : 0;
+  if (types[type].segwit == true) {
+    witness_flag = {{page.size.marker_and_flag}};  // segwit marker, segwit flag
+  } else  {
+    witness_flag = 0;
+  }
   var overhead = (
       {{page.size.nversion}} // nVersion
     + {{page.size.nin}} // number of inputs, TODO: increase for >252 inputs
     + {{page.size.nout}} // number of outputs, TODO: increase for >252 outputs
     + {{page.size.nlocktime}} // nLockTime
-    + witness_flag
+    + (inputs > 0 ? witness_flag : 0)
   );
 
   var size = overhead + input_size * inputs + output_size * outputs;
@@ -318,10 +323,13 @@ var TYPE_LABELS = {
 function calculateMixed(inputs, outputs) {
   var rows = new Array();
   var segwit = false;
+  var inputCount = 0;
+  var outputCount = 0;
 
   inputs.forEach(function (item) {
     var count = parseInt(item.count, 10);
     if (count > 0) {
+      inputCount += count;
       var input = calculateTotal(item.type, 1, 0);
       segwit = segwit || input.segwit;
       rows.push({part: "Input", label: TYPE_LABELS[item.type], count: count,
@@ -342,12 +350,17 @@ function calculateMixed(inputs, outputs) {
   outputs.forEach(function (item) {
     var count = parseInt(item.count, 10);
     if (count > 0) {
+      outputCount += count;
       rows.push({part: "Output", label: TYPE_LABELS[item.type], count: count,
                  size: calculateTotal(item.type, 0, 1).output_size});
     }
   });
 
-  var overhead = calculateTotal("p2pkh", 0, 0).overhead + (segwit ? {{page.size.marker_and_flag}} : 0);
+  // Each CompactSize field encodes the total across all rows on its side.
+  var overhead = calculateTotal("p2pkh", inputCount, outputCount).overhead;
+  if (segwit) {
+    overhead += {{page.size.marker_and_flag}};
+  }
   var size = rows.reduce(function (total, row) {
     return total + row.size * row.count;
   }, overhead);
@@ -470,6 +483,16 @@ function testSizes() {
   console.assert(562/4 == calculateMixed(
     [{type: "p2wpkh", count: 1}], outputs
   ).size, "segwit-only inputs must not pay for an empty witness");
+
+  // Compare with the single-type calculator so both use the same count encoding.
+  var split = [{type: "p2pkh", count: 252}, {type: "p2wpkh", count: 1}];
+  var single = [{type: "p2pkh", count: 1}];
+  console.assert(calculateMixed(split, single).overhead == calculateTotal("p2wpkh", 253, 1).overhead,
+                 "count inputs across rows");
+  console.assert(calculateMixed(single, split).overhead == calculateTotal("p2pkh", 1, 253).overhead,
+                 "count outputs across rows without enabling witness serialization");
+  console.assert(calculateMixed(split, split).overhead == calculateTotal("p2wpkh", 253, 253).overhead,
+                 "count inputs and outputs independently");
 
   console.log("All tests run");
   return true;
