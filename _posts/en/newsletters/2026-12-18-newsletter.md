@@ -96,7 +96,7 @@ excerpt: >
   awaiting editor review. Erhardt preferred a team of three editors who all
   contribute regularly and added that volunteers could serve a limited term.
   During the same discussion, several people volunteered and BIP editor
-  Olaoluwa Osuntokun indicated plans to step down at the end of the year.
+  Olaoluwa Osuntokun indicated plans to step down at the end of the year. {% assign timestamp="1:10" %}
 
 {:#featurenegotiation}
 
@@ -108,7 +108,7 @@ excerpt: >
   in Bitcoin Core 32.1, which does not yet advertise any feature.
   [Stale tip relay](#staletiprelay) relies on it, as does Towns's draft
   [BIP333][], which [lets][news426 aliases] each peer choose its own one-byte
-  message type IDs for [v2 P2P transport][topic v2 p2p transport].
+  message type IDs for [v2 P2P transport][topic v2 p2p transport]. {% assign timestamp="5:59" %}
 
 {:#cosigners}
 
@@ -123,7 +123,7 @@ excerpt: >
   [chain code delegation][yir25 ccdelegation] proposal was
   [published][news392 bip89] as [BIP89][]. In October, Luke Carriere
   [posted][news430 policies] a draft standardizing the policies co-signers
-  enforce so that wallets and co-signers from different designs interoperate.
+  enforce so that wallets and co-signers from different designs interoperate. {% assign timestamp="7:30" %}
 
 {:#pcntheory}
 
@@ -138,7 +138,7 @@ excerpt: >
   efficiency of Lightning rather than an end-user payment solution (see
   [Newsletter #387][news387 channel factories]). Later on, in August,
   8144225309 published an implementation of SuperScalar, ZmnSCPxj's channel
-  factory design (see [Newsletter #419][news419 superscalar]).
+  factory design (see [Newsletter #419][news419 superscalar]). {% assign timestamp="8:43" %}
 
 {:#privatebroadcast}
 
@@ -155,7 +155,7 @@ excerpt: >
   Abubakar Sadiq Ismail [posted][news434 rebroadcast] about an attack that
   links an address to a node through Bitcoin Core's wallet rebroadcast, which
   does not use private broadcast, and several PRs propose limiting what the
-  wallet rebroadcasts.
+  wallet rebroadcasts. {% assign timestamp="9:49" %}
 
 ## February
 
@@ -172,7 +172,7 @@ excerpt: >
   rules, each stated in English and checked by its own C++ function. The code,
   which wasn't public in February, is now [available][hornet gh]. Sharp hopes a
   complete specification will eventually allow [formal
-  verification](#formalverification) that Bitcoin clients follow it.
+  verification](#formalverification) that Bitcoin clients follow it. {% assign timestamp="12:22" %}
 
 {:#opreturnstats}
 
@@ -182,7 +182,7 @@ excerpt: >
   spanning the release. Of 24.4 million transactions with such outputs, 396
   exceeded the previous 83-byte limit, accounting for 0.44% of OP_RETURN data,
   and 61 had more than one. Two consensus proposals about embedded data, BIP110
-  and SegData, are covered in the [soft fork summary](#softforks).
+  and SegData, are covered in the [soft fork summary](#softforks). {% assign timestamp="15:14" %}
 
 {:#dustdisposal}
 
@@ -196,7 +196,7 @@ excerpt: >
   wallets to correctly dispose of those outputs (see [Newsletter #404][news404
   bip451]). The draft BIP requires spending the dust UTXO to a single
   zero-value OP_RETURN output, with the entire input value paid as transaction
-  fees.
+  fees. {% assign timestamp="17:11" %}
 
 {:#descriptors}
 
@@ -212,7 +212,7 @@ excerpt: >
   [proposed][news428 hash preim] to add a private form for hash fragments to
   [miniscript][topic miniscript]. Finally, Raw [proposed][news435 canon]
   another BIP to define a canonical form to write a descriptor in a
-  deterministic way.
+  deterministic way. {% assign timestamp="19:06" %}
 
 <div markdown="1" class="callout" id="vulns">
 
@@ -344,6 +344,8 @@ At the end of October, LND [mitigated][news430 lnd] a Linux kernel vulnerability
 by disabling Multipath TCP listeners by default, which the demonstrated remote
 exploit requires. Operators still need a patched kernel.
 
+{% assign timestamp="21:23" %}
+
 </div>
 
 ## March
@@ -359,7 +361,7 @@ exploit requires. Operators still need a patched kernel.
   would replace [BIP320][] and leaves 5 bits for
   [soft fork signaling][topic soft fork activation]. Bitcoin Core now
   [excludes][news409 bip323] the reserved bits from its warning about unknown
-  soft forks.
+  soft forks. {% assign timestamp="25:45" %}
 
 {:#lnspecs}
 
@@ -376,7 +378,7 @@ exploit requires. Operators still need a patched kernel.
   agree on a feerate. Core Lightning 26.04 [enabled][news402 cln] splicing by
   default, LND 0.21.0-beta [added][news409 lnd] production-ready simple
   taproot channels, and Eclair 0.14.0 [supported][news407 eclair] all three,
-  with zero-fee commitments experimental.
+  with zero-fee commitments experimental. {% assign timestamp="27:35" %}
 
 {:#nosoftfork}
 
@@ -402,7 +404,7 @@ exploit requires. Operators still need a patched kernel.
   Bitcoin Script with about 84 bits of collision resistance. It combines
   proof-of-work signature grinding with the `FindAndDelete` behavior of legacy
   `OP_CHECKMULTISIG` and, according to the paper, enables limited transaction
-  introspection.
+  introspection. {% assign timestamp="29:19" %}
 
 <div markdown="1" class="callout" id="silentpayments">
 
@@ -475,6 +477,8 @@ multiparty] how signers using [MuSig2][topic musig] or [FROST][topic threshold
 signature] could jointly send a silent payment, which BIP352 doesn't recommend
 because it lacks a security proof. A paper with proofs is under internal review.
 
+{% assign timestamp="31:01" %}
+
 </div>
 
 ## April
@@ -491,7 +495,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   and Bull Bitcoin [made][news432 bull] payjoin the default for exchange
   orders from its mobile wallet. BTCPay Server [removed][news435 btcpay] its
   BIP78 support, citing a risk of duplicate payments and wallets' move to
-  BIP77.
+  BIP77. {% assign timestamp="35:53" %}
 
 {:#lnjamming}
 
@@ -505,7 +509,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   jamming][topic channel jamming attacks], LND [implemented][news428 lnd] an
   experimental, log-only version of the reputation scheme [simulated][yir25
   channeljamming] last year, and Antoine Riard [proposed][news418 cmtc] a
-  contract that would charge fees based on how long a payment is held.
+  contract that would charge fees based on how long a payment is held. {% assign timestamp="37:52" %}
 
 {:#clustermempool}
 
@@ -524,7 +528,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   per-peer rate limits on transaction announcements with a global limit whose
   backlog is ordered by cluster mempool rules, and Abubakar Sadiq Ismail
   [added][news420 estimator] a mempool-based fee estimator that uses chunk
-  feerates and by default can only lower existing estimates.
+  feerates and by default can only lower existing estimates. {% assign timestamp="39:27" %}
 
 {:#kofnln}
 
@@ -538,7 +542,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   needed for channel history. Because nested MuSig2 is an n-of-n protocol,
   ZmnSCPxj added that the k-of-n threshold could come from FROST, specified in
   [BIP445][news435 FROST] in December, whose signing protocol is similar to
-  MuSig2's.
+  MuSig2's. {% assign timestamp="42:40" %}
 
 {:#kernelapi}
 
@@ -553,7 +557,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   height][news403 ancestor] and to expose each transaction input's [witness
   stack and `scriptSig`][news414 witness]. Notably, [Floresta 0.9.0][news401
   floresta] replaced libbitcoinconsensus with Bitcoin Kernel for approximately
-  15x faster script validation.
+  15x faster script validation. {% assign timestamp="44:03" %}
 
 ## May
 
@@ -568,7 +572,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   filters, each built from the scripts of a range of blocks, so that a client
   fetches individual block filters only for ranges that match. In preliminary
   simulations, 256-block ranges reduced total download size by about 70% to
-  80% for scripts with few transactions.
+  80% for scripts with few transactions. {% assign timestamp="45:56" %}
 
 {:#fingerprinting}
 
@@ -582,7 +586,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   keeping real timestamps for addresses on the requester's network and randomly
   aging the rest, which Naiyoma supported. Bitcoin Core later
   [fixed][news432 port] a separate leak that could reveal a node's clearnet
-  listening port to a malicious Tor or I2P peer.
+  listening port to a malicious Tor or I2P peer. {% assign timestamp="47:12" %}
 
 {:#utxosetsharing}
 
@@ -595,7 +599,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   [BIP434](#featurenegotiation). Separately, l-henri [posted][news434 stark] a
   succinct STARK proof intended to show that a newer snapshot results from
   replaying blocks on top of one whose hash Bitcoin Core hardcodes, without
-  checking scripts or signatures.
+  checking scripts or signatures. {% assign timestamp="48:38" %}
 
 {:#bip322}
 
@@ -620,7 +624,7 @@ because it lacks a security proof. A paper with proofs is under internal review.
   more home nodes reachable. More reachable honest nodes could make it harder
   for attackers to [eclipse][topic eclipse attacks] a node. 0xB10C later
   [explored][news430 holepunch] a design that needs no third-party
-  coordinator.
+  coordinator. {% assign timestamp="50:29" %}
 
 <div markdown="1" class="callout" id="quantum">
 
@@ -763,6 +767,8 @@ the tripwire in a [revision][waystone] posted on December 17. The design and
 many alternative proposals were still being actively discussed at the time of
 writing.
 
+{% assign timestamp="52:34" %}
+
 </div>
 
 ## June
@@ -779,7 +785,7 @@ writing.
   up][news431 testnet5] a public pool for mining the genesis block, which
   commits to a mainnet block hash so nobody could mine blocks in advance. The
   block was [mined][news432 testnet5] in November, and [Rust Bitcoin][news433
-  rust] and [Sparrow][news435 sparrow] later added support.
+  rust] and [Sparrow][news435 sparrow] later added support. {% assign timestamp="1:01:59" %}
 
 <div markdown="1" class="callout" id="softforks">
 
@@ -859,6 +865,8 @@ cross-input signature aggregation, which has [its own item](#cisa).
   censor a withdrawal under the [drivechains][topic sidechains] proposal
   (BIP300).
 
+{% assign timestamp="1:04:09" %}
+
 </div>
 
 ## July
@@ -880,7 +888,7 @@ cross-input signature aggregation, which has [its own item](#cisa).
   cleanup] proposal bound a chain's length for a given elapsed time and total
   work. Hyunhum Cho [introduced][news391 bithoven] Bithoven, an imperative
   language that compiles to Bitcoin Script, with formally defined semantics and
-  proofs of safety properties.
+  proofs of safety properties. {% assign timestamp="1:07:18" %}
 
 {:#cisa}
 
@@ -893,7 +901,7 @@ cross-input signature aggregation, which has [its own item](#cisa).
   could share one DahLIAS signature, use non-interactive half aggregation to
   roughly halve their signature data, or opt out. Scriptpath spends would not
   be aggregated. BIP460 and the two aggregation schemes it uses were
-  [published][news430 cisa] as draft BIPs in November.
+  [published][news430 cisa] as draft BIPs in November. {% assign timestamp="1:09:18" %}
 
 {:#offers}
 
@@ -906,7 +914,7 @@ cross-input signature aggregation, which has [its own item](#cisa).
   contact secret and the spender's own offer, letting the receiver recognize
   known contacts and pay them back. LND [began][news410 lnd] implementing
   offers and by December had [merged][news435 lnd] support for receiving offer
-  payments, disabled by default, but not for paying offers.
+  payments, disabled by default, but not for paying offers. {% assign timestamp="1:11:56" %}
 
 ## August
 
@@ -922,7 +930,7 @@ cross-input signature aggregation, which has [its own item](#cisa).
   [published][news423 staletip] as draft [BIP332][]. Antoine Poinsot
   [suggested][news432 staletip] relaying only headers at first because
   relaying block data could change mining incentives, an effect both Poinsot
-  and BIP co-author Anthony Towns expected to be small.
+  and BIP co-author Anthony Towns expected to be small. {% assign timestamp="1:13:06" %}
 
 {:#staticbinaries}
 
@@ -935,7 +943,7 @@ cross-input signature aggregation, which has [its own item](#cisa).
   execute some code outside the binary that reproducible builds let users
   verify. Ford released test binaries for `bitcoind` and the other command-line
   utilities. The work, which started back in 2022, required several changes to
-  external dependencies, such as the GCC compiler and glibc itself.
+  external dependencies, such as the GCC compiler and glibc itself. {% assign timestamp="1:16:44" %}
 
 {:#replayprotection}
 
@@ -948,7 +956,7 @@ cross-input signature aggregation, which has [its own item](#cisa).
   new witness version. Its annex names a block by height, and signatures
   commit to that block's hash without including it. Anthony Towns replied that
   a [BIP118][]-style public key encoding would avoid the new witness version,
-  but Provoost believed it would not work for keypath spends.
+  but Provoost believed it would not work for keypath spends. {% assign timestamp="1:19:15" %}
 
 {:#hwi}
 
@@ -961,7 +969,7 @@ cross-input signature aggregation, which has [its own item](#cisa).
   Chow said HWI's Python codebase prevents it from being [reproducibly
   built][topic reproducible builds] and shipped with Bitcoin Core, and named
   [BHWI][bhwi], a Rust implementation under development, as a promising
-  successor.
+  successor. {% assign timestamp="1:20:41" %}
 
 <div markdown="1" class="callout" id="ark">
 
@@ -1007,6 +1015,8 @@ In a discussion of [mining pool payouts](#miningpayouts), Roose
 output commit to an Ark transaction tree paying every miner who uses the same
 Ark server.
 
+{% assign timestamp="1:21:57" %}
+
 </div>
 
 ## September
@@ -1027,7 +1037,7 @@ Ark server.
   transactions, and anyone can run an indexer to verify them. The reference
   proof system needs a one-time trusted setup, and
   [PIPEs](#nosoftfork)-based peg-ins and peg-outs are left to a companion
-  paper.
+  paper. {% assign timestamp="1:25:43" %}
 
 {:#utreexo}
 
@@ -1040,11 +1050,13 @@ Ark server.
   during the sync, so each can be treated as deleted when it is added to the
   forest. Proofs are still needed after IBD. Utreexod 0.5 had
   [introduced][news401 utreexod] SwiftSync-based IBD in April, and Floresta
-  0.10.0 later [added][news435 floresta] it.
+  0.10.0 later [added][news435 floresta] it. {% assign timestamp="1:28:09" %}
 
 <div markdown="1" class="callout" id="releases">
 
 ## Summary 2026: Major releases of popular infrastructure projects
+
+{% assign timestamp="1:30:02" %}
 
 - [BTCPay Server 2.3.0][] added its Subscriptions feature to the user
   interface and API and improved payment requests.
@@ -1126,7 +1138,7 @@ Ark server.
   without trusting the issuer, up to the amount locked in their contract with
   it. Gibson later [reported][lichen update] switching the dispute to BABE,
   which uses garbled circuits and takes about five transactions instead of more
-  than 20.
+  than 20. {% assign timestamp="1:31:22" %}
 
 {:#walletbackups}
 
@@ -1141,7 +1153,7 @@ Ark server.
   [adopted][news432 liana] the scheme. [BIP128][] now [defines][news395 bip128]
   a format for storing presigned timelock recovery transactions. Jakub
   [proposed][news425 labels] synchronizing [BIP329][] labels through an
-  untrusted store between wallets that share a descriptor.
+  untrusted store between wallets that share a descriptor. {% assign timestamp="1:33:02" %}
 
 ## November
 
@@ -1157,7 +1169,7 @@ Ark server.
   it. The second adds [PSBT][topic psbt] fields for running it.
   [BIP461][news424 bip461], merged in September, instead specifies
   deterministic ECDSA signing, so a mismatch between two independent signers
-  given the same key and message reveals a deviation.
+  given the same key and message reveals a deviation. {% assign timestamp="1:35:09" %}
 
 {:#compactblocks}
 
@@ -1173,7 +1185,7 @@ Ark server.
   combination caused much of the difference between mempools.
   Reconstruction improved the day the chains stopped in mid-October. Earlier
   in the year, Localhost Research [relaunched][news397 fibre] the FIBRE
-  block relay network.
+  block relay network. {% assign timestamp="1:36:42" %}
 
 {:#miningpayouts}
 
@@ -1188,7 +1200,7 @@ Ark server.
   as [BIP448](#softforks). Earlier, average_gary [proposed][news421 spc]
   coinbase payouts to [silent payment][topic silent payments] addresses, and
   the proof-of-concept Landfall wallet [showed][news428 landfall] how to
-  receive OCEAN pool payouts over LN.
+  receive OCEAN pool payouts over LN. {% assign timestamp="1:41:10" %}
 
 {:#stratumv2}
 
@@ -1204,11 +1216,13 @@ Ark server.
   difficulty only when shares arrive can hold a slowing miner's difficulty too
   high. In December, mutatrum [posted][news435 local] a draft BIP for Stratum
   Local, a protocol for mining against one's own node over a trusted local
-  network through that interface.
+  network through that interface. {% assign timestamp="1:43:16" %}
 
 <div markdown="1" class="callout" id="optech">
 
 ## Summary 2026: Bitcoin Optech
+
+{% assign timestamp="1:49:30" %}
 
 {% comment %}<!-- Numbers as of 2026-12-17: newsletters through #435, podcast
 episodes through the #435 recap.  Words count the 50 weekly newsletters only,
@@ -1355,7 +1369,7 @@ guests in 2026:
   [posted][waystone] a revised proposal, named Waystone, that drops the
   tripwire and the expectation that every output have a SHRINCS path.
   Discussion was ongoing at the time of writing, with the developers' draft
-  proposals expected by the end of January 2027.
+  proposals expected by the end of January 2027. {% assign timestamp="1:46:03" %}
 
 *We thank all of the Bitcoin contributors named above, plus the many
 others whose work was just as important, for another incredible year of
