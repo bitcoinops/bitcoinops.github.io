@@ -75,14 +75,14 @@ lang: zh
 {% include linkers/issues.md v=2 issues="25610,24584,5071,645,911,13922,9527" %}
 [core lightning 0.12.0rc1]: https://github.com/ElementsProject/lightning/releases/tag/v0.12.0rc1
 [news208 core RBF]: /zh/newsletters/2022/07/13/#bitcoin-core-25353
-[news167 ln dns]: /en/newsletters/2021/09/22/#dns-records-for-ln-nodes
-[news181 change matching]: /en/newsletters/2022/01/05/#bitcoin-core-23789
+[news167 ln dns]: /zh/newsletters/2021/09/22/#dns-records-for-ln-nodes
+[news181 change matching]: /zh/newsletters/2022/01/05/#bitcoin-core-23789
 [chauhan min]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-July/020784.html
 [todd min]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-July/020800.html
 [vjudeu min]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-August/020821.html
 [harding min]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-July/020808.html
 [todd min2]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-August/020815.html
-[news3 min]: /en/newsletters/2018/07/10/#discussion-min-fee-discussion-about-minimum-relay-fee
+[news3 min]: /zh/newsletters/2018/07/10/#discussion-min-fee-discussion-about-minimum-relay-fee
 [#23789]: https://github.com/bitcoin/bitcoin/issues/23789
 [review club 25527]: https://bitcoincore.reviews/25527
 [libbitcoinkernel project]: https://github.com/bitcoin/bitcoin/issues/24303

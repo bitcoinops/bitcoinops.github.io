@@ -20,23 +20,23 @@ lang: zh
 
   - *<!--using-short-ids-->使用短标识符*：多个开发者建议使用 [BIP152][] 形式的短标识符（short ids）。Zhao [解释道][zhao sids]：短标识符对区块转发是有用的，因为节点会首先验证新区块的工作量证明（这是难以创造的），所以攻击者想通过这个机制来消耗节点资源的成本是非常高的。但是，如果转发的是很容易创造的数据，短标识符就有可能被不断滥用，变成一种拒绝服务式攻击。
 
-  - *<!--nonstandard-parents-->不标准的祖先交易*：Suhas Daftuar [介绍][daftuar repeat]了一种情景，在此情景中实现了交易包转发的节点可能会不断重复请求相同的数据。如果转发方法在较旧的节点和较新的节点中不同（比如发生了软分叉），这种情景尤为可能出现。
+  - **<!--non-standard-parents-->**{:#nonstandard-parents}*不标准的祖先交易*：Suhas Daftuar [介绍][daftuar repeat]了一种情景，在此情景中实现了交易包转发的节点可能会不断重复请求相同的数据。如果转发方法在较旧的节点和较新的节点中不同（比如发生了软分叉），这种情景尤为可能出现。
 
   - *<!--challenges-of-a-block-hash-beacon-->区块哈希信标的挑战*：Daftuar 还指出，这套协议的一个特性可能会给其他软件制造麻烦。当前的 BIP 草案规定了节点在宣布交易包时需要附带本地区块链最新区块的哈希值。这使得接收的节点可以忽略掉很久以前的交易包（以及另一条链上的交易包），因为这些交易包跟接收节点当下的交易池可能没关系了。但是，Daftuar 指出，可能许多用来发送交易的软件 —— 也是最终可能用来发送交易包的软件 —— 并不跟踪当前区块链的最新区块哈希值。
 
 - **<!--summary-of-ln-developer-meeting-->闪电网络开发者会议的总结**：Olaoluwa Osuntokun 提供了一份关于上周奥克兰（Oakland）闪电网络开发者会议的[详细总结][osuntokun summary]。其中的主题包括：
 
-  - *<!--taprootbased-ln-channels-->基于 Taproot 的闪电网络通道*：参与者讨论了将闪电网络迁移到完全使用 [taproot][topic taproot] 特性的第一步。后续步骤有可能加入对 “[点时间锁合约（PTLC）][topic ptlc]” 的支持（见[周报 #164][news164 taproot ln]）。
+  - **<!--taproot-based-ln-channels-->**{:#taprootbased-ln-channels-taproot}*基于 Taproot 的闪电网络通道*：参与者讨论了将闪电网络迁移到完全使用 [taproot][topic taproot] 特性的第一步。后续步骤有可能加入对 “[点时间锁合约（PTLC）][topic ptlc]” 的支持（见[周报 #164][news164 taproot ln]）。
 
-  - *<!---tapscript-and-musig2-->Tapscript 和 MuSig2*：作为迁移到基于 taproot 的通道的一部分，我们需要将现有的脚本转化为能够最高效利用区块空间的 tapscript 脚本。此外，还需要在一切可预期双方会则作行动的地方使用 [MuSig2][topic musig] 协议来创建签名。所有这些都需要实现和测试来保证它们的工作情况。
+  - **<!--tapscript-and-musig2-->**{:#tapscript-and-musig2-tapscript-musig2}*Tapscript 和 MuSig2*：作为迁移到基于 taproot 的通道的一部分，我们需要将现有的脚本转化为能够最高效利用区块空间的 tapscript 脚本。此外，还需要在一切可预期双方会则作行动的地方使用 [MuSig2][topic musig] 协议来创建签名。所有这些都需要实现和测试来保证它们的工作情况。
 
-  - *<!--recursive-musig2-->递归的 MuSig2*：简单的 MuSig2 将允许 Alice 和 Bob 一起创建一个单签名。递归的 MuSig2 将允许（举个例子）Alice 使用她的热钱包和硬件签名设备生成她的那部分签名，而无需 Bob 执行任何特殊的操作，Bob 也不会知道 Alice 在使用多于一个私钥来签名。现在大家讨论的是如何设计闪电网络对 MuSig2 的用法，来保证可以使用递归的 MuSig2。还讨论了递归 MuSig2 的安全性。
+  - **<!--recursive-musig2-->**{:#recursive-musig2-musig2}*递归的 MuSig2*：简单的 MuSig2 将允许 Alice 和 Bob 一起创建一个单签名。递归的 MuSig2 将允许（举个例子）Alice 使用她的热钱包和硬件签名设备生成她的那部分签名，而无需 Bob 执行任何特殊的操作，Bob 也不会知道 Alice 在使用多于一个私钥来签名。现在大家讨论的是如何设计闪电网络对 MuSig2 的用法，来保证可以使用递归的 MuSig2。还讨论了递归 MuSig2 的安全性。
 
   - *<!--extension-bolts-->闪电网络技术基础的插件*：另一种说明闪电网络协议规范变化的方法。当前，闪电网络规范的变化是作为一个补丁加入到现有的规范中的。但是，一些开发者倾向于使用 BIP 所用的方法：对协议的重大变更是用一套乃至多套专门说明这些变更的文档作为规范的。这些开发者相信，专门的文档更易于撰写和阅读，因此可以简化和加速开发进度。
 
   - *<!--gossip-network-updates-->闪电网络消息协议升级*：会议还延续了当前对闪电网络 gossip 协议升级的讨论（见[周报 #188][news188 gossip]），这套协议是用来转发关于新通道和通道更新的消息的。根据这份总结，参与者们倾向于在短期内进行微小升级以支持基于 MuSig2 的 taproot 通道，以及将协议升级到完全支持 [TLV][news55 tlv] 语义。
 
-  - *<!--minisketchbased-efficient-gossip-->高效消息协议*：如[周报 #198][news198 minisketch] 所述，开发者正在研究使用 [minisketch][topic minisketch] 来降低节点间同步 LN gossip 的带宽，我们还可凭此进一步降低更新通道的最小时间的间隔。
+  - **<!--minisketch-based-efficient-gossip-->**{:#minisketchbased-efficient-gossip}*高效消息协议*：如[周报 #198][news198 minisketch] 所述，开发者正在研究使用 [minisketch][topic minisketch] 来降低节点间同步 LN gossip 的带宽，我们还可凭此进一步降低更新通道的最小时间的间隔。
 
   - *<!--onion-message-dos-->洋葱消息拒绝服务式攻击*：多个闪电网络实现已经支持[洋葱消息协议][topic onion messages]，既作为使用 [keysend][topic spontaneous payments] 支付功能来通讯的替代方法，也作为还在提议阶段的 [BOLT12 要约协议][topic offers]的通信层。但是，如[周报#190][news190 onion] 所述，一些开发者依然担心洋葱消息无法抵御许多不同类型的拒绝服务式攻击。讨论了多种防止拒绝服务式攻击的方法。
 
@@ -81,7 +81,7 @@ lang: zh
 {% include references.md %}
 {% include linkers/issues.md v=2 issues="24171,1505,628,593" %}
 [lnd 0.15.0-beta.rc6]: https://github.com/lightningnetwork/lnd/releases/tag/v0.15.0-beta.rc6
-[news201 relay]: /en/newsletters/2022/05/25/#package-relay-proposal
+[news201 relay]: /zh/newsletters/2022/05/25/#package-relay-proposal
 [towns relay]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-May/020496.html
 [zhao negotiation]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-May/020512.html
 [voskuil graph]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-May/020518.html
@@ -89,12 +89,12 @@ lang: zh
 [zhao sids]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-June/020539.html
 [daftuar repeat]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-June/020542.html
 [osuntokun summary]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-June/003600.html
-[news164 taproot ln]: /en/newsletters/2021/09/01/#preparing-for-taproot-11-ln-with-taproot
-[news188 gossip]: /en/newsletters/2022/02/23/#updated-ln-gossip-proposal
-[news55 tlv]: /en/newsletters/2019/07/17/#bolts-607
-[news198 minisketch]: /en/newsletters/2022/05/04/#ln-gossip-rate-limiting
-[news190 onion]: /en/newsletters/2022/03/09/#paying-for-onion-messages
-[news85 blinded]: /en/newsletters/2020/02/19/#decoy-nodes-and-lightweight-rendez-vous-routing
+[news164 taproot ln]: /zh/newsletters/2021/09/01/#准备-taproot-11使用-taproot-的闪电网络
+[news188 gossip]: /zh/newsletters/2022/02/23/#updated-ln-gossip-proposal
+[news55 tlv]: /zh/newsletters/2019/07/17/#bolts-607
+[news198 minisketch]: /zh/newsletters/2022/05/04/#ln-gossip-rate-limiting
+[news190 onion]: /zh/newsletters/2022/03/09/#paying-for-onion-messages
+[news85 blinded]: /zh/newsletters/2020/02/19/#decoy-nodes-and-lightweight-rendez-vous-routing
 [lnurl]: https://github.com/fiatjaf/lnurl-rfc
-[news171 ln offline]: /en/newsletters/2021/10/20/#paying-offline-ln-nodes
+[news171 ln offline]: /zh/newsletters/2021/10/20/#paying-offline-ln-nodes
 [zmnscpxj hilolohi]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-June/003598.html
