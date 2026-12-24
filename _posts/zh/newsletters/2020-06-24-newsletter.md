@@ -25,7 +25,7 @@ lang: zh
 
 - **<!--continued-discussion-about-ln-atomicity-attack-->****关于 LN 原子性攻击的后续讨论：** Bastien Teinturier 在 Lightning-Dev 邮件列表上[发帖][teinturier post]，附了一份[详细文档][teinturier gist]的链接，其中介绍了 LN 承诺协议、它的弱点以及针对这些弱点提出的改进方案。这份文档写清了理解 [Newsletter #95][news95 ln attack] 所述 LN 原子性攻击以及几种拟议缓解措施所需的一切背景。文档行文清晰，把此前讨论中零散的几条线索串联了起来，促使人们重新评估若干早先提出的方案，包括对“替代锚点提案”有效性的担忧，以及一项[建议流程][zmn procedure]：用 [pay-for-signature][] 无脚本脚本（scriptless script），无需信任地向第三方支付完成适配器签名所需的最终签名。
 
-- **<!--reminder-about-collision-attack-risks-on-two-party-ecdsa-->****关于两方 ECDSA 碰撞攻击风险的提醒：** 密码学家 Jonas Nick 回复了 Bitcoin-Dev 邮件列表中关于某个 CoinSwap 实现提案的[讨论帖][news100 coinswap]，提醒开发者：使用 160 位 RIPEMD160 哈希的 P2PKH、P2WPKH 和 P2SH 地址容易受到碰撞攻击，当多方用朴素协议协作创建地址时，这类攻击会把安全性降至 80 位（参见我们对传统 P2SH 地址中这一弱点的[描述][address security]）。虽然过去这只对使用 P2SH 多重签名的用户构成隐患，但 CoinSwap 这类场景同样适用——那里提议两个用户可以共享一个 P2PKH 或 P2WPKH 地址。这个问题可以避免，但要求两方 ECDSA 协议在设计上额外加入一道承诺流程；Nick 指出，有些两方 ECDSA 协议及其实现已经这样做了。
+- **<!--reminder-about-collision-attack-risks-on-two-party-ecdsa-->****关于两方 ECDSA 碰撞攻击风险的提醒：** 密码学家 Jonas Nick 在 Bitcoin-Dev 邮件列表上[回复][nick collision]了关于某个 CoinSwap 实现提案的讨论帖（见 [Newsletter #100][news100 coinswap]），提醒开发者：使用 160 位 RIPEMD160 哈希的 P2PKH、P2WPKH 和 P2SH 地址容易受到碰撞攻击，当多方用朴素协议协作创建地址时，这类攻击会把安全性降至 80 位（参见我们对传统 P2SH 地址中这一弱点的[描述][address security]）。虽然过去这只对使用 P2SH 多重签名的用户构成隐患，但 CoinSwap 这类场景同样适用——那里提议两个用户可以共享一个 P2PKH 或 P2WPKH 地址。这个问题可以避免，但要求两方 ECDSA 协议在设计上额外加入一道承诺流程；Nick 指出，有些两方 ECDSA 协议及其实现已经这样做了。
 
 ## Bitcoin Stack Exchange 精选问答
 

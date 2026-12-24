@@ -126,7 +126,7 @@ C-Lightning 0.9.3 的另一项[首次发布][cl 0.9.3]带来了一项新协议�
 ## 四月
 
 {:#amp}
-LND 在 4 月[新增支持][lnd#5709]原子多路径支付（Atomic Multipath Payments，AMP）。由于提出时间早于当前所有主流 LN 实现都支持的[简化多路径支付][topic multipath payments]（SMP），它也被称为“原始 AMP”。相比 SMP，AMP 具备隐私优势，还能确保接收方在领取支付之前已经收到所有部分。它的缺点是产生不了密码学意义上的支付证明。LND 把它用于[自发支付][topic spontaneous payments]——这种支付本质上就无法提供支付证明，因此 AMP 唯一显著的缺点也就无从谈起。
+LND 在 4 月[新增支持][lnd#5108]原子多路径支付（Atomic Multipath Payments，AMP）。由于提出时间早于当前所有主流 LN 实现都支持的[简化多路径支付][topic multipath payments]（SMP），它也被称为“原始 AMP”。相比 SMP，AMP 具备隐私优势，还能确保接收方在领取支付之前已经收到所有部分。它的缺点是产生不了密码学意义上的支付证明。LND 把它用于[自发支付][topic spontaneous payments]——这种支付本质上就无法提供支付证明，因此 AMP 唯一显著的缺点也就无从谈起。
 
 ## 五月
 
@@ -192,7 +192,7 @@ LND 在 4 月[新增支持][lnd#5709]原子多路径支付（Atomic Multipath Pa
 在首次为 Bitcoin Core [提出][descriptor gist]三年之后，[输出脚本描述符][topic descriptors]的[草案 BIP][descriptor bips1] 得以[创建][descriptor bips2]。描述符是一种字符串，包含追踪发往某个脚本或某组相关脚本（即某个地址，或[HD 钱包][topic bip32] 中的一组相关地址）的支付、以及从这些脚本花费的支付所需的全部信息。描述符与 [miniscript][topic miniscript] 结合得很好，能让钱包追踪和签名更多种类的脚本。它们与 [PSBT][topic psbt] 也结合得很好，能让钱包确定自己在某个多重签名脚本中控制哪些密钥。到年底时，Bitcoin Core 已把基于描述符的钱包作为新建钱包的[默认选项][descriptor default]。
 
 {:#zeroconfchan}
-一种在 LN 中很常见、但此前从未被纳入 LN 协议的通道开通方式，在 7 月开始被[规范化][0conf channels]。零确认通道开通（也叫*极速通道*）是一种新型单方资助通道：资助方在开通时把自己的一部分或全部初始资金交给接受方。这些资金要等通道开通交易获得足够确认后才安全，因此接受方通过标准的 LN 协议把其中一部分资金花回资助方那边并没有风险。例如，Alice 在 Bob 的托管交易所有若干 BTC，她请 Bob 开一个新通道付给她 1.0 BTC。因为 Bob 相信自己不会双花自己刚开的通道，所以即使通道开通交易还没有一个确认，他也可以允许 Alice 通过他的节点向第三方 Carol 发送 0.1 BTC。把这种行为写入规范，应当有助于改善 LN 节点与提供这项服务的商户之间的互操作性。
+一种在 LN 中很常见、但此前从未被纳入 LN 协议的通道开通方式，在 7 月开始被[规范化][0conf channels]。零确认通道开通（也叫*极速通道*）是一种新型单方资助通道：资助方在开通时把自己的一部分或全部初始资金交给接受方。这些资金要等通道开通交易获得足够确认后才安全，因此接受方按标准 LN 协议经由资助方的节点花费其中一部分资金并没有风险。例如，Alice 在 Bob 的托管交易所有若干 BTC，她请 Bob 开一个新通道付给她 1.0 BTC。因为 Bob 相信自己不会双花自己刚开的通道，所以即使通道开通交易还没有一个确认，他也可以允许 Alice 通过他的节点向第三方 Carol 发送 0.1 BTC。把这种行为写入规范，应当有助于改善 LN 节点与提供这项服务的商户之间的互操作性。
 
 {:.center}
 ![零确认通道示意图](/img/posts/2021-07-zeroconf-channels.png)
@@ -304,6 +304,7 @@ LN 开发者举行了[2018 年以来][2018 ln summit]的首次全体 LN 峰会�
 [taproot activation]: /zh/newsletters/2021/11/17/#taproot-activated
 [rb#691]: /zh/newsletters/2021/11/17/#rust-bitcoin-691
 [cbf verification]: /zh/newsletters/2021/11/10/#additional-compact-block-filter-verification
+[lnd#5108]: /zh/newsletters/2021/04/14/#lnd-5108
 [lnd#5709]: /zh/newsletters/2021/10/27/#lnd-5709
 [bitcoin core 0.21.0]: /zh/newsletters/2021/01/20/#bitcoin-core-0-21-0
 [eclair 0.5.0]: /zh/newsletters/2021/01/06/#eclair-0-5-0

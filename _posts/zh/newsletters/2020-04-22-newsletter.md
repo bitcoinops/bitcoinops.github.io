@@ -55,10 +55,10 @@ lang: zh
 
 ## 脚注
 
-    {% capture today-private %}Inputs:<br>&nbsp;&nbsp;Alice (1 BTC)<br>&nbsp;&nbsp;Alice (4 BTC)<br><br>Outputs:<br>&nbsp;&nbsp;Alice's change (2 BTC)<br>&nbsp;&nbsp;Bob's revenue (3 BTC){% endcapture %}
-    {% capture today-public %}Inputs:<br>&nbsp;&nbsp;Spender (1 BTC)<br>&nbsp;&nbsp;Spender (4 BTC)<br><br>Outputs:<br>&nbsp;&nbsp;Spender or Receiver (2 BTC)<br>&nbsp;&nbsp;Spender or Receiver (3 BTC){% endcapture %}
-    {% capture payjoin-private %}Inputs:<br>&nbsp;&nbsp;Alice (1 BTC)<br>&nbsp;&nbsp;Alice (4 BTC)<br>&nbsp;&nbsp;Bob (3 BTC)<br><br>Outputs:<br>&nbsp;&nbsp;Alice's change (2 BTC)<br>&nbsp;&nbsp;Bob's revenue & change (6 BTC){% endcapture %}
-    {% capture payjoin-public %}Inputs:<br>&nbsp;&nbsp;Spender or Receiver (1 BTC)<br>&nbsp;&nbsp;Spender or Receiver (4 BTC)<br>&nbsp;&nbsp;Spender or Receiver (3 BTC)<br><br>Outputs:<br>&nbsp;&nbsp;Spender or Receiver (2 BTC)<br>&nbsp;&nbsp;Spender or Receiver (6 BTC){% endcapture %}
+    {% capture today-private %}输入：<br>&nbsp;&nbsp;Alice (1 BTC)<br>&nbsp;&nbsp;Alice (4 BTC)<br><br>输出：<br>&nbsp;&nbsp;Alice 的找零 (2 BTC)<br>&nbsp;&nbsp;Bob 的收入 (3 BTC){% endcapture %}
+    {% capture today-public %}输入：<br>&nbsp;&nbsp;付款方 (1 BTC)<br>&nbsp;&nbsp;付款方 (4 BTC)<br><br>输出：<br>&nbsp;&nbsp;付款方或收款方 (2 BTC)<br>&nbsp;&nbsp;付款方或收款方 (3 BTC){% endcapture %}
+    {% capture payjoin-private %}输入：<br>&nbsp;&nbsp;Alice (1 BTC)<br>&nbsp;&nbsp;Alice (4 BTC)<br>&nbsp;&nbsp;Bob (3 BTC)<br><br>输出：<br>&nbsp;&nbsp;Alice 的找零 (2 BTC)<br>&nbsp;&nbsp;Bob 的收入及找零 (6 BTC){% endcapture %}
+    {% capture payjoin-public %}输入：<br>&nbsp;&nbsp;付款方或收款方 (1 BTC)<br>&nbsp;&nbsp;付款方或收款方 (4 BTC)<br>&nbsp;&nbsp;付款方或收款方 (3 BTC)<br><br>输出：<br>&nbsp;&nbsp;付款方或收款方 (2 BTC)<br>&nbsp;&nbsp;付款方或收款方 (6 BTC){% endcapture %}
 
 [^payjoin-table]:
     一个示例，说明参与 payjoin 的用户对一笔交易的了解，与区块链分析师能够推断出的内容之间的差别。

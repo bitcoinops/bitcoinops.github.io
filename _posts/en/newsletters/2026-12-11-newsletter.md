@@ -92,7 +92,7 @@ notable changes to popular Bitcoin infrastructure software.
   scheme plus an opt-in tripwire opcode (later [detailed][ec opcodes] by
   Erick Cestari), and Maxim Orlovsky [proposed][mo simple] keeping secp256k1
   and adding opcodes for SHRINCS and the decaf448 curve with no tripwire.
-  Discussion was ongoing at the time of writing.
+  Discussion was ongoing at the time of writing. {% assign timestamp="17:19" %}
 
 - **Draft BIP for canonical descriptors:** Craig Raw [posted][raw canon ml] to
   the Bitcoin-Dev mailing list a [draft BIP][raw canon bip] defining a
@@ -110,7 +110,7 @@ notable changes to popular Bitcoin infrastructure software.
   include writing hardened derivation with `h` and hexadecimal in lowercase,
   and sorting elements whose order carries no meaning, such as the keys of
   `sortedmulti()` and `musig()`, by their canonical text. Parsers must
-  continue to accept descriptors in any valid form.
+  continue to accept descriptors in any valid form. {% assign timestamp="1:37" %}
 
 - **Draft BIP for signing device messages:** Pyth [posted][pyth sme ml] to the
   Bitcoin-Dev mailing list a [draft BIP][pyth sme bip] based on an earlier
@@ -123,7 +123,7 @@ notable changes to popular Bitcoin infrastructure software.
   [MuSig2][topic musig], or [silent payments][topic silent payments]. The
   encoding is no longer specific to QR codes and can be used over any
   transport, such as USB or NFC. The draft has been assigned BIP377, and Pyth
-  is seeking feedback and review.
+  is seeking feedback and review. {% assign timestamp="1:11:36" %}
 
 - **Draft BIP for a local mining protocol:** mutatrum [posted][loc stratum del]
   to Delving Bitcoin a proposal for a local mining protocol, called Stratum
@@ -145,7 +145,7 @@ notable changes to popular Bitcoin infrastructure software.
   3332 (cleartext) or 4332 (TLS). The Stratum Local server decides the
   boundaries within which a miner may operate. The Bitcoin Core node, on the
   other hand, sets the parameters to follow: chain tip, mempool transaction
-  selection, total block reward, and reserved coinbase weight.
+  selection, total block reward, and reserved coinbase weight. {% assign timestamp="55:59" %}
 
 ## Changes to services and client software
 
@@ -158,7 +158,7 @@ wallets and services.*
   [proof of reserves][topic proof of reserves]. It also
   [changes][ingala nonces] its [MuSig2][topic musig] signing sessions (see
   [Newsletter #292][news292 musig2]) so that nonces can be generated before
-  the transaction is known.
+  the transaction is known. {% assign timestamp="1:20:16" %}
 
 - **Passport Core firmware 2.4.0 adds miniscript support:**
   [Version 2.4.0][passport 2.4.0] of the firmware for the Passport Core
@@ -166,13 +166,13 @@ wallets and services.*
   [miniscript][topic miniscript] wallet policies, including those used by
   Liana, with each spending path shown in plain language for review. It also
   adds [BIP322][topic generic signmessage] message signing for
-  [taproot][topic taproot] addresses.
+  [taproot][topic taproot] addresses. {% assign timestamp="1:24:25" %}
 
 - **Sparrow 2.5.7 adds testnet5 support:** [Sparrow 2.5.7][sparrow 2.5.7]
   adds support for [testnet5][topic testnet] and additional checks for
   [PSBTs][topic psbt] with [silent payment][topic silent payments] outputs,
   such as refusing them when an input spends a segwit version 2 or higher
-  output and always applying `SIGHASH_ALL` to their inputs.
+  output and always applying `SIGHASH_ALL` to their inputs. {% assign timestamp="11:58" %}
 
 - **Floresta 0.10.0 adds SwiftSync:** [Floresta v0.10.0][floresta v0.10.0]
   adds [SwiftSync][topic swiftsync] with [Utreexo][topic utreexo]
@@ -180,13 +180,13 @@ wallets and services.*
   reduces the data downloaded during initial synchronization when a hints
   file is available. The release also adds support for connecting to onion
   addresses, enables JSON-RPC authentication by default, and adds validation
-  checks including enforcement of BIP68 [relative timelocks][topic timelocks].
+  checks including enforcement of BIP68 [relative timelocks][topic timelocks]. {% assign timestamp="1:25:38" %}
 
 - **Exnode announced:** Bruno Garcia [announced][exnode delving] exnode, an
   experimental Bitcoin full node written in Elixir and built against
   libbitcoinkernel from Bitcoin Core v32.1. Garcia described it as mostly
   AI-generated and not production-ready, with the aim of experimenting with
-  and validating architectural decisions.
+  and validating architectural decisions. {% assign timestamp="1:27:19" %}
 
 - **RoundTable multisig coordination protocol announced:**
   [RoundTable][roundtable delving] is a protocol for setting up and signing
@@ -196,7 +196,7 @@ wallets and services.*
   preview for test funds, supports P2WSH, [MuSig2][topic musig], and
   [FROST][topic threshold signature] wallets. For MuSig2 and FROST, members
   publish nonces in advance so that signers need not be online together, a
-  mechanism the announcement says needs more review.
+  mechanism the announcement says needs more review. {% assign timestamp="1:04:55" %}
 
 ## Selected Q&A from Bitcoin Stack Exchange
 
@@ -217,7 +217,7 @@ answers posted since our last update.*
   [BIP68][] limits height-based relative timelocks to 65,535 blocks, about
   455 days, and suggest using the owner's key as the
   [taproot][topic taproot] internal key so that ordinary spends use the
-  keypath and do not reveal the inheritance script.
+  keypath and do not reveal the inheritance script. {% assign timestamp="1:16:52" %}
 
 - [Shamir seed backup: SLIP39 (Trezor) vs splitting a BIP39 seed into encrypted shares?]({{bse}}131155)
   LearnBitcoin notes that [SLIP39][] is a standard with independent
@@ -225,7 +225,7 @@ answers posted since our last update.*
   and checksum, so errors are detected before shares are combined. A custom
   scheme depends on the tool that created it, and plain Shamir secret sharing
   of [BIP39][] entropy returns a different seed without error when given a
-  wrong share.
+  wrong share. {% assign timestamp="1:18:03" %}
 
 - [Is it possible to only accept incoming connections from full nodes?]({{bse}}131062)
   LearnBitcoin answers that Bitcoin Core has no option to refuse inbound
@@ -233,7 +233,7 @@ answers posted since our last update.*
   peer. They add that Bitcoin Core by default disconnects any peer that
   sends it a [bloom filter][topic transaction bloom filtering], so peers
   with bitcoinj or Breadwallet user agents that stay connected are probably
-  network crawlers.
+  network crawlers. {% assign timestamp="1:19:22" %}
 
 ## Releases and release candidates
 
@@ -256,7 +256,7 @@ release candidates._
   in the notable code section below. The release also stops a peer from burning
   channel value to fees on nodes using LDK's alpha asynchronous signing feature,
   and fixes several DoS bugs, including the restart failures described below. It
-  also fixes the HTLC limit bypasses described below.
+  also fixes the HTLC limit bypasses described below. {% assign timestamp="1:29:18" %}
 
 - [Eclair v0.14.9][] is a security release of this LN node implementation. The
   project highly recommends upgrading. It fixes a [vulnerability][eclair #3455]
@@ -269,7 +269,7 @@ release candidates._
   HTLCs with their preimages. The release also includes the [BOLT12][topic
   offers] fix described in the notable code section below and fixes several bugs
   that let a peer stop the node, force a channel closure, or prevent the node
-  from restarting.
+  from restarting. {% assign timestamp="1:33:11" %}
 
 - [BTCPay Server 2.5.0][] is a new release of this self-hosted payment
   processor. It removes [payjoin][topic payjoin] support (see the notable code
@@ -281,7 +281,7 @@ release candidates._
   first. It also adds optional expiration dates and path restrictions for API
   keys, and API endpoints for installing and managing plugins. The release notes
   report that 181 security advisory reports were closed since the previous
-  release.
+  release. {% assign timestamp="1:35:51" %}
 
 - [LDK v0.3-rc5][] is the fifth release candidate for the next major version of
   this library, following the candidate described in [Newsletter #431][news431
@@ -289,7 +289,7 @@ release candidates._
   problems that stopped some nodes upgraded from LDK 0.2 from starting: one
   affected nodes with a [splice][topic splicing] waiting for signatures, and
   the other affected nodes whose channel monitors held a queued HTLC failure
-  written by LDK 0.2.7 or 0.2.8.
+  written by LDK 0.2.7 or 0.2.8. {% assign timestamp="1:39:19" %}
 
 - [Core Lightning 26.12rc4][] is the latest release candidate for the next
   major version of this popular LN node implementation, following the candidate
@@ -300,7 +300,7 @@ release candidates._
   reported happening about 13 times per hour. No 26.06 maintenance release
   contains the fix yet. The candidate also fixes `fetchbip353` lookups of
   [BIP353][] payment instructions for domains whose DNSSEC configuration is in
-  the middle of changing signing algorithms.
+  the middle of changing signing algorithms. {% assign timestamp="1:40:15" %}
 
 ## Notable code and documentation changes
 
@@ -326,7 +326,7 @@ repo], and [BINANAs][binana repo]._
   another peer's version of the parent. Some of these cases could be caused
   deliberately by a peer. The second PR lets a package that is accepted and
   then immediately evicted from a full mempool be reconsidered with a
-  higher-feerate child before the next block.
+  higher-feerate child before the next block. {% assign timestamp="1:41:49" %}
 
 - [Bitcoin Core #36948][] fixes a bug affecting Bitcoin Core 32.1 that could
   stop a pruned node using [assumeUTXO][topic assumeutxo] with the
@@ -341,7 +341,7 @@ repo], and [BINANAs][binana repo]._
   but pruning followed its unsaved progress and deleted blocks it would need
   again. When background validation finished, the index restarted from its saved
   progress, and the node stopped with a fatal error. It then refused to start
-  with the index enabled. The fix removes the older check.
+  with the index enabled. The fix removes the older check. {% assign timestamp="1:46:42" %}
 
 - [Bitcoin Core #35433][] deprecates the `replaceable` argument of ten wallet
   and raw transaction RPCs, including `createrawtransaction`, `createpsbt`,
@@ -350,7 +350,7 @@ repo], and [BINANAs][binana repo]._
   the [BIP125][] opt-in [RBF][topic rbf] signal, but since full RBF became the
   default in Bitcoin Core 28.0, nodes using default policy relay replacements
   whether or not a transaction signals. This continues the removal of
-  BIP125-related fields and options (see [Newsletter #407][news407 rbf]).
+  BIP125-related fields and options (see [Newsletter #407][news407 rbf]). {% assign timestamp="1:49:29" %}
 
 - [Eclair #3452][] fixes a bug that could let a payer obtain a [BOLT12][topic
   offers] invoice for far less than an offer's price. An offer can let the
@@ -363,7 +363,7 @@ repo], and [BINANAs][binana repo]._
   such invoice requests. It also rejects a quantity of zero, which BOLT12
   already prohibits. Only offers created by Eclair plugins are affected,
   because Eclair's `createoffer` RPC cannot create offers that allow a
-  quantity.
+  quantity. {% assign timestamp="1:50:25" %}
 
 - [LDK #5803][] fixes a vulnerability that could allow a malicious
   [splicing][topic splicing] peer to steal the value of pending [HTLCs][topic
@@ -378,7 +378,7 @@ repo], and [BINANAs][binana repo]._
   transaction it signed for in an abandoned negotiation. Only nodes that accept
   splices initiated by peers are affected, which is disabled by default. Eclair
   fixed a bug exploitable by the same attack last week (see [Newsletter
-  #434][news434 eclair]).
+  #434][news434 eclair]). {% assign timestamp="1:52:56" %}
 
 - [LDK #5800][] and [#5801][ldk #5801] fix two ways a channel peer could bypass
   limits on the [HTLCs][topic htlc] it sends to LDK. The first fixes LDK's
@@ -392,7 +392,7 @@ repo], and [BINANAs][binana repo]._
   earlier commitment with `revoke_and_ack`. By delaying that acknowledgment,
   the opener could add HTLCs that left too little of its balance to pay the
   higher fees and keep its channel reserve. See [Newsletter #434][news434 ldk
-  fee] for a related fee update fix.
+  fee] for a related fee update fix. {% assign timestamp="1:55:53" %}
 
 - [LDK #5788][], [#5787][ldk #5787], [#5786][ldk #5786], [#5784][ldk #5784],
   and [#5782][ldk #5782] fix several ways a channel peer could leave an LDK
@@ -407,7 +407,7 @@ repo], and [BINANAs][binana repo]._
   [splice][topic splicing] and saved an HTLC without recording where it came
   from. Two of the other cases affect only nodes using LDK's asynchronous
   persistence, which is still in beta, and the third requires a miner to
-  confirm a nonstandard transaction.
+  confirm a nonstandard transaction. {% assign timestamp="1:57:57" %}
 
 - [LND #11713][] allows LND release builds to receive [BOLT12 offer][topic
   offers] payments, completing a series that also includes [#11532][lnd #11532],
@@ -422,7 +422,7 @@ repo], and [BINANAs][binana repo]._
   a path that starts at one of its channel peers. New RPCs list, disable, and
   re-enable offers. Receiving is disabled by default while LND lacks a per-peer
   limit on invoice requests, and it requires LND's SQL database backend. Release
-  builds still cannot pay offers.
+  builds still cannot pay offers. {% assign timestamp="2:00:21" %}
 
 - [BTCPay Server #7899][] removes support for sending and receiving
   [payjoin][topic payjoin] payments using [BIP78][], which BTCPay Server added
@@ -436,7 +436,7 @@ repo], and [BINANAs][binana repo]._
   which BTCPay Server never implemented. After upgrading, stores that enabled
   payjoin stop offering it, and fallback transactions still waiting to be
   broadcast are deleted. [BIPs #2383][] removes BTCPay Server from BIP78's list
-  of implementations.
+  of implementations. {% assign timestamp="2:01:55" %}
 
 - [BIPs #2070][] adds [BIP445][], which specifies the FROST protocol for
   creating [threshold signatures][topic threshold signature] that are valid
@@ -450,7 +450,7 @@ repo], and [BINANAs][binana repo]._
   taproot key tweaking and lets signers verify each other's partial signatures
   to identify a participant who causes signing to fail. Groups are limited to
   128 participants. The BIP includes a reference implementation and test
-  vectors.
+  vectors. {% assign timestamp="2:04:46" %}
 
 - [BIPs #2388][] reverts a change to [BIP360][], the P2MR proposal, that made
   an output with a single-leaf script tree spendable by anyone who reveals that
@@ -462,7 +462,7 @@ repo], and [BINANAs][binana repo]._
   notes that wallet and relay policy can still discourage single-leaf trees
   without a consensus rule. Two other PRs, [BIPs #2232][] and [#2376][bips
   #2376], add the first test vectors for spending P2MR outputs and fix a test
-  vector whose script could be spent without a signature.
+  vector whose script could be spent without a signature. {% assign timestamp="2:07:21" %}
 
 ## Happy holidays!
 

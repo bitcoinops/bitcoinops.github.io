@@ -39,9 +39,9 @@ wiki page for changes -->{% endcomment %}
 
 *本周 [Bitcoin Core][bitcoin core repo]、[LND][lnd repo]、[C-Lightning][c-lightning repo]、[Eclair][eclair repo]、[libsecp256k1][libsecp256k1 repo] 和[比特币改进提案（BIPs）][bips repo]中的值得注意的变更。*
 
-- [Bitcoin Core #15427][] 扩展了 `utxoupdatepsbt` RPC，新增 `descriptors` 参数。该参数接受一个[输出脚本描述符]，并用它把交易中涉及的脚本（地址）信息更新到一个 [BIP174][] 部分签名比特币交易（PSBT）中。这是对该 RPC 原有行为的补充：原来的行为是从节点的内存池（mempool）和 UTXO 集中为 PSBT 添加信息。这项新功能对硬件钱包和其他配对钱包特别有用，因为它可以把 HD 密钥路径信息加到 PSBT 里，让被要求签署 PSBT 的钱包能轻松派生出签名所需的密钥，或验证某个找零输出是否确实付回了该钱包。
+- [Bitcoin Core #15427][] 扩展了 `utxoupdatepsbt` RPC，新增 `descriptors` 参数。该参数接受一个[输出脚本描述符][output script descriptor]，并用它把交易中涉及的脚本（地址）信息更新到一个 [BIP174][] 部分签名比特币交易（PSBT）中。这是对该 RPC 原有行为的补充：原来的行为是从节点的内存池（mempool）和 UTXO 集中为 PSBT 添加信息。这项新功能对硬件钱包和其他配对钱包特别有用，因为它可以把 HD 密钥路径信息加到 PSBT 里，让被要求签署 PSBT 的钱包能轻松派生出签名所需的密钥，或验证某个找零输出是否确实付回了该钱包。
 
-- [Bitcoin Core #16257][] 当未签名交易的费率高于 `maxtxfee` 配置选项设定的上限（默认值：0.1 BTC）时，中止向该交易添加资金。此前，注资代码会悄悄把手续费降到上限，这可能让交易写错的用户多付最高 1200 美元的手续费（按当时价格计算）。新行为让用户有机会修正错误，避免资金损失。
+- [Bitcoin Core #16257][] 当未签名交易的手续费高于 `maxtxfee` 配置选项设定的上限（默认值：0.1 BTC）时，中止向该交易添加资金。此前，注资代码会悄悄把手续费降到上限，这可能让交易写错的用户多付最高 1200 美元的手续费（按当时价格计算）。新行为让用户有机会修正错误，避免资金损失。
 
 - [Eclair #1045][] 增加了对 Tag-Length-Value（TLV）消息编码的支持。LN 实现[计划][tlv pr]今后将大部分消息改用这种格式。LND 和 C-Lightning 此前已经实现了 TLV 支持。
 

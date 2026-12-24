@@ -38,7 +38,7 @@ Bitcoin Core 即将发布一个新的维护版本，其中包含中继策略的�
 
 [consolidate]: https://en.bitcoin.it/wiki/Techniques_to_reduce_transaction_fees#Consolidation
 
-- **<!--very-low-fee-transactions-->****极低手续费交易：** 在采用非默认交易接受策略的节点上，出现了大量手续费低于每 vbyte 10 nBTC 的交易（默认策略会拒绝低于 10 nBTC/vbyte 的交易）。这可能说明有钱包配置错误、支付的手续费过低；也可能说明部分付款方认为这是节省手续费的有效策略。值得试验：这些极低手续费能否用于整合及其他对时间不敏感的钱包内转账。
+- **<!--very-low-fee-transactions-->****极低手续费交易：** 在采用非默认交易接受策略的节点上，费率低于每 vbyte 10 nBTC 的交易数量有所增加（默认策略会拒绝低于 10 nBTC/vbyte 的交易）。这可能说明有钱包配置错误、支付的手续费过低；也可能说明部分付款方认为这是节省手续费的有效策略。值得试验：这些极低手续费能否用于整合及其他对时间不敏感的钱包内转账。
 
 ## 新闻
 

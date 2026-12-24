@@ -12,7 +12,7 @@ lang: zh
 ## 新闻 {#news}
 
 - **<!--limiting-script-language-expressiveness-->****限制 Script 语言表达能力：**
-  在 Bitcoin-Dev 邮件列表上，围绕向 Script 提议新增 `OP_TXHASH` 或 `OP_TX` 操作码（见 Newsletter [#185][news185 optxhash] 与 [#187][news187 optx]），衍生出了若干子讨论。Jeremy Rubin [指出][rubin recurse]，这些提议（可能再结合如 [OP_CAT 操作码][OP_CAT]等其他操作码提案）或将允许创建递归[契约][topic covenants]——即在每一笔重花这些比特币、或重花与其合并的任何比特币的交易中都必须永久满足的条件。有人[询问][harding recurse]大家是否担心在比特币中允许递归契约，下面概述了其中几项最值得关注的担忧：
+  在 Bitcoin-Dev 邮件列表上，围绕向 Script 提议新增 `OP_TXHASH` 或 `OP_TX` 操作码（见 Newsletter [#185][news185 optxhash] 与 [#187][news187 optx]），衍生出了若干子讨论。Jeremy Rubin [指出][rubin recurse]，这些提议（可能再结合如 [OP_CAT 操作码][OP_CAT]等其他操作码提案）或将允许创建递归[契约][topic covenants]——即此后每一笔花费这些比特币或与之合并的其他比特币的交易都必须满足的条件。有人[询问][harding recurse]大家是否担心在比特币中允许递归契约，下面概述了其中几项最值得关注的担忧：
 
   - **<!--gradual-loss-of-censorship-resistance-->***渐进式丧失抗审查性：* 贡献者 Shinobi [重申][shinobi recurse]他在 [Newsletter #157][news157 csfs] 中提出过的担忧，即递归契约会让强大的第三方得以控制某一实体当前所持任意币的后续花费。例如，政府可以（通过立法）要求其公民只接受政府之后可没收的币（由比特币共识规则强制实施）。
 

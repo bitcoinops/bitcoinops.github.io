@@ -230,7 +230,7 @@ Segwit 支出有两类：
 
 ![2018 年每区块 UTXO 集变化图](/img/posts/2018-12-utxo.png)
 
-我们调查的最后一种手续费减少技术是未确认交易输出（UTXO）集大小的每块变化。减少表明比特币合并为更大的币，这些币以后可以更高效地使用。总的来说，今年 UTXO 集大小减少了约 1200 万条目。
+我们调查的最后一种手续费减少技术是未花费交易输出（UTXO）集大小的每块变化。条目数减少表明多个交易输出被[合并][towns consolidation]为面额更大的输出，这些币以后可以更高效地使用。总的来说，今年 UTXO 集大小减少了约 1200 万条目。
 
 ![区块大小占最大允许区块大小百分比的图](/img/posts/2018-12-weight.png)
 
@@ -332,6 +332,6 @@ Segwit 支出有两类：
 [bitcoin core 0.6]: https://bitcoin.org/en/release/v0.6.0
 [techniques for reducing transaction fees]: https://en.bitcoin.it/wiki/Techniques_to_reduce_transaction_fees
 [payment batching]: https://bitcointechtalk.com/saving-up-to-80-on-bitcoin-transaction-fees-by-batching-payments-4147ab7009fb
-[towns consolidation]: /en/xapo-utxo-consolidation/
+[towns consolidation]: /zh/xapo-utxo-consolidation/
 [cve-2017-12842]: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-12842
 [cve-2018-17144]: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-17144

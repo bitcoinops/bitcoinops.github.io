@@ -23,7 +23,7 @@ lang: zh
 
   - **<!--all-other-wallets-will-need-to-update-eventually-anyway-->***其他所有钱包最终都需要更新：* 调查的其他钱包和服务当前不支持计划的 taproot 地址，因此当用户开始要求向这些 v1 地址付款时，它们无论如何都需要升级。对于已经支持向当前 segwit 地址发送付款的钱包，更新应该很容易，因为计划的算法变更很小。
 
-- **<!--thwarted-upgrade-to-uppercase-bech32-qr-codes-->****升级为大写 bech32 QR 码的尝试受阻：** BTCPay Server 最近实施了 [BIP173][] 中描述的一项优化（详见 [Newsletter #46][bech32 upper]）：为 bech32 地址创建地址部分全为大写字母的 QR 码，以生成更小、更简单的 QR 码。不幸的是，一位使用 BTCPay 的商户很快[报告][btcpay #2099]，他们的一位客户无法用这些新的 QR 码完成支付。BTCPay 的贡献者以惊人的速度确认，该客户使用的钱包软件没有正确实现 [RFC3986][] 中大小写不敏感的模式解析。虽然钱包的开发者迅速解决了问题，但 BTCPay 的贡献者回滚了 QR 码更改，并开始测试大量流行用户钱包，以确定有多少支持大写的 `bitcoin:` 模式字符串。不幸的是，从初步结果看，似乎还有其他几个流行钱包也没有实现大小写不敏感的 RFC3986 模式解析。任何对解决该问题感兴趣的人都可[协助测试][btcpay #2110]，以便通知受影响钱包的开发者。
+- **<!--thwarted-upgrade-to-uppercase-bech32-qr-codes-->****升级为大写 bech32 QR 码的尝试受阻：** BTCPay Server 最近实施了 [BIP173][] 中描述的一项优化（详见 [Newsletter #46][bech32 upper]）：为 bech32 地址生成 QR 码时，将 [URI 开头的方案名和地址][bip21 lowercase]都写成大写，以生成更小、更简单的 QR 码。不幸的是，一位使用 BTCPay 的商户很快[报告][btcpay #2099]，他们的一位客户无法用这些新的 QR 码完成支付。BTCPay 的贡献者以惊人的速度确认，该客户使用的钱包软件没有正确实现 [RFC3986][] 中大小写不敏感的模式解析。虽然钱包的开发者迅速解决了问题，但 BTCPay 的贡献者回滚了 QR 码更改，并开始测试大量流行用户钱包，以确定有多少支持大写的 `bitcoin:` 模式字符串。不幸的是，从初步结果看，似乎还有其他几个流行钱包也没有实现大小写不敏感的 RFC3986 模式解析。任何对解决该问题感兴趣的人都可[协助测试][btcpay #2110]，以便通知受影响钱包的开发者。
 
 - **<!--cryptocurrency-open-patent-alliance-copa-gains-new-members-->****加密货币开放专利联盟（COPA）新增成员：** Square Crypto 在 Twitter 上[宣布][square tweet]，一些新组织加入了该联盟，共同防止专利被滥用、进而阻碍加密货币技术的创新与采用。我们与许多人一道，感谢 COPA 的所有现有成员：ARK.io、Bithyve、Blockchain Commons、Blockstack、Blockstream、Carnes Validadas、Cloudeya Ltd.、Coinbase、Foundation Devices、Horizontal Systems、Kraken、Mercury Cash、Protocol Labs、Request Network、SatoshiLabs、Square、Transparent Systems 和 VerifyChain。
 

@@ -66,7 +66,7 @@ lang: zh
 
 *本周在 [Bitcoin Core][bitcoin core repo]、[Core Lightning][core lightning repo]、[Eclair][eclair repo]、[LDK][ldk repo]、[LND][lnd repo]、[libsecp256k1][libsecp256k1 repo]、[硬件钱包接口（HWI）][hwi repo]、[Rust Bitcoin][rust bitcoin repo]、[BTCPay Server][btcpay server repo]、[BDK][bdk repo]、[比特币改进提案（BIPs）][bips repo]及[闪电网络规范（BOLTs）][bolts repo]中的值得注意的变更。*
 
-- [Bitcoin Core #24152][] 通过引入[交易包费率][package feerate]并用它取代单笔交易的费率，在父交易尚未确认的交易包中启用了子为父付（CPFP）手续费追加。如 [Newsletter #186][news186 package] 所述，这是旨在提升 CPFP 与 [RBF][topic rbf] 手续费追加灵活性和可靠性的一系列变更的一部分。该补丁还会[先逐一验证单笔交易][validates individual transactions first]，以避免出现“父为子付费”或“兄弟交易互付费”这类与激励不兼容的策略。
+- [Bitcoin Core #24152][] 通过引入[交易包费率][package feerate]并用它取代单笔交易的费率，在父交易尚未确认的交易包中启用了子为父付（CPFP）手续费追加。如 [Newsletter #167][news186 package] 所述，这是旨在提升 CPFP 与 [RBF][topic rbf] 手续费追加灵活性和可靠性的一系列变更的一部分。该补丁还会[先逐一验证单笔交易][validates individual transactions first]，以避免出现“父为子付费”或“兄弟交易互付费”这类与激励不兼容的策略。
 
 - [Bitcoin Core #24098][] 更新了 `/rest/headers/` 与 `/rest/blockfilterheaders/` RPC，使其可使用查询参数（例如 `?count=<count>`）来替代端点参数（例如 `/<count>/`）。文档也已更新，鼓励优先使用查询参数。
 

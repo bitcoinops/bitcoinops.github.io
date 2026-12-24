@@ -190,7 +190,7 @@ Bitcoin Core 项目在五月及随后几个月合并了多个 PR，改善了[交
 ## 八月
 
 {:#signet}
-经过[一年多][bips900][bips983]的[开发][default signet discussion]（其间还有多次由反馈驱动的改动），[BIP325][] 中 [signet][topic signet] 规范的[最后一次重大修订][bips947]在八月初被合并。signet 既是一种让开发者创建公共测试网络的协议，也是那个主要公共 signet 的名字。与比特币现有的公共测试网络（testnet）不同，signet 的区块必须由受信任的一方签名。这避免了破坏行为以及其他问题——那些问题之所以出现，是因为 testnet 即便测试币没有价值，也仍然使用比特币基于经济激励的共识收敛机制（工作量证明）。可选择启用 signet 的能力最终在九月被[加入][bcc18267] Bitcoin Core。
+经过[超过][bips900][一年][bips983]的[开发][default signet discussion]（其间还有多次由反馈驱动的改动），[BIP325][] 中 [signet][topic signet] 规范的[最后一次重大修订][bips947]在八月初被合并。signet 既是一种让开发者创建公共测试网络的协议，也是那个主要公共 signet 的名字。与比特币现有的公共测试网络（testnet）不同，signet 的区块必须由受信任的一方签名。这避免了破坏行为以及其他问题——那些问题之所以出现，是因为 testnet 即便测试币没有价值，也仍然使用比特币基于经济激励的共识收敛机制（工作量证明）。可选择启用 signet 的能力最终在九月被[加入][bcc18267] Bitcoin Core。
 
 {:#anchor-outputs}
 在 Matt Corallo [首次提出][news24 cpfp carve out] [CPFP 豁免（carve-out）机制][topic cpfp carve out]将近两年后，LN 规范被[更新][news112 bolts688]，允许创建利用 carve-out 来保障安全的[锚定输出][topic anchor outputs]。锚定输出使得即使某一方试图用[交易钉住][topic transaction pinning]攻击来阻止手续费追加，多方交易仍能进行手续费追加。在对抗环境下也能追加手续费的能力，让 LN 节点可以接受链下交易，而不必担心未来费率上涨。如果之后需要广播那笔链下交易，节点可以在广播时为其选择合适的费率。这简化了 LN 协议，并改善了其安全性的多个方面。

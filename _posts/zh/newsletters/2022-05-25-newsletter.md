@@ -11,7 +11,7 @@ lang: zh
 
 ## 新闻
 
-- **<!--package-relay-proposal-->****包中继提案：** Gloria Zhao [发布][zhao package]了一份关于[包中继][topic package relay]的 BIP 草案。该特性可以显著提升 [CPFP 手续费追加（fee bumping）][topic cpfp] 的可靠性，确保子交易能够贡献手续费来帮助父交易获得确认。包括 LN 在内的若干合约协议已经依赖可靠的 CPFP 手续费追加，因此包中继将改善它们的安全性和可用性。该草案提议在比特币 P2P 协议中新增四条消息：
+- **<!--package-relay-proposal-->****包中继提案：** Gloria Zhao 在 Bitcoin-Dev 邮件列表上[发布][zhao package]了一份关于[包中继][topic package relay]的 BIP 草案。该特性可以显著提升 [CPFP 手续费追加（fee bumping）][topic cpfp] 的可靠性，确保子交易能够贡献手续费来帮助父交易获得确认。包括 LN 在内的若干合约协议已经依赖可靠的 CPFP 手续费追加，因此包中继将改善它们的安全性和可用性。该草案提议在比特币 P2P 协议中新增四条消息：
 
   - `sendpackages`：允许两个对端协商各自支持的包接受特性。
 
@@ -27,7 +27,7 @@ lang: zh
 
   虽然 [BIP 草案][bip-package-relay]仅聚焦协议本身，Zhao 的邮件提供了更多背景，简要描述了被认定为不足的替代设计，并链接到一份含更多细节的[演示文稿][zhao preso]。
 
-- **<!--miner-extractable-value-discussion-->****矿工可提取价值讨论：** 开发者 /dev/fd0 [发布][fd0 ctv9]了第九次关于 [OP_CHECKTEMPLATEVERIFY][topic op_checktemplateverify]（CTV）的 IRC 会议摘要。在该会议讨论的若干主题中，Jeremy Rubin 列举了他听到的人们对递归[契约][topic covenants]（CTV 本身并不启用递归契约）表达的几项担忧。其中之一是，递归契约会创造出远超简单交易选择算法（例如 Bitcoin Core 提供的算法）所能获得的矿工可提取价值（MEV）。
+- **<!--miner-extractable-value-discussion-->****矿工可提取价值讨论：** 开发者 /dev/fd0 在 Bitcoin-Dev 邮件列表上[发布][fd0 ctv9]了第九次关于 [OP_CHECKTEMPLATEVERIFY][topic op_checktemplateverify]（CTV）的 IRC 会议摘要。在该会议讨论的若干主题中，Jeremy Rubin 列举了他听到的人们对递归[契约][topic covenants]（CTV 本身并不启用递归契约）表达的几项担忧。其中之一是，递归契约会创造出远超简单交易选择算法（例如 Bitcoin Core 提供的算法）所能获得的矿工可提取价值（MEV）。
 
   在使用公开链上交易协议的以太坊及相关协议中，MEV 已成为一个突出问题——矿工可以抢先执行交易。例如，假设下一区块中有如下两笔未确认交易：
 

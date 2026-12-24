@@ -39,7 +39,7 @@ lang: zh
 
 - [C-Lightning #4674][] 新增 `datastore`、`deldatastore` 和 `listdatastore` 命令，供插件在 C-Lightning 数据库中存储和管理数据。同时还附上了说明各命令语义的手册页。
 
-- [LND #5410][] 允许节点直接连接那些没有运行在 [Tor][topic anonymity networks] 之后的服务，从而把只能通过 Tor 连通、以及只能通过明文网络连通的两部分网络桥接起来。
+- [LND #5410][] 允许节点直接连接无需通过 [Tor][topic anonymity networks] 即可访问的服务，从而连通仅使用 Tor 的网段与仅使用普通互联网（clearnet）的网段。
 
 - [LND #5621][] 把工作量最大区块的区块头放进 [ping 消息][lightning ping]的 `ignored` 字段。对等节点可以用这份信息额外校验：自己对区块链的视图是最新的，并且没有被[日食攻击][topic eclipse attacks]隔离在整个比特币网络之外。未来的工作可以利用这一数据源提醒用户，或自动采取恢复措施。
 

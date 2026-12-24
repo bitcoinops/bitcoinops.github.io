@@ -41,7 +41,7 @@ lang: zh
 {% assign bse = "https://bitcoin.stackexchange.com/a/" %}
 
 - **<!--why-does-bitcoin-core-support-a-transaction-index-but-not-an-address-index-->**[为什么 Bitcoin Core 支持交易索引但不支持地址索引？]({{bse}}107619)
-  Andrew Chow 解释了 Bitcoin Core 交易索引在验证交易中的历史意义（后来被 [UTXO 数据库][bitcoin core #1677] 取代），并列举了反对为 Bitcoin Core 添加地址索引功能的理由，包括维护开销、缺乏有说服力的用例，以及这类索引超出了 Bitcoin Core 项目的范围。
+  Andrew Chow 解释了 Bitcoin Core 交易索引在验证交易中的历史意义（后来被 [UTXO 数据库][bitcoin core #1677] 取代），并列举了反对为 Bitcoin Core 添加地址索引功能的理由，包括维护开销、缺乏有说服力的用例，以及对这类索引可能超出 Bitcoin Core 项目范围的担忧。
 
 - **<!--is-the-mempool-p2p-message-reliable-->**[`mempool` P2P 消息可靠吗？]({{bse}}108229)
   Claris 和 Pieter Wuille 介绍了 [`mempool`][mempool message] P2P 消息的由来。该消息最初在 [BIP35][] 中引入，用于把节点的内存池内容暴露给 SPV 对等节点；后来改为经由 [BIP37][] 的[布隆过滤器][topic transaction bloom filtering]访问，而这些过滤器如今已[默认禁用][news74 bip37 default]。可以用 `-whitelist=mempool` 和 `-whitebind=mempool` 配置选项，为个别对等节点开放对 `mempool` 请求的支持。

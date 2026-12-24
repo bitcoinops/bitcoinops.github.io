@@ -23,7 +23,7 @@ lang: zh
 
 - **<!--continued-discussion-about-bip-taproot-and-bip-tapscript-->****关于 bip-taproot 和 bip-tapscript 的持续讨论：** 本周 Bitcoin-Dev 邮件列表上的两条评论特别值得注意：
 
-  - **<!--final-stack-empty-->***最终堆栈为空：* 在传统脚本、segwit 脚本和提议的 [bip-tapscript][] 脚本中，只要脚本里恰好有一个*真*值元素，脚本就算执行成功。Russell O'Connor [提出][emptystack1]了他此前已经[提过][emptystack0]的一个观点，并请求趁这次机会要求 tapscript 只有以空堆栈结束时才算执行成功。Pieter Wuille [回复][emptystack reply]说，他在 [miniscript][] 上的工作（见 [Newsletter #32][]）表明，对 miniscript 会生成的那部分脚本而言，这一语义变化最多只能省下 0.25 vbytes。另外，虽然这一改动或许能让手写脚本的人省点事，但它有些风险：迄今为止每一份 Script 开发指南都教导说，脚本结束时堆栈上必须留下一个*真*值。Wuille 总结道：“所以总体而言，这感觉像是一件有边际成本、收益也最多只是边际的事情。”
+  - **<!--final-stack-empty-->***最终堆栈为空：* 在传统脚本、segwit 脚本和提议的 [bip-tapscript][] 脚本中，只要脚本执行结束时栈中恰好只剩一个值为*真*的元素[^legacy-cleanstack]，脚本就算执行成功。Russell O'Connor [提出][emptystack1]了他此前已经[提过][emptystack0]的一个观点，并请求趁这次机会要求 tapscript 只有以空堆栈结束时才算执行成功。Pieter Wuille [回复][emptystack reply]说，他在 [miniscript][] 上的工作（见 [Newsletter #32][]）表明，对 miniscript 会生成的那部分脚本而言，这一语义变化最多只能省下 0.25 vbytes。另外，虽然这一改动或许能让手写脚本的人省点事，但它有些风险：迄今为止每一份 Script 开发指南都教导说，脚本结束时堆栈上必须留下一个*真*值。Wuille 总结道：“所以总体而言，这感觉像是一件有边际成本、收益也最多只是边际的事情。”
 
   - **<!--move-the-oddness-byte-->***挪动奇偶位字节：* 比特币公钥最自然的表示方式是 X、Y 坐标对，比特币早期使用的[未压缩公钥][uncompressed public keys]就是这样。然而，由于有效公钥必须落在椭圆曲线上，给定任意 X 坐标，按曲线公式总能找到两个有效的 Y 坐标（一奇一偶）。在压缩密钥格式中，第一个字节里有一位用来指明 Y 坐标是奇数还是偶数，其后 32 字节编码 X 坐标。提议的 bip-taproot 沿用了这一惯例，用 33 字节编码 taproot 输出密钥。
 

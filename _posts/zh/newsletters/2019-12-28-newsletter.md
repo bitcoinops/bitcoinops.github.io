@@ -180,7 +180,7 @@ signet 在这一年中逐渐成熟，最终被[集成][cl signet]到 C-Lightning
 
 Towns 还在五月提出了两个新的签名哈希，配合 tapscript 使用，分别是 `SIGHASH_ANYPREVOUT` 和 `SIGHASH_ANYPREVOUTANYSCRIPT`。签名哈希（sighash）是对交易若干字段及相关数据所做的哈希，签名即对该哈希作出承诺。比特币中不同的 sighash 承诺交易的不同部分，使签名者可以选择让其他人对自己的交易做某些修改。这两个新提议的 sighash 与 [BIP118][] 的 [SIGHASH_NOINPUT][topic sighash_anyprevout] 类似，故意不指明自己要花费的是哪一个 UTXO，从而让签名可以花费任何其脚本能被该签名满足的 UTXO（例如使用同一公钥的 UTXO）。
 
-noinput 式 sighash 的主要建议用途，是启用此前提出的 [eltoo][topic eltoo] LN 更新层。Eltoo 可以简化通道构建与管理的多个方面；对于简化[涉及两个以上参与者的通道][topic channel factories]尤其理想，因为这类通道能显著降低链上通道成本。
+noinput 式 sighash 的主要建议用途，是启用此前提出的 [eltoo][topic eltoo] LN 更新层。Eltoo 可以简化通道构建与管理的多个方面；对于简化[参与者超过两人的通道][topic channel factories]尤其理想，因为这类通道能显著降低链上通道成本。
 
 </div>
 

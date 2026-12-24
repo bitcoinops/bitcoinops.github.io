@@ -31,7 +31,7 @@ version: 1
 
 - **<!--coin-selection-rpc-unlikely-->****选币 RPC 恐怕不会推出：** 在 Bitcoin Core 的[每周会议][bcc meeting 7/19]上，Andrew Chow 提出可以新增一个 RPC：用户传入自己想创建的交易的相关信息（包括可用输入列表），由该 RPC 返回 Bitcoin Core 钱包的选币算法会选中哪些输入。
 
-    与会者大多反对提供这一功能，认为做成库更合适，并指出 Bitcoin Core 近期持续进行的选币代码封装工作，会让日后开发第三方库更容易。其中一个具体的反对理由是，这可能会拖慢 Bitcoin Core 钱包直接用户的开发节奏；正如 Gregory Maxwell 所说，“为选币维持稳定接口的压力会对项目有害。…… 我不想听到有人说‘我们不能实现隐私特性 X，因为它会破坏选币的接口’。”
+    与会者大多反对提供这一功能，认为做成库更合适，并指出 Bitcoin Core 近期持续进行的选币代码封装工作，会让日后开发第三方库更容易。其中一个具体的反对理由是，这可能会拖慢面向 Bitcoin Core 钱包用户的功能开发进度；正如 Gregory Maxwell 所说，“为选币维持稳定接口的压力会对项目有害。…… 我不想听到有人说‘我们不能实现隐私特性 X，因为它会破坏选币的接口’。”
 
 - **<!--first-use-of-output-script-descriptors-->****首次使用输出脚本描述符：** Pieter Wuille 已向 Bitcoin Core 提交 PR [#13697][Bitcoin Core #13697]，实现了他的[输出脚本描述符][output script
   descriptors]（Output Script Descriptors）语言，用于描述钱包应当监控哪些输出脚本（scriptPubKeys）。这个 PR 目前只用于最近新增的 [`scantxoutset`][Bitcoin Core #12196] RPC，但 Wuille 的最终目标是在 API 的其他地方也用上这门新语言，并“彻底消除导入脚本和密钥的必要，让钱包就只是这些描述符再加上相关元数据的列表”。

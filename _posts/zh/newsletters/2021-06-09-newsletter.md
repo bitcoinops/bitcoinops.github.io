@@ -86,7 +86,7 @@ lang: zh
   添加了一个测试，用于检查 Bitcoin Core 派生 [BIP32][] 私钥的过程。Bitcoin Core 一直都能正确派生这些密钥，但最近[发现][btcd issue]，其他一些钱包因为未对长度不足 32 字节的扩展私钥（xpriv）做填充，导致每 128 个密钥中略多于 1 个被错误派生。这不会直接造成资金损失或安全性下降，但会给两类用户带来麻烦：在一个钱包中创建 HD 钱包种子、再导入另一个钱包的用户，以及创建多重签名钱包的用户。本 PR 中实现的测试向量也[添加][bips #1030]到了 BIP32 中，以帮助未来的钱包作者避开这一问题。
 
 - [C-Lightning #4532][]
-  添加了实验性支持，可以[升级某个通道][bolts #868]——也就是重建最新的承诺交易（commitment transaction），使其能纳入新功能或结构变动，例如改用 [taproot][topic taproot]。该协议先请求进入[静止期][bolts #869]，也就是约定在静止期结束前双方都不再发送任何新的状态更新。在这段时间里，节点协商并实施它们想要的改动。最后，通道恢复到完整运行状态。C-Lightning 目前放在连接重建期间执行这一过程，此时通道已经处于被迫停摆的状态。各种通道升级提案曾在 [Newsletter #108][news108 channel upgrades] 中讨论过，而这个 PR 的作者想要这一特性，部分原因是为了推进 [Newsletter #109][news109 simplified htlc] 中所述的“简化 HTLC 协商”。这个 PR 允许把旧通道升级到支持 `option_static_remotekey`，C-Lightning 早在 2019 年就加入了对它的支持，参见 [Newsletter #64][news64 static remotekey]。
+  添加了实验性支持，可以[升级某个通道][bolts #868]——也就是重建最新的承诺交易（commitment transaction），使其能纳入新功能或结构变动，例如改用 [taproot][topic taproot]。该协议先请求进入[静止期][bolts #869]，也就是约定在静止期结束前双方都不再发送任何新的状态更新。在这段时间里，节点协商并实施它们想要的改动。最后，通道恢复到完整运行状态。C-Lightning 目前放在连接重建期间执行这一过程，此时通道已经处于被迫停摆的状态。各种通道升级提案曾在 [Newsletter #108][news108 channel upgrades] 中讨论过，而这个 PR 的作者想要这一特性，部分原因是为了推进 [Newsletter #120][news109 simplified htlc] 中所述的“简化 HTLC 协商”。这个 PR 允许把旧通道升级到支持 `option_static_remotekey`，C-Lightning 早在 2019 年就加入了对它的支持，参见 [Newsletter #64][news64 static remotekey]。
 
 - [LND #5336][]
   用户现在可以通过指定新的 payment secret，以非交互的方式重复使用 [AMP][topic multipath payments] 发票。为便于上述重复使用机制，LND 创建的 AMP 发票默认过期时间也提高到了 30 天。

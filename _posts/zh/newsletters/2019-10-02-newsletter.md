@@ -22,7 +22,7 @@ lang: zh
 
 - **<!--full-disclosure-of-fixed-vulnerabilities-affecting-multiple-ln-implementations-->****影响多个 LN 实现的已修复漏洞全面披露：**几周前，C-Lightning、Eclair 和 LND 的开发者分别宣布，他们在各自的实现中此前发现了一个未公开的问题，并已在最近的版本中修复。当时他们强烈建议用户升级（Optech [转达][optech ln warning]了这一信息），并承诺日后全面披露。现在这项工作已经完成：漏洞发现者、C-Lightning 开发者 Rusty Russell 发出一封[邮件][russell disclosure]，LND 开发者 Olaoluwa Osuntokun 与 Conner Fromknecht 则发表了一篇[博客文章][lnd stay safe]。
 
-  简而言之，问题似乎是这些实现没有检查通道开启交易是否付给了正确的脚本、正确的金额，还是两者都正确。因此，这些实现会在通道内接受付款，事后却无法让这笔付款在链上得到确认，从而可能被欺诈。截至本文写作时，Optech 尚未听说任何报告表明该问题在上个月的警告之前被利用过。既然问题已经披露，已有一份 [PR][BOLTS #676] 提出更新规范，说明需要做这项检查。
+  简而言之，问题似乎是这些实现未核实通道开启交易的收款脚本或支付金额是否正确，或两项都未核实。因此，这些实现会在通道内接受付款，事后却无法让这笔付款在链上得到确认，从而可能被欺诈。截至本文写作时，Optech 尚未听说任何报告表明该问题在上个月的警告之前被利用过。既然问题已经披露，已有一份 [PR][BOLTS #676] 提出更新规范，说明需要做这项检查。
 
 - **<!--optech-taproot-and-schnorr-workshop-->****Optech taproot 与 schnorr 工作坊：**上周，Optech 在旧金山和纽约分别举办工作坊，向开发者讲解 schnorr 签名方案以及拟议中 [taproot][bip-taproot] 软分叉的其他内容。我们感谢 Bryan Bishop 为纽约工作坊整理了出色的[文字记录][workshop transcript]。我们正在准备视频和其他教学材料，不久后将通过一篇博客文章发布。
 
