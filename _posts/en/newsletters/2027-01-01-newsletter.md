@@ -38,6 +38,33 @@ describing notable changes to popular Bitcoin infrastructure software.
   taproot keypath spends only and includes test vectors and a Python reference
   implementation.
 
+- **Ecash with a unilateral exit to Bitcoin:** m0wer [posted][licash del] to
+  Delving Bitcoin a [paper][licash paper] and [code][licash repo] for Licash,
+  an [ecash][topic ecash] design developed with Adam Gibson. An ecash issuer,
+  called a mint, gives users tokens known as notes in exchange for bitcoin.
+  Users can pay each other privately with notes but normally have to trust the
+  mint to turn them back into bitcoin. Licash aims to let users withdraw their
+  bitcoin even if the mint refuses to cooperate.
+
+  To get that protection, a user locks bitcoin together with the mint in an
+  onchain contract. The contract sets an upper limit on what the user can withdraw
+  without the mint's cooperation, and the user still trusts the mint for any
+  balance above that. It allows one such withdrawal, which must finish before
+  the contract expires.
+
+  To withdraw this way, the user publishes a claim onchain that identifies the
+  notes and the amount requested. The contract pays that amount unless the mint
+  responds in time with a lower one, for example because some notes were
+  already spent. The user can accept the lower amount or dispute it. In a
+  dispute, the mint must prove onchain that it does not owe more, or the
+  contract pays the full claim plus a deposit from the mint. The user's wallet
+  has to be online for each deadline.
+
+  Licash builds on Gibson's Lichen (see [Newsletter #428][news428 lichen]) and
+  checks the mint's proof using [BABE][babe del], without a soft fork. The
+  software runs on the Mutinynet [signet][topic signet], and m0wer asked for
+  feedback.
+
 FIXME:bitschmidty
 
 ## Changing consensus
@@ -75,3 +102,8 @@ FIXME:Gustavojfe
 [jp frost delving]: https://delvingbitcoin.org/t/bip-draft-psbt-fields-for-bip-445-frost-signing/3720
 [jp frost bip]: https://github.com/jeanpablojp/bips/blob/frost-psbt/bip-frost-psbt.mediawiki
 [news435 frost]: /en/newsletters/2026/12/11/#bips-2070
+[licash del]: https://delvingbitcoin.org/t/licash-ecash-with-a-unilateral-exit-to-bitcoin/3742
+[licash paper]: https://github.com/lichenbtc-org/licash/blob/5c81a14307ae131188163e97e212a219792b5b9e/paper/licash.pdf
+[licash repo]: https://github.com/lichenbtc-org/licash
+[babe del]: https://delvingbitcoin.org/t/variable-payout-amounts-for-babe-as-applied-to-lichen/2963
+[news428 lichen]: /en/newsletters/2026/10/23/#trust-minimized-exits-from-a-single-issuer-layer-2
