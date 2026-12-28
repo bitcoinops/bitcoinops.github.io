@@ -65,6 +65,39 @@ describing notable changes to popular Bitcoin infrastructure software.
   software runs on the Mutinynet [signet][topic signet], and m0wer asked for
   feedback.
 
+- **Quantum-resistant spending without a soft fork:** Benedikt Bünz
+  [posted][pqsb del] to Delving Bitcoin a [paper][pqsb paper] and [code][pqsb
+  repo] for _Practical Quantum Safe Bitcoin_ (PQSB), developed with Ben Fisch
+  and the pseudonymous researcher gets. Hash-based signatures (see [Newsletter
+  #386][news386 hash sigs]) are believed to stay secure if elliptic curve
+  cryptography is broken, such as by a [quantum computer][topic quantum
+  resistance]. However, a script cannot see the transaction it authorizes, so a
+  thief could copy the secrets revealed in a pending spend into a different
+  transaction.
+
+  Earlier work such as Binohash (see [Newsletter #396][news396 binohash])
+  showed how to tie such secrets to a specific transaction using Bitcoin's
+  signature-checking opcode, `OP_CHECKSIG`, whose result depends on the
+  transaction's contents. A PQSB script contains hashes of many secret numbers.
+  To spend, the owner's software tries many versions of the transaction,
+  changing details such as its locktime and sequence number but not who gets
+  paid. This process, called _grinding_, stops when values calculated from one
+  version land close to a few of the secret numbers, and only those few are
+  published. By the authors' analysis, a thief who sees them would need to try
+  far more versions to make them fit a different transaction.
+
+  The authors estimate that grinding takes about 24 seconds on a laptop
+  (compared to hours or more of GPU time for earlier schemes) using a version
+  of PQSB that puts a script of nearly 10,000 bytes directly in an output.
+  Nodes do not relay such nonstandard outputs by default, so its transactions
+  must be sent directly to a miner. A second version uses a standard P2WSH
+  output and relays normally, but is easier to forge while a spend is
+  unconfirmed.
+
+  Each address should receive only one payment, since every spend reveals some
+  of its secrets. Spends also take up more than 1,000 vbytes. Bünz
+  [described][pqsb stopgap] PQSB as "a stop gap not a long term solution".
+
 FIXME:bitschmidty
 
 ## Changing consensus
@@ -107,3 +140,9 @@ FIXME:Gustavojfe
 [licash repo]: https://github.com/lichenbtc-org/licash
 [babe del]: https://delvingbitcoin.org/t/variable-payout-amounts-for-babe-as-applied-to-lichen/2963
 [news428 lichen]: /en/newsletters/2026/10/23/#trust-minimized-exits-from-a-single-issuer-layer-2
+[pqsb del]: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228
+[pqsb paper]: https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf
+[pqsb repo]: https://github.com/EspressoSystems/PQSB
+[pqsb stopgap]: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/3
+[news386 hash sigs]: /en/newsletters/2026/01/02/#hash-based-signatures-for-bitcoin-s-post-quantum-future
+[news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
