@@ -98,6 +98,20 @@ describing notable changes to popular Bitcoin infrastructure software.
   of its secrets. Spends also take up more than 1,000 vbytes. Bünz
   [described][pqsb stopgap] PQSB as "a stop gap not a long term solution".
 
+- **Draft BIP for witness transaction inclusion proofs:** Jean Pablo
+  [posted][witproof ml] to the Bitcoin-Dev mailing list a [draft BIP][witproof
+  bip] for proving that a transaction, including its witness, is in a block.
+  Ordinary merkle proofs check only the txid, which excludes [segwit][topic
+  segwit] witness data such as signatures. A server could therefore give a
+  light client an altered witness and the proof would still pass. The draft
+  instead proves the witness transaction identifier (wtxid), which changes if
+  the witness does. An Electrum developer requested such proofs for the
+  wallet's LN support, and several projects have designed their own formats.
+
+  Jean Pablo later [proposed][witproof del] keeping only one of the draft's two
+  formats. In tests on mainnet blocks, it was about the same size as the other
+  for one transaction and typically 30% smaller for ten.
+
 FIXME:bitschmidty
 
 ## Changing consensus
@@ -146,3 +160,6 @@ FIXME:Gustavojfe
 [pqsb stopgap]: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/3
 [news386 hash sigs]: /en/newsletters/2026/01/02/#hash-based-signatures-for-bitcoin-s-post-quantum-future
 [news396 binohash]: /en/newsletters/2026/03/13/#collision-resistant-hash-function-for-bitcoin-script
+[witproof ml]: https://groups.google.com/g/bitcoindev/c/TRghxgpNc94
+[witproof bip]: https://github.com/jeanpablojp/bips/blob/witness-inclusion-proofs/bip-witness-inclusion-proofs.md
+[witproof del]: https://delvingbitcoin.org/t/witness-transaction-inclusion-proofs-keeping-one-format/3886
