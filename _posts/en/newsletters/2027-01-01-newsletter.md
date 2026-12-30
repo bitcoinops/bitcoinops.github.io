@@ -119,7 +119,347 @@ FIXME:bitschmidty
 _A monthly section summarizing proposals and discussion about changing
 Bitcoin's consensus rules._
 
-FIXME:bitschmidty
+_Note: authors and reviewers of this section may have worked on some of the
+proposals it describes._
+
+- **Finding consensus on a cryptography upgrade:** Several proposals would
+  prepare Bitcoin for a possible break of secp256k1 (see *Urgency of moving off
+  secp256k1* below) by adding a new segwit
+  version 2 output type and new signature schemes. Two of
+  them, Waystone and Hashstone, both use pay-to-merkle-root (P2MR) outputs, add
+  signatures from P-521 (a larger elliptic curve) and SHRINCS (a hash-based
+  scheme), and allow secp256k1-only keys. However, they define
+  leaf version `0xc2` with different rules for how keys are typed and combined
+  and how large stack elements are limited.
+
+  - **Waystone draft BIPs:** The developers behind Waystone [posted][waystone
+    updates] first drafts of BIPs for [Waystone][waystone draft],
+    [Wayscript][wayscript draft], and [schnorr signatures on secp521r1][p521
+    draft] (P-521). Because of disagreement over whether to avoid secp256k1
+    entirely, the proposal now allows keys that use secp256k1 alone, which its
+    earlier version left out. It still strongly recommends that every spending path
+    require a P-521 or SHRINCS signature. The Waystone draft proposes to replace
+    [BIP360][], keeping its P2MR output construction. Wayscript defines rules
+    for leaf version `0xc2`, used only in the new output type, and includes
+    signature validation for [BIP363][bip363] SHRINCS and the P-521 draft
+    described below. As these are early drafts, the P-521 specification
+    may change in incompatible ways, and test vectors, reference
+    implementations, and deployment details for Waystone and Wayscript are still
+    to follow.
+
+    - *P2MR output:* Waystone uses [segwit][topic segwit] version 2 outputs
+      that commit to the merkle root of a script tree, with no
+      [keypath][topic taproot], so someone who breaks secp256k1 cannot bypass
+      the scripts. [Tapscript][topic tapscript] (leaf version `0xc0`) is not
+      included because Wayscript's functionality is a superset of it. Existing
+      tapscripts cannot safely be reused unchanged: a `0xc0` leaf can be spent
+      without running its script, and Wayscript keys need the key type byte
+      described below.
+
+    - *Key types:* In Wayscript, each public key starts with a key type byte that says
+      which of secp256k1, P-521, and SHRINCS it uses, alone or in any
+      combination, similar to that proposed in [CHECKSIGMUX][checksigmux].
+      Undefined values are left for future soft forks to add signing schemes.
+
+    - *Hybrid keys:* A hybrid key combines two or three component keys,
+      requires a valid signature for each, and still counts as one key in
+      threshold scripts. Hybrid keys are intended for a single signer.
+
+    - *Large stack elements:* Initial stack elements can be up to 6,000 bytes to
+      fit SHRINCS and hybrid signatures, but only `OP_SIZE` and signature checks
+      can read elements over 520 bytes.
+
+    - *Earlier proposal:* About two weeks before the draft BIPs, Pieter Wuille
+      [posted][waystone post] the original Waystone proposal, a revised version
+      of the design summarized in [Newsletter #435][news435 design], for the
+      group behind that design. It dropped that design's mandatory
+      tripwire, which would have disabled elliptic-curve-only spending paths
+      once anyone signed for a nothing-up-my-sleeve (NUMS) public key (one whose
+      private key nobody is known to have), after pushback, with
+      the group [noting][waystone tripwire] that a migration needs consensus and
+      adoption. It also
+      provided no key type that used secp256k1 alone. Antoine Poinsot, one of
+      the authors, [wrote][poinsot sham] that allowing one risked a "sham
+      migration", where users move to the new output type but keep a
+      secp256k1-only path because it is easiest. Anthony Towns
+      [suggested][towns wallets] pursuing the same goal through wallet
+      standards, such as [descriptors][topic descriptors] for hybrid signature
+      checks but not secp256k1 alone. Poinsot also [wrote][poinsot p521] that
+      the strongest criticism of the proposal was that most of the economy would
+      likely choose standalone P-521 keys, making P-521 a systemic risk as
+      secp256k1 is today.
+
+  - **Hashstone draft BIP:** James O'Beirne and others had earlier proposed
+    [Hashcover][hashcover del] to add P2MR and SHRINCS, and, two days after the
+    original Waystone proposal, [posted][hashstone del] Hashstone, adding P-521
+    after requests for a larger elliptic curve. O'Beirne
+    [described][hashstone philosophy] Hashstone as the minimal change responsive
+    to a possible failure of secp256k1, arguing that weakened secp256k1 could
+    still be useful, that P2MR was useful on its own, and that using SHRINCS or
+    a larger curve should not force unrelated rules on the user.
+
+    Brandon Black, Eric Voskuil, and O'Beirne then posted a [draft][bip c2]
+    which unified Hashstone with libbitcoin's Post-AI Newly Integrated Crypto
+    ([PANIC][panic news]) by adding a new leaf version (`0xc2`) available in
+    both P2TR and P2MR. In that draft, secp256k1, P-521, and
+    SHRINCS signatures share a single set of signature checking opcodes, leaf
+    `0xc0` remains available unmodified in P2MR, key length determines key type,
+    and a script can require any combination of keys without explicit hybrid key
+    types, which O'Beirne [called][hashstone hybrid] "needlessly complicated and
+    constrained" in the original Waystone proposal. The draft comes with test
+    vectors and a Bitcoin Core implementation.
+
+    Much of the discussion comparing the two came before Waystone allowed
+    secp256k1-only keys. 7d5x9 [framed][fog waystone] the split between the
+    proposals, writing that if a sudden large loss of secp256k1 security is
+    plausible enough to plan for, omitting a secp256k1-only path is logical;
+    Hashstone's premise, as 7d5x9 [described][fog hashstone] it, was that no
+    weakness is known, so new signature schemes should be added while the scheme
+    already trusted in Bitcoin stays available even in new outputs. Tim Ruffing,
+    an author of the P-521 draft, [replied][fog reply] in favor of Waystone, writing that relying on small
+    amounts being uneconomical to attack pushes complexity onto users instead of
+    letting cryptography handle it.
+
+    - *Standalone secp256k1 and spend-time choice:* O'Beirne
+      [wrote][hashstone k1] that keeping standalone secp256k1 in the new output
+      type let existing layer-two protocols and wallets move to it while adding
+      fallback leaves. O'Beirne's economical mode was a secp256k1-only leaf plus
+      another leaf using P-521, SHRINCS, or both. As long as the address is not
+      reused and its public keys are not otherwise revealed, ordinary spends can
+      use a compact secp256k1 signature, with the other leaf available if
+      secp256k1 breaks. The Waystone draft now allows this too, but recommends
+      against it. Greg Maxwell [wrote][gm risk] that a
+      risk a user understands and chooses is not a systemic one, and that
+      restricting the protocol is the wrong way to solve an education problem. Maxwell also [wrote][gm spend] that wallets not dependent on sharing
+      an extended public key could hold several schemes and choose one when
+      spending based on the risk and feerate at the time. Matt Corallo,
+      an author of the Waystone drafts, [argued][mc keys] that users could upgrade and be told they were safe
+      without the precautions needed to keep their public keys private.
+
+    - *Wallet defaults:* Hugo Nguyen, founder of Nunchuk,
+      [described][hugo hs] an early mockup with three safety levels. The
+      recommended default required secp256k1 and P-521 on everyday spends, about
+      30% more costly than a secp256k1-only everyday spend, with a SHRINCS
+      fallback. A lower-fee level used only secp256k1 for everyday spends, also
+      with a SHRINCS fallback, and a higher-fee level put all three signatures on every spend, at about ten
+      times the cost. The first two depended on avoiding address reuse and on
+      keeping the wallet configuration private. Nguyen noted that P-521 is still
+      an elliptic curve, so a classical break of elliptic curves, or a practical
+      quantum computer, breaks both secp256k1 and P-521.
+
+    - *Hidden public keys:* Jordi [listed][jordi del] the ways wallet public
+      keys that are hashed onchain still become known: watch-only extended keys,
+      hardware signing device coordinators, custody and accounting exports,
+      [coinjoin][topic coinjoin], Lightning, and swaps. Protocols that aggregate
+      keys, agree on shared keys, or verify signatures in advance need a
+      redesign to keep public keys secret. Shinobi [wrote][shinobi del] that
+      wallets need a way to learn balances without public keys in either
+      proposal, and posted an LLM-generated draft, based on an earlier version
+      of Hashstone, for watch-only address export
+      and address-indexed [PSBT][topic psbt] signing. The Waystone draft points
+      to similar exposure of public keys when it strongly recommends against
+      relying on public key hiding as a primary security mechanism.
+
+    - *Stack element limits:* The [Hashstone draft][bip c2 assume] lets most
+      opcodes use stack elements of up to 6,000 bytes, and relies on
+      implementations to keep that cheap. On hardware without SHA256
+      acceleration, a block could take about 22 seconds to validate without
+      those optimizations, compared with [0.31 seconds][bip c2 ref] with them. Towns
+      [preferred][towns stack] limiting which opcodes can use large elements, as
+      Wayscript does. Voskuil [replied][ev gh] that reviewing an implementation
+      to prevent the slowdown is easier than maintaining consensus rules across
+      many opcodes.
+
+  - **Opt-in tripwires:** Instead of a mandatory tripwire, several proposals
+    would let users choose one. In [Hashcover and beyond][bb beyond], Brandon
+    Black proposed three separate soft forks; the third added a tripwire that
+    individual keys could opt in to. Spending a NUMS leaf for a key type tripped
+    that type, after which opted-in keys of that type
+    would never verify. Miguel Medeiros [posted][freestone del] Freestone,
+    which adds an optional tripwire to Hashstone, and shafemtol's
+    [Stonehedge][stonehedge del] added standalone secp256k1 to the original
+    Waystone proposal with a tripwire that could be overridden at spend time.
+
+    Jeremy Rubin [proposed][utxo del] `OP_UTXOEXISTS`, which would let a script
+    check that a particular output is still unspent. Using it, someone could
+    create an output, called a _canary_, that can only be spent by breaking a
+    particular signature scheme. Users who opted in would add a check for the
+    canary to their corresponding spending path, which would stop working once
+    the canary was spent. Towns's [SCRAM][scram del] works similarly but lists
+    the outputs in the transaction itself, making dependencies visible without
+    executing scripts. With either approach, a valid transaction [could later
+    become invalid][utxo reply], though Rubin [argued][utxo rubin] that, if the
+    dependencies are made explicit, this would be no worse than a reorg.
+
+  - **RegScript language:** Jeremy Rubin [posted][reg del] an alpha of
+    RegScript, a register-based language with a fixed working memory, as a new P2MR leaf version, and posted
+    the same design to the [mailing list][reg ml]. Rubin referred to [Great Script Restoration][news434 gsr]
+    and [Simplicity][topic simplicity] as inspirations, and
+    is seeking feedback and review.
+
+  - **Golditree soft fork:** Maxim Orlovsky [posted][gold del] a set
+    of draft BIPs, called [Golditree][gold site], for an alternative segwit
+    version 2 output type. Like P2MR, its outputs commit only to a script tree.
+    Instead of P-521, it adds schnorr signatures on Decaf448, which is built on
+    a different large elliptic curve. Hash-based signatures are left
+    to a later soft fork, on the assumption that quantum computers able to break
+    elliptic curves will not arrive in the near term.
+
+- **P-521 signatures:** Olaoluwa Osuntokun [posted][p521 del] to Delving
+  Bitcoin an experimental library, libp521, for schnorr signatures,
+  [BIP32][topic bip32]-style derivation, and [MuSig2][topic musig] on the NIST
+  curve secp521r1 (P-521).
+  Tim Ruffing, Pieter Wuille, and Osuntokun have now
+  posted a [draft BIP][p521 draft] for P-521 schnorr signatures alongside the Waystone
+  drafts. It specifies 66-byte public keys and 131-byte signatures, rather than
+  the 132-byte format used by libp521 and the Hashstone draft. Unlike
+  [BIP340][], it does not use [x-only][topic x-only public keys] encodings:
+  public keys and the nonce point include a parity bit to
+  identify the full point.
+
+  The signing challenge is the 256-bit output of SHA256, much shorter than the
+  521-bit scalars. One of the two scalar multiplications in verification
+  can therefore use a 256-bit number, and the scheme specifies batch verification, both of which
+  improve performance. The BIP targets 128 bits
+  of classical security like BIP340; the larger curve provides a margin
+  against advances in elliptic-curve cryptanalysis rather than a higher
+  security level. It includes test vectors, a Python reference implementation,
+  and formal specifications that
+  have not been manually reviewed.
+
+  Osuntokun's post noted that because [BIP32][]'s 64-byte HMAC output is too small to hold a 66-byte scalar, BIP32-style derivation has
+  to change. The draft says
+  multiparty protocols such as MuSig2 and FROST can be adapted, but notes that
+  their security proofs may assume a challenge hash that maps to the entire
+  scalar group and need to be revisited; no concrete attack exploiting the
+  difference is known.
+
+  On the Bitcoin-Dev mailing list Osuntokun [argued][p521 ml] for moving to a larger
+  elliptic curve alongside a [post-quantum][topic quantum resistance] signature, so MuSig2, [threshold
+  signing][topic threshold signature], and [adaptor signatures][topic adaptor signatures] could continue to be used.
+
+  In Wayscript, a P-521 check costs 131 units of the per-input signature operation budget
+  (compared with 50 for secp256k1), matching its signature size in bytes.
+  Without batch verification, signature checking in a block full of P-521 checks
+  takes longer than in today's worst case. The Wayscript draft accepts the increase so
+  that each P-521 signature pays for its own check, and notes that batch
+  verification can bring worst-case signature checking back to today's level without a
+  consensus change.
+
+- **SHRINCS signatures and wallets:** Discussion of SHRINCS, the hash-based
+  scheme in [BIP363][bip363] (see [Newsletter #421][news421 shrincs] and the
+  security analysis in [Newsletter #434][news434 shrincs]), continued on the
+  size of its signatures and on whether a stateful path belongs in consensus.
+  A stateful signature can be as small as 548 bytes when the signer can
+  reliably store and update a counter. Stateless signatures under the same
+  public key are 5,777 bytes and need no counter. The stateful path can allow forgeries when any
+  one-time key signs two different messages.
+
+  Dustin Ray, of Anchorage, [argued][stateful ml] that relying on a counter is
+  a poor fit for Bitcoin signers. Signers routinely copy and restore state:
+  a second machine, a cloud restore, a cloned virtual machine, the
+  same seed on two devices, or a crash between signing and saving the counter.
+  The stateless fallback
+  only solves this when the wallet knows its state is missing or wrong. A cloned wallet
+  has state, but it could be the wrong state. Because the stateful signature
+  is cheaper, Ray expects wallets to use it, including software that should
+  not. Ray would rather see the effort go into smaller stateless signatures, but later [wrote][ray stateful] that LN nodes that already treat a rollback as fatal are the right users for stateful signing.
+  In an earlier discussion, Pieter Wuille [wrote][wuille backup] that stateful
+  signing is unsuitable for the vast majority of wallets, described the design
+  in [Newsletter #435][news435 design] as a "migration to secp521r1, with
+  SHRINCS backups", and did not oppose dropping the stateful path but also
+  considered keeping it defensible.
+
+  Jonas Nick [replied][nick stateful] to Ray that the stateful path may make
+  [threshold signing][topic threshold signature] much more practical. A [prototype][shrincs mpc] by Paul Gerhart produced a stateless
+  signature jointly among four parties in 152 seconds, assuming at least three
+  are honest. Nick has not seen a practical stateless protocol with
+  security against a dishonest majority for both key generation and signing.
+
+  arbedout [described][crabs del] CRABS, a design that lets chosen groups of
+  signers produce an ordinary SHRINCS signature under one public key, with no
+  change to verification. It builds on an earlier scheme that needs a trusted
+  dealer to hand out key material, and replaces the dealer with multiparty
+  computation during key setup, so that routine stateful signing stays
+  relatively cheap. The current work assumes an honest majority during that
+  setup, and the post does not consider stateless recovery solved.
+  A [related][prawns reply] threshold signing scheme for hash-based signatures,
+  [PRAWNS][prawns paper], lets any authorized quorum
+  sign using the same set of one-time keys instead of preparing separate keys
+  for each group, but requires any two quorums to share at least one honest
+  signer to prevent key reuse.
+
+  Faycal [described][faycal del] rearranging the internal structure of SHRINCS's
+  stateless signatures to make them about 11% smaller (5,131 bytes instead of
+  5,777), while also slightly reducing the work needed to generate keys, sign,
+  and verify. A full security analysis of the change has not been completed.
+
+  A SHRINCS key restored from backup can [only make][fruits del] the larger
+  5,777-byte stateless signatures, since its signature counter must not be backed
+  up.
+  Sjors Provoost [posted][sjors sub] a draft for recovery subaccounts, so one
+  seed can keep a stateful path after a restore. A restored device signs
+  statefully only in a new subaccount of its own, and signs statelessly
+  everywhere else.
+
+- **`mr()` descriptors for pay-to-merkle-root:** Jean Pablo [posted][mr ml]
+  a [draft BIP][mr bip] for an `mr()` [output script descriptor][topic
+  descriptors] for [BIP360][] P2MR. It takes a [BIP386][]
+  script tree and no internal key, and the merkle root is the witness program.
+  A tree can be a single leaf, because BIP360 no longer makes
+  a depth-zero tree anyone-can-spend.
+  BIP386 has no syntax for leaf
+  versions other than the default (`0xc0`), so describing the `0xc2` leaves in
+  the Waystone or Hashstone drafts will need an extension. José Airosa
+  [replied][airosa mr] with a draft in which the types of keys in a leaf
+  determine its version, so a leaf containing a SHRINCS key uses a different
+  version than one with only secp256k1 keys.
+
+  Jean Pablo also [posted][p2mr psbt del] a separate [draft BIP][p2mr psbt bip] that adds
+  [PSBT][topic psbt] fields for P2MR leaf scripts and signatures, after finding
+  that several existing parsers reject some P2MR inputs carried in the taproot
+  fields. The draft covers only 32-byte x-only keys.
+
+- **Urgency of moving off secp256k1:** Tim Ruffing [posted][ruffing urgent] to
+  Delving Bitcoin an argument for quickly moving Bitcoin off secp256k1, after
+  two AI labs claimed to have found weaknesses in widely used cryptography but
+  published no details (see [Newsletter #435][news435 design]). Ruffing
+  considers it plausible that there is a severe attack that does not need a
+  quantum computer, that it could improve, and that it might require a large
+  computation only once, after which breaking each key would be cheap. If breaking a
+  key is also fast, hiding a public key behind a hash might not help, because an
+  attacker could derive the private key before a spend confirms. Ruffing also
+  wrote that the first public evidence of such an attack might be its use
+  against real keys.
+  Pieter Wuille [agreed][wuille urgent], highlighting that any attack faster
+  than the best generic ones would mean that elliptic curves have exploitable
+  structure, so better attacks would likely follow. Sjors Provoost was [not
+  convinced][provoost urgent] that the public statements call for moving
+  quickly.
+
+- **Cross-input delegation, script compression, and `SIGHASH_NOFEE`:** Jeremy Rubin made several
+  additional proposals intended to improve block
+  space and fee management with larger signing schemes.
+
+  - *Input delegation:* Rubin [proposed][cisa ml] in a [draft BIP][cisa bip]
+    letting one P2MR input authorize others in the same transaction, so that a
+    large post-quantum signature does not have to be repeated for each input.
+    Rubin later [named][rubin cigar] the technique Cross Input Grouped
+    Authentication Reuse (CIGAR). Unrelated inputs, such as those in a
+    coinjoin, cannot share a signature. Abubakar Sadiq Ismail
+    [replied][ismail cisa] that, in its simplest form, spending this way can let others link a
+    wallet's outputs, including ones not yet spent, and Rubin outlined a
+    speculative version that would use zero-knowledge proofs to hide which
+    input authorizes another.
+
+  - *Compression:* Rubin [proposed][compress ml] optional LZ4 compression of
+    tapleaf scripts in a P2MR witness, proposing it now because it is more
+    efficient as part of an output-type change than as a later leaf version.
+
+  - *NOFEE:* Rubin also [proposed][nofee del] having signatures commit explicitly to the transaction fee by default, with a `SIGHASH_NOFEE`
+    signature hash (sighash) flag to keep today's behavior. Rubin argued that this makes both anyone-can-pay
+    signatures and wallet fee handling safer and works with
+    [ephemeral anchors][topic ephemeral anchors].
 
 ## Releases and release candidates
 
@@ -163,3 +503,77 @@ FIXME:Gustavojfe
 [witproof ml]: https://groups.google.com/g/bitcoindev/c/TRghxgpNc94
 [witproof bip]: https://github.com/jeanpablojp/bips/blob/witness-inclusion-proofs/bip-witness-inclusion-proofs.md
 [witproof del]: https://delvingbitcoin.org/t/witness-transaction-inclusion-proofs-keeping-one-format/3886
+
+[p521 del]: https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723
+[p521 ml]: https://groups.google.com/g/bitcoindev/c/jDDOx4V9ABo/m/5tt6zdJGCQAJ
+[bip c2]: https://github.com/bitcoin-hashstone/bips/blob/hashstone/bip-tapscript-c2.md
+[bip c2 assume]: https://github.com/bitcoin-hashstone/bips/blob/hashstone/bip-tapscript-c2.md#implementation-assumption
+[bip c2 ref]: https://github.com/bitcoin-hashstone/bips/blob/hashstone/bip-tapscript-c2.md#reference-implementation
+[bip363]: https://github.com/bitcoin/bips/pull/2407
+[news421 shrincs]: /en/newsletters/2026/09/04/#shrincs-draft-bip
+[news434 gsr]: /en/newsletters/2026/12/04/#tapleaf-0xc2-and-the-great-script-restoration
+[news434 shrincs]: /en/newsletters/2026/12/04/#shrincs-security-analysis
+[stateful ml]: https://groups.google.com/g/bitcoindev/c/4jDUWQndNT8/m/gbqnFpM7AAAJ
+[ray stateful]: https://groups.google.com/g/bitcoindev/c/4jDUWQndNT8/m/P8TpxbtdAAAJ
+[wuille backup]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/225
+[nick stateful]: https://groups.google.com/g/bitcoindev/c/4jDUWQndNT8/m/5SllAiroAAAJ
+[shrincs mpc]: https://github.com/pGerhart/SHRINCS-MPC
+[crabs del]: https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754
+[prawns reply]: https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754/4
+[prawns paper]: https://eprint.iacr.org/2026/2142
+[faycal del]: https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454#p-9767-h-11-mixed-layers-646-bytes-smaller-and-lower-across-all-measured-costssup2sup-2
+[fruits del]: https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583
+[sjors sub]: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666
+[mr ml]: https://groups.google.com/g/bitcoindev/c/4SIcEyQyOAM/m/ksuWaKLbCAAJ
+[airosa mr]: https://groups.google.com/g/bitcoindev/c/4SIcEyQyOAM/m/xqbaWWmZCQAJ
+[mr bip]: https://github.com/jeanpablojp/bips/blob/mr-descriptors/bip-mr.mediawiki
+[p2mr psbt del]: https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051
+[p2mr psbt bip]: https://github.com/jeanpablojp/bips/blob/00c46952accbf8228766054ecb7c7bf4f3bf8a46/bip-p2mr-psbt.mediawiki
+[ruffing urgent]: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588
+[wuille urgent]: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/29
+[provoost urgent]: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/85
+[news435 design]: /en/newsletters/2026/12/11/#design-for-a-bitcoin-cryptography-upgrade
+[waystone updates]: https://delvingbitcoin.org/t/waystone-updates/4108
+[waystone draft]: https://github.com/BitcoinWaystone/bips/pull/2
+[wayscript draft]: https://github.com/BitcoinWaystone/bips/pull/1
+[p521 draft]: https://github.com/BitcoinWaystone/bips/pull/3
+[checksigmux]: https://github.com/pqc-workgroup/CHECKSIGMUX/blob/ae38afd094107eb123dd9c947f541d47a7c3be413029e9520d0975c62ff2df18/leaf-version-0xc2.mediawiki
+[waystone post]: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789#p-10792-proposal-2
+[waystone tripwire]: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789#p-10792-tripwire-1
+[hashstone del]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835
+[hashstone philosophy]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835#p-10999-philosophy-1
+[hashstone hybrid]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835#p-10999-familiar-verification-opcodes-5
+[hashstone k1]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835#p-10999-standalone-secp256k1-4
+[fog waystone]: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980#p-11595-waystone-1
+[fog hashstone]: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980#p-11595-hashstone-2
+[poinsot p521]: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/37
+[poinsot sham]: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/35
+[towns wallets]: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/143
+[fog reply]: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/2
+[mc keys]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/103
+[gm risk]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/72
+[gm spend]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/118
+[hugo hs]: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/178
+[jordi del]: https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802
+[shinobi del]: https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858
+[bb beyond]: https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567
+[freestone del]: https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953
+[stonehedge del]: https://delvingbitcoin.org/t/stonehedge-secp256k1-on-waystone-with-spend-time-optional-tripwire/3838
+[utxo del]: https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995
+[scram del]: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/100
+[utxo reply]: https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995/8
+[utxo rubin]: https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995/10
+[hashcover del]: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559
+[panic news]: https://libbitcoin.org/news/#2026-12-22-panic-and-hashstone-unified
+[reg del]: https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052
+[reg ml]: https://groups.google.com/g/bitcoindev/c/KV95p3uu6xY/m/liVW-F8gCgAJ
+[cisa ml]: https://groups.google.com/g/bitcoindev/c/56J0xa4Ly20/m/zOA5RVkgCgAJ
+[ismail cisa]: https://groups.google.com/g/bitcoindev/c/56J0xa4Ly20/m/LoV7-BbpCAAJ
+[cisa bip]: https://github.com/bitcoin/bips/pull/2435
+[rubin cigar]: https://groups.google.com/g/bitcoindev/c/56J0xa4Ly20/m/boDIHhcWAwAJ
+[gold del]: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663
+[gold site]: https://golditree.org/
+[compress ml]: https://groups.google.com/g/bitcoindev/c/hA9Jr9Ak2sk/m/1gaRjOunCgAJ
+[towns stack]: https://github.com/bitcoin-hashstone/bips/pull/4#discussion_r5042112927
+[ev gh]: https://github.com/bitcoin-hashstone/bips/pull/4#discussion_r5104494375
+[nofee del]: https://delvingbitcoin.org/t/sighash-nofee-safer-signatures-in-a-pqai-world/3916
