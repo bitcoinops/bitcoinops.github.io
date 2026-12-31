@@ -62,6 +62,9 @@ optech_mentions:
   - title: Analysis of syncing full nodes without downloading old witnesses
     url: /en/newsletters/2025/06/06/#syncing-full-nodes-without-witnesses
 
+  - title: "Draft BIP for proving a transaction and its witness are in a block"
+    url: /en/newsletters/2027/01/01/#draft-bip-for-witness-transaction-inclusion-proofs
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Taproot

@@ -115,6 +115,9 @@ optech_mentions:
   - title: "Five-document update to tapleaf 0xc2 and the Great Script Restoration"
     url: /en/newsletters/2026/12/04/#tapleaf-0xc2-and-the-great-script-restoration
 
+  - title: "Wayscript draft BIP defining script rules for leaf version `0xc2` in P2MR outputs"
+    url: /en/newsletters/2027/01/01/#waystone-draft-bips
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Taproot

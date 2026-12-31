@@ -86,6 +86,9 @@ optech_mentions:
   - title: "LND #7733 updates its watchtower support for simple taproot channels"
     url: /en/newsletters/2024/01/31/#lnd-7733
 
+  - title: "Core Lightning #9846 fixes invalid penalty transactions being given to watchtowers"
+    url: /en/newsletters/2027/01/01/#core-lightning-9846
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: LND watchtower tutorial

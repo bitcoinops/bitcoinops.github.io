@@ -140,6 +140,9 @@ optech_mentions:
   - title: "spscand watch-only silent payments scanner announced for Electrum plugin"
     url: /en/newsletters/2026/11/20/#silent-payments-scanner-for-electrum-plugin
 
+  - title: "BIPs #2389 updates BIP375 to allow SIGHASH_DEFAULT for taproot inputs"
+    url: /en/newsletters/2027/01/01/#bips-2389
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Output linking

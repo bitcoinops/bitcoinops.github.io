@@ -131,6 +131,9 @@ optech_mentions:
   - title: "LND #11061 signs BOLT12 messages with BIP340 signatures over a TLV Merkle root"
     url: /en/newsletters/2026/09/11/#lnd-11061
 
+  - title: "Draft BIP for schnorr signatures on P-521"
+    url: /en/newsletters/2027/01/01/#p-521-signatures
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Will a schnorr soft fork introduce a new address format?
