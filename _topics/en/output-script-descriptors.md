@@ -248,6 +248,9 @@ optech_mentions:
   - title: "Draft BIP defining a canonical form for output script descriptors"
     url: /en/newsletters/2026/12/11/#draft-bip-for-canonical-descriptors
 
+  - title: "Draft BIP for `mr()` pay-to-merkle-root descriptors"
+    url: /en/newsletters/2027/01/01/#mr-descriptors-for-pay-to-merkle-root
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Miniscript

@@ -107,6 +107,9 @@ optech_mentions:
   - title: "LND #10942 adds support for blinded path HTLC forwarding using next_node_id"
     url: /en/newsletters/2026/08/07/#lnd-10942
 
+  - title: "LDK #5248 and LND #11778 improve dummy hops on blinded payment paths"
+    url: /en/newsletters/2027/01/01/#ldk-5248
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Unannounced channels

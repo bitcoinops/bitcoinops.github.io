@@ -64,6 +64,9 @@ optech_mentions:
   - title: "Bitcoin Core wallet rebroadcast can reveal the IP address of the node tracking an address"
     url: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
 
+  - title: "Bitcoin Core #36481 adds an RPC and GUI action to manually rebroadcast a wallet transaction"
+    url: /en/newsletters/2027/01/01/#bitcoin-core-36481
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Anonymity networks

@@ -70,6 +70,12 @@ optech_mentions:
   - title: "BIPs #2070 adds BIP445 specifying FROST signing for BIP340 schnorr signatures"
     url: /en/newsletters/2026/12/11/#bips-2070
 
+  - title: "Draft BIP adding FROST signing fields to PSBTs"
+    url: /en/newsletters/2027/01/01/#draft-bip-for-frost-signing-fields-in-psbts
+
+  - title: "Threshold signing for SHRINCS hash-based signatures"
+    url: /en/newsletters/2027/01/01/#shrincs-signatures-and-wallets
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Scriptless multisignature

@@ -223,6 +223,21 @@ optech_mentions:
   - title: "BIPs #2388 reverts BIP360 rule that let anyone spend single-leaf P2MR outputs"
     url: /en/newsletters/2026/12/11/#bips-2388
 
+  - title: "Practical Quantum Safe Bitcoin (PQSB): quantum-resistant spending without a soft fork"
+    url: /en/newsletters/2027/01/01/#quantum-resistant-spending-without-a-soft-fork
+
+  - title: "Waystone draft BIPs for a P2MR output type with P-521 and SHRINCS signatures"
+    url: /en/newsletters/2027/01/01/#waystone-draft-bips
+
+  - title: "Discussion of SHRINCS signature sizes, stateful signing, and wallet support"
+    url: /en/newsletters/2027/01/01/#shrincs-signatures-and-wallets
+
+  - title: "Arguments for and against moving quickly off secp256k1"
+    url: /en/newsletters/2027/01/01/#urgency-of-moving-off-secp256k1
+
+  - title: "Discussion of the Waystone and Hashstone cryptography upgrade proposals"
+    url: /en/newsletters/2027/01/01/#finding-consensus-on-a-cryptography-upgrade
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Taproot

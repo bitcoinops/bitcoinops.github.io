@@ -68,6 +68,9 @@ optech_mentions:
   - title: "LDK #5314 stops onion messages from linking unannounced channels to their funding outputs"
     url: /en/newsletters/2026/10/30/#ldk-5314
 
+  - title: "LDK #5847 stops error messages from revealing a node's unannounced channels"
+    url: /en/newsletters/2027/01/01/#ldk-5847
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Blinded paths

@@ -270,6 +270,12 @@ optech_mentions:
   - title: "Draft BIP adding three per-input PSBT fields for anti-exfil signing"
     url: /en/newsletters/2026/11/13/#draft-bips-for-anti-exfil-signing
 
+  - title: "Draft BIP adding FROST signing fields to PSBTs"
+    url: /en/newsletters/2027/01/01/#draft-bip-for-frost-signing-fields-in-psbts
+
+  - title: "Draft BIP adding PSBT fields for P2MR inputs"
+    url: /en/newsletters/2027/01/01/#mr-descriptors-for-pay-to-merkle-root
+
 ## Optional.  Same format as "primary_sources" above
 see_also:
   - title: Output Script Descriptors

@@ -47,6 +47,9 @@ optech_mentions:
   - title: "Hashpool 0.1 tagged based on the Stratum v2 reference implementation with ecash-based shares"
     url: /en/newsletters/2025/03/21/#hashpool-v0-1-tagged
 
+  - title: "Licash: ecash with a unilateral exit to Bitcoin"
+    url: /en/newsletters/2027/01/01/#ecash-with-a-unilateral-exit-to-bitcoin
+
 ## Optional.  Same format as "primary_sources" above
 # see_also:
 #   - title:
