@@ -18,6 +18,23 @@ describing notable changes to popular Bitcoin infrastructure software.
 
 ## News
 
+- **Optech workshop on wallet support for a cryptography upgrade:** Bitcoin
+  Optech will hold an in-person [workshop][qr workshop] at [Bitcoin Park][] in
+  Nashville on January 26-27, 2027. It is for engineers working on wallets,
+  hardware signing devices, custody systems, and the libraries wallets build
+  on. It will discuss a proposed pay-to-merkle-root (P2MR) output type with
+  support for secp521r1 (a larger elliptic curve) and SHRINCS (hash-based)
+  signatures, and follows recent discussion of several proposals for a
+  cryptography upgrade (see
+  [below](#finding-consensus-on-a-cryptography-upgrade)).
+  Possible topics include recommending a default script tree, key
+  derivation and backups, signing on constrained devices, changes to
+  [PSBTs][topic psbt] and [descriptors][topic descriptors], multisig, and
+  migrating users' coins. Due to capacity, only a few engineers from each
+  company or project can attend, and materials will be made public afterwards for those
+  who cannot. Engineers who would like to attend should fill out the
+  [signup form][qr workshop form].
+
 - **Draft BIP for FROST signing fields in PSBTs:** Jean Pablo [posted][jp
   frost ml] to the Bitcoin-Dev mailing list and [Delving Bitcoin][jp frost
   delving] a [draft BIP][jp frost bip] that proposes three per-input
@@ -111,8 +128,6 @@ describing notable changes to popular Bitcoin infrastructure software.
   Jean Pablo later [proposed][witproof del] keeping only one of the draft's two
   formats. In tests on mainnet blocks, it was about the same size as the other
   for one transaction and typically 30% smaller for ten.
-
-FIXME:bitschmidty
 
 ## Changing consensus
 
@@ -485,6 +500,9 @@ FIXME:Gustavojfe
 {% include snippets/recap-ad.md when="2027-01-05 17:30" %}
 {% include references.md %}
 {% include linkers/issues.md v=2 issues="" %}
+[qr workshop]: /en/workshops/#wallet-workshop
+[bitcoin park]: https://bitcoinpark.com/
+[qr workshop form]: https://docs.google.com/forms/d/e/1FAIpQLSch2rngo9uDuupxGNVKRrQDpESzTjcipPkNXv5dhk0JeKwGPQ/viewform
 [jp frost ml]: https://groups.google.com/g/bitcoindev/c/oNNtHhP3X58
 [jp frost delving]: https://delvingbitcoin.org/t/bip-draft-psbt-fields-for-bip-445-frost-signing/3720
 [jp frost bip]: https://github.com/jeanpablojp/bips/blob/frost-psbt/bip-frost-psbt.mediawiki
