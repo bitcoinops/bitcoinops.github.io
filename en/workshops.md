@@ -6,12 +6,32 @@ redirect_from: /workshops
 ---
 
 Bitcoin Optech will run a series of workshops to bring Bitcoin engineers
-together to discuss approaches and challenges in implementing scaling
-technologies. Each workshop will be tailored to the member companies attending
-and the specific scaling challenges that they are facing.
+together to discuss approaches and challenges in implementing scaling and
+other Bitcoin technologies. Each workshop will be tailored to those
+attending and the specific challenges that they are facing.
 
 If you have any requests or suggestions for future workshop events, please
 [contact us][optech email].
+
+## Workshop #6 - Wallet Support for a Cryptography Upgrade, Nashville, January 26-27 2027 {#wallet-workshop}
+
+Bitcoin Optech will hold a workshop for wallet developers in Nashville on
+January 26-27 2027.
+
+The workshop is for developers working on wallets, hardware signing devices,
+custody solutions, and the libraries wallets build on. It will discuss a
+proposed pay-to-merkle-root (P2MR) output type with support for secp521r1 (a
+larger elliptic curve) and SHRINCS (hash-based) signatures, and follows
+recent discussion of several [proposals][news437 upgrade] for a cryptography upgrade.
+
+If you would like to attend, please fill out the [signup form][workshop6 form].
+Due to capacity, only a few engineers from each company or project can attend. Materials
+from the workshop will be made public afterwards for those who cannot attend.
+
+#### Location
+
+The workshop will take place at [Bitcoin Park](https://bitcoinpark.com/) in
+Nashville, Tennessee.
 
 ## Workshops #3, #4 and #5 - Schnorr and Taproot Seminars {#taproot-workshop}
 
@@ -86,3 +106,5 @@ organization.
 {% include references.md %}
 
 [taproot workshop blog post]: /en/schorr-taproot-workshop/
+[news437 upgrade]: /en/newsletters/2027/01/01/#finding-consensus-on-a-cryptography-upgrade
+[workshop6 form]: https://docs.google.com/forms/d/e/1FAIpQLSch2rngo9uDuupxGNVKRrQDpESzTjcipPkNXv5dhk0JeKwGPQ/viewform
