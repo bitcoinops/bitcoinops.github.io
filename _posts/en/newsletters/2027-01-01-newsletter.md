@@ -571,11 +571,109 @@ Proposals (BIPs)][bips repo], [Lightning BOLTs][bolts repo],
 [Lightning BLIPs][blips repo], [Bitcoin Inquisition][bitcoin inquisition
 repo], and [BINANAs][binana repo]._
 
-FIXME:Gustavojfe
+- [Bitcoin Core #37036][] fixes a bug that could cause wallet passphrases and
+  private keys to be written to `debug.log`. Since Bitcoin Core 32.1,
+  `bitcoin-cli` uses inter-process communication (IPC) by default when the node
+  is started with `-ipcbind` (see [Newsletter #399][news399 ipc]). Previously,
+  enabling trace logging for IPC recorded the contents of every request and
+  response, including passphrases passed to the `walletpassphrase` RPC and
+  private keys passed to the `signrawtransactionwithkey` RPC. Bitcoin Core now
+  logs only the type of each IPC call. Generic troubleshooting settings such as
+  `-debug=1 -loglevel=trace` also enabled this logging, so users who ran
+  `bitcoin-cli` over IPC with them should check `debug.log` for secrets before
+  sharing it.
+
+- [Bitcoin Core #36481][] adds a `rebroadcastwallettx` RPC that allows users to
+  manually rebroadcast an unconfirmed wallet transaction by specifying its
+  txid. Users can also right-click a transaction in the GUI and select
+  *Rebroadcast transaction*. Previously, manually rebroadcasting a transaction
+  required retrieving its raw hexadecimal representation and passing it to the
+  `sendrawtransaction` RPC.
+  Rebroadcasting may [reveal][topic transaction
+  origin privacy] to peers that the node belongs to either the spender or
+  receiver of the transaction (see [Newsletter #434][news434 rebroadcast]).
+
+- [BIPs #2389][] updates [BIP375][], which specifies how to send [silent
+  payments][topic silent payments] using [PSBTs][topic psbt] (see [Newsletter
+  #337][news337 bip375]), to allow `SIGHASH_DEFAULT` for [taproot][topic
+  taproot] inputs. Previously, BIP375 required all inputs to use `SIGHASH_ALL`
+  to prevent subsequent changes to the transaction's inputs or outputs that
+  could invalidate the computed silent payment output scripts. Taproot's
+  `SIGHASH_DEFAULT` provides the same guarantees while saving one byte per
+  signature. The specification also clarifies that signers must check the
+  sighash type of existing signatures in addition to the `PSBT_IN_SIGHASH_TYPE`
+  field.
+
+- [Core Lightning #9846][] ports dozens of fixes from versions 26.12 and
+  26.06.11 to the master branch, including two related to onchain enforcement.
+  One fixes a bug that caused CLN to provide [watchtowers][topic watchtowers]
+  with invalid [penalty transactions][topic ln-penalty] when channel
+  counterparties specified different `to_self_delay` values. Another ensures
+  that CLN continues monitoring outgoing [HTLC][topic htlc] outputs on a peer's
+  unilateral close even when recovering them would cost more in fees than
+  they're worth. If the peer claims such an output, CLN can extract the
+  preimage and use it to settle the corresponding incoming HTLC.
+
+- [LDK #5847][] fixes a privacy leak that allowed a peer to determine whether a
+  node had a particular [unannounced channel][topic unannounced channels].
+  Previously, when a peer sent a `channel_update` message containing an unknown
+  short channel ID (SCID), LDK silently ignored it. However, if the SCID
+  matched an unannounced channel and the sender wasn't its counterparty, LDK
+  returned an error message containing the full channel ID. LDK now silently
+  ignores both cases. LDK previously fixed a similar privacy leak involving
+  [onion message][topic onion messages] forwarding (see [Newsletter
+  #429][news429 ldk5314]).
+
+- [LDK #5248][] and [LND #11778][] improve the handling of dummy hops on
+  [blinded payment paths][topic rv routing]. Receivers can add dummy hops to
+  obscure their distance from the introduction node (see [Newsletter
+  #389][news389 dummy]). LDK now pads the payloads of all intermediate hops to
+  the same length before encrypting them, preventing payers from using
+  differences in payload length to distinguish dummy hops from real ones. LDK
+  previously fixed a similar privacy leak affecting [onion messages][topic
+  onion messages] (see [Newsletter #427][news427 dummy]). Separately, LND now
+  sets the forwarding fees of dummy hops to zero. Previously, payers paid
+  additional fees for these hops, which receivers retained as an overpayment.
+
+- [LND #11739][] adds an `invoices.usestatuspendingsettle` config option to
+  expose the new `PENDING_SETTLE` invoice and [HTLC][topic htlc] state and the
+  `FAILED` HTLC state through the RPC interface (see [Newsletter #432][news432
+  settle]). To maintain compatibility with existing applications, the option is
+  disabled by default. LND instead reports invoices and HTLCs pending
+  settlement as `ACCEPTED` and failed HTLCs as `CANCELED`. The
+  `SubscribeSingleInvoice` RPC also skips intermediate pending settlement
+  updates unless the option is enabled.
+
+- [LND #10889][] removes the `--sat_per_byte` flag from `lncli`, which was
+  deprecated in version 0.13.0 in favor of `--sat_per_vbyte`. The `SendCoins`,
+  `SendMany`, `OpenChannel`, `OpenChannelSync`, `CloseChannel`, and `BumpFee`
+  RPCs now return an error if the `sat_per_byte` field is set to a nonzero
+  value. Applications should use `sat_per_vbyte` instead. Both fields already
+  expressed feerates in sat/vbyte, so no numerical conversion is necessary.
+
+- [LND #10584][] and [#11786][lnd #11786] improve [PSBT][topic psbt]
+  interoperability. The first allows the `FinalizePsbt` RPC to use [BIP32][]
+  derivation paths to sign inputs spending outputs that aren't tracked in the
+  wallet's UTXO database, such as P2WSH [multisig][topic multisignature]
+  outputs. The `SignPsbt` RPC now checks all derivation paths associated with
+  each input and avoids adding duplicate signatures. The second fixes a bug
+  in LND v0.22.0-beta where the `FundPsbt` RPC reversed the byte order of the master key
+  fingerprint for newly created [taproot][topic taproot] change outputs,
+  potentially preventing external signers from recognizing them as change.
+
+- [LND #11883][] fixes a bug where a peer that stopped responding to gossip
+  queries without disconnecting could stall the initial synchronization of
+  [channel announcements][topic channel announcements]. While waiting for
+  synchronization to complete, LND wouldn't request routing information updates
+  from other peers until the next scheduled synchronization attempt, up to an
+  hour later by default. LND now switches to another eligible peer if a query
+  makes no progress for five minutes. LND previously fixed a similar issue
+  involving invalid or oversized responses (see [Newsletter #425][news425
+  gossip]).
 
 {% include snippets/recap-ad.md when="2027-01-05 17:30" %}
 {% include references.md %}
-{% include linkers/issues.md v=2 issues="" %}
+{% include linkers/issues.md v=2 issues="37036,36481,2389,9846,5847,5248,11778,11739,10889,10584,11786,11883" %}
 [qr workshop]: /en/workshops/#wallet-workshop
 [bitcoin park]: https://bitcoinpark.com/
 [qr workshop form]: https://docs.google.com/forms/d/e/1FAIpQLSch2rngo9uDuupxGNVKRrQDpESzTjcipPkNXv5dhk0JeKwGPQ/viewform
@@ -687,6 +785,16 @@ FIXME:Gustavojfe
 [news430 psbt]: /en/newsletters/2026/11/06/#bitcoin-core-36539
 [news432 recoverhtlc]: /en/newsletters/2026/11/20/#core-lightning-9730
 [news434 anchors]: /en/newsletters/2026/12/04/#lnd-11422
+[news434 rebroadcast]: /en/newsletters/2026/12/04/#linking-addresses-to-nodes-through-wallet-rebroadcast
 [news434 witness]: /en/newsletters/2026/12/04/#bitcoin-core-36895
 [news435 index]: /en/newsletters/2026/12/11/#bitcoin-core-36948
 [news435 offers]: /en/newsletters/2026/12/11/#lnd-11713
+[LDK #5847]: https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5847
+[LDK #5248]: https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5248
+[news399 ipc]: /en/newsletters/2026/04/03/#bitcoin-core-32297
+[news337 bip375]: /en/newsletters/2025/01/17/#bips-1687
+[news429 ldk5314]: /en/newsletters/2026/10/30/#ldk-5314
+[news389 dummy]: /en/newsletters/2026/01/23/#ldk-4152
+[news427 dummy]: /en/newsletters/2026/10/16/#ldk-5087
+[news432 settle]: /en/newsletters/2026/11/20/#lnd-11555
+[news425 gossip]: /en/newsletters/2026/10/02/#lnd-11173
