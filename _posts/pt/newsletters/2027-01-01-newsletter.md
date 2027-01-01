@@ -19,8 +19,8 @@ notáveis em software popular de infraestrutura do Bitcoin.
 
 ## Notícias
 
-- **Workshop da Optech sobre suporte de carteiras a uma atualização
-  criptográfica:** A Bitcoin Optech fará um [workshop][qr workshop] presencial
+- **Workshop da Optech sobre suporte de carteiras a uma atualização criptográfica:**
+  A Bitcoin Optech fará um [workshop][qr workshop] presencial
   no [Bitcoin Park][] em Nashville, em 26 e 27 de janeiro de 2027. Ele é voltado
   a engenheiros que trabalham em carteiras, dispositivos de assinatura de
   hardware, sistemas de custódia e nas bibliotecas em que as carteiras se
