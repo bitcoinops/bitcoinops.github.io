@@ -191,8 +191,8 @@ leur souci manifeste de la sécurité des utilisateurs._
 
 En octobre, Bitcoin Core a [modifié][news429 policy] sa politique de sécurité pour les bogues qu'il classe comme facilement découvrables,
 comme ceux trouvés avec une simple invite LLM. Il rétroporte désormais leurs correctifs vers chaque version maintenue et publie un avis en
-même temps que les versions ponctuelles, plutôt que d'attendre la fin d'un embargo. Core Lightning a adopté une approche différente en août
-: il a [publié][news420 cln embargo] la version 26.06.7 sous forme de binaires et retenu le code source pendant 14 jours, en s'appuyant sur
+même temps que les versions ponctuelles, plutôt que d'attendre la fin d'un embargo. Core Lightning a adopté une approche différente en août :
+il a [publié][news420 cln embargo] la version 26.06.7 sous forme de binaires et retenu le code source pendant 14 jours, en s'appuyant sur
 les [builds reproductibles][topic reproducible builds] pour une vérification ultérieure. Ses versions de sécurité [suivantes][news424 cln]
 ont publié le code source immédiatement mais retenu temporairement certains tests.
 
