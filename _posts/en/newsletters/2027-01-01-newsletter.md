@@ -482,7 +482,83 @@ _New releases and release candidates for popular Bitcoin infrastructure
 projects.  Please consider upgrading to new releases or helping to test
 release candidates._
 
-FIXME:Gustavojfe
+- [Bitcoin Core 32.2][], [31.4][Bitcoin Core 31.4], and [30.6][Bitcoin Core
+  30.6] are maintenance releases of the predominant full node implementation.
+  All three include a follow-up to the fix for the memory-exhaustion
+  vulnerability described in [Newsletter #429][news429 tcp]. On some platforms,
+  TCP urgent data from a peer could still cause a node to repeatedly check an
+  idle connection. Version 32.2 also fixes a bug that could require a full
+  reindex on pruned nodes using [assumeUTXO][topic assumeutxo] with
+  `-blockfilterindex` or `-coinstatsindex` (see [Newsletter #435][news435
+  index]). It reduces memory use for transaction witnesses (see [Newsletter
+  #434][news434 witness]) and restores [PSBT][topic psbt]v0 for unsigned
+  transactions and fee bumps exported from the GUI. External signing software
+  configured with `-signer` still needs to support PSBTv2 (see [Newsletter
+  #430][news430 psbt]).
+
+- [Core Lightning 26.12][] is a major release of this popular LN node
+  implementation. It adds the `lightning-hsmtool recoverhtlc` command to help
+  users recover [HTLC][topic htlc] outputs after losing channel state (see
+  [Newsletter #432][news432 recoverhtlc]). A new `maxparts` parameter for
+  `xpay` limits how many parts of a [multipath payment][topic multipath
+  payments] can be in flight at once. The release also fixes vulnerabilities in
+  [splicing][topic splicing], [dual funding][topic dual funding], and access
+  controls. Version 26.06.11 was the first on the 26.06 series to include the
+  same security fixes; 26.06.12, described below, is now the newest. The project
+  strongly recommends upgrading.
+
+- [Core Lightning 26.12.1][] and [26.06.12][Core Lightning 26.06.12] are
+  maintenance releases that fix two problems with restarting a node. If a
+  closed channel was still being resolved onchain, the node could consume
+  excessive memory and CPU time and stop responding. A channel opened using the
+  original single-funded protocol could remain unusable if the peer's first
+  `channel_ready` message arrived after the restart and the funding transaction
+  was too old for the startup rescan. Both problems clear on the first restart
+  after upgrading, without manual changes to the database.
+
+- [Eclair v0.14.10][] is a security release of this LN node implementation. A
+  peer responsible for paying commitment transaction fees could exploit an
+  integer overflow to make Eclair accept an HTLC worth more than the channel's
+  capacity. Once Eclair revoked its previous commitment, it had no valid
+  commitment transaction with which to claim its balance onchain. The negative
+  balance saved in the channel database also prevented Eclair from restarting.
+  A separate overflow could cause a [trampoline node][topic trampoline
+  payments] to open or [splice][topic splicing] a channel with a downstream
+  wallet for a payment it couldn't forward, leaving the incoming HTLCs pending until the upstream peer
+  force closed the channel. The release also fixes an overflow in
+  interactive transaction construction. The project strongly recommends
+  upgrading.
+
+- [LND v0.22.0-beta][] is a major release of this popular LN node
+  implementation. Nodes using LND's native SQL backend can now opt in to
+  receiving payments via [BOLT12 offers][topic offers] (see [Newsletter
+  #435][news435 offers]). LND cannot yet pay offers. All native SQL nodes need
+  two new tables, `offers` and `bolt12_invoices`, even if offers are disabled.
+  Operators who skip automatic migrations must create both tables before
+  starting LND. Native SQL nodes [cannot safely downgrade][lnd 0.22 database]
+  to 0.21.x. Separately, new onchain wallets can use SQLite or PostgreSQL
+  directly. LND cannot automatically convert existing key-value wallets to this
+  format. Both peers must now support [anchor outputs][topic anchor outputs] to
+  open a channel (see [Newsletter #434][news434 anchors]). Existing static
+  remote key and legacy channels remain usable.
+
+- [Rust Bitcoin 0.32.103][] is a maintenance release of this library for
+  working with Bitcoin data structures. When a coinbase transaction includes a
+  witness commitment, the library now checks for the 32-byte witness reserved
+  value required by [BIP141][] even if no other transaction in the block uses
+  [segwit][topic segwit] (see [Newsletter #408][news408 witness]). It also
+  fixes the difficulty calculation when the last block in an adjustment period
+  has an earlier timestamp than the first.
+
+- [BTCPay Server 2.5.1][] is a maintenance release of this self-hosted payment
+  processor. To run a built-in report, users and API keys now need permission for
+  the underlying data as well as permission to view reports. Merchants should
+  review the roles and API keys they use for reporting. The Greenfield API withholds each LN
+  invoice's preimage until that invoice is paid. When creating invoices, BTCPay
+  Server now ignores notification URLs supplied by Pay Buttons or
+  unauthenticated requests to its BitPay-compatible API. Merchants relying on
+  these notifications should use store webhooks or authenticate their BitPay
+  API requests.
 
 ## Notable code and documentation changes
 
@@ -595,3 +671,22 @@ FIXME:Gustavojfe
 [towns stack]: https://github.com/bitcoin-hashstone/bips/pull/4#discussion_r5042112927
 [ev gh]: https://github.com/bitcoin-hashstone/bips/pull/4#discussion_r5104494375
 [nofee del]: https://delvingbitcoin.org/t/sighash-nofee-safer-signatures-in-a-pqai-world/3916
+[Bitcoin Core 32.2]: https://bitcoincore.org/bin/bitcoin-core-32.2/
+[Bitcoin Core 31.4]: https://bitcoincore.org/bin/bitcoin-core-31.4/
+[Bitcoin Core 30.6]: https://bitcoincore.org/bin/bitcoin-core-30.6/
+[Core Lightning 26.12]: https://github.com/ElementsProject/lightning/releases/tag/v26.12
+[Core Lightning 26.12.1]: https://github.com/ElementsProject/lightning/releases/tag/v26.12.1
+[Core Lightning 26.06.12]: https://github.com/ElementsProject/lightning/releases/tag/v26.06.12
+[Eclair v0.14.10]: https://github.com/ACINQ/eclair/releases/tag/v0.14.10
+[LND v0.22.0-beta]: https://github.com/lightningnetwork/lnd/releases/tag/v0.22.0-beta
+[lnd 0.22 database]: https://github.com/lightningnetwork/lnd/blob/v0.22.0-beta/docs/release-notes/release-notes-0.22.0.md#database
+[Rust Bitcoin 0.32.103]: https://github.com/rust-bitcoin/rust-bitcoin/blob/bitcoin-0.32.103/bitcoin/CHANGELOG.md
+[BTCPay Server 2.5.1]: https://github.com/btcpayserver/btcpayserver/releases/tag/v2.5.1
+[news408 witness]: /en/newsletters/2026/06/05/#rust-bitcoin-6250
+[news429 tcp]: /en/newsletters/2026/10/30/#bitcoin-core-36665
+[news430 psbt]: /en/newsletters/2026/11/06/#bitcoin-core-36539
+[news432 recoverhtlc]: /en/newsletters/2026/11/20/#core-lightning-9730
+[news434 anchors]: /en/newsletters/2026/12/04/#lnd-11422
+[news434 witness]: /en/newsletters/2026/12/04/#bitcoin-core-36895
+[news435 index]: /en/newsletters/2026/12/11/#bitcoin-core-36948
+[news435 offers]: /en/newsletters/2026/12/11/#lnd-11713
