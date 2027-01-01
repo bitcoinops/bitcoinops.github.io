@@ -1180,7 +1180,7 @@ Spaces][recap space] à 17h30 UTC le 22 décembre. La discussion est également 
 [news386 1p1c]: /fr/newsletters/2026/01/02/#bitcoin-core-33892
 [news386 sfl]: /fr/newsletters/2026/01/02/#bitcoin-core-32545
 [news395 cost]: /fr/newsletters/2026/03/06/#bitcoin-core-34616
-[news418 ratelimit]: /fr/newsletters/2026/08/14/#defi-de-vivacite
+[news418 ratelimit]: /fr/newsletters/2026/08/14/#remplacement-de-la-limitation-du-debit-de-transactions-par-pair-par-des-limites-globales
 [news420 estimator]: /fr/newsletters/2026/08/28/#bitcoin-core-34075
 [news401 musigln]: /fr/newsletters/2026/04/17/#discussion-sur-l-utilisation-de-musig2-imbrique-dans-le-lightning-network
 [news435 FROST]: /fr/newsletters/2026/12/11/#bips-2070
@@ -1301,7 +1301,7 @@ Spaces][recap space] à 17h30 UTC le 22 décembre. La discussion est également 
 [yir25 stalerates]: /fr/newsletters/2025/12/19/#stalerates
 [news423 staletip]: /fr/newsletters/2026/09/18/#bips-2241
 [news432 staletip]: /fr/newsletters/2026/11/20/#poursuite-de-la-discussion-sur-le-relais-des-pointes-perimees
-[news418 static bin]: /fr/newsletters/2026/08/14/#succes-du-transfert-de-message
+[news418 static bin]: /fr/newsletters/2026/08/14/#binaires-statiques-de-bitcoin-core-disponibles-pour-les-tests
 [news420 replay]: /fr/newsletters/2026/08/28/#discussion-sur-une-protection-universelle-contre-la-relecture-par-adhesion-volontaire
 [news430 replay]: /fr/newsletters/2026/11/06/#prototype-de-protection-contre-la-relecture-sur-adhesion-volontaire
 [news420 hwi]: /fr/newsletters/2026/08/28/#le-depot-hwi-passera-en-mode-maintenance
