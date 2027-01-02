@@ -4,12 +4,16 @@
 {% if page.xsl %}
   <?xml-stylesheet type="text/xml" href="{{ '/feed.xslt.xml' | absolute_url }}"?>
 {% endif %}
-<feed xmlns="http://www.w3.org/2005/Atom" {% if site.lang %}xml:lang="{{ site.lang }}"{% endif %}>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ page.lang }}">
   <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
   <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
-  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" {% if site.lang %}hreflang="{{ site.lang }}" {% endif %}/>
+  {%- assign home = "/" -%}
+  {%- unless page.lang == "en" -%}
+    {%- assign home = "/" | append: page.lang | append: "/publications/" -%}
+  {%- endunless %}
+  <link href="{{ home | absolute_url }}" rel="alternate" type="text/html" hreflang="{{ page.lang }}" />
   {%- if jekyll.environment != 'local' -%}<updated>{{ site.time | date_to_xmlschema }}</updated>{% endif %}
-  <id>{{ '/' | absolute_url | xml_escape }}</id>
+  <id>{{ home | absolute_url | xml_escape }}</id>
 
   {% if site.title %}
     <title type="html">{{ site.title | smartify | xml_escape }}</title>
@@ -33,7 +37,7 @@
     </author>
   {% endif %}
 
-  {% assign posts = site.posts | where:"lang","en" | where_exp: "post", "post.draft != true" %}
+  {% assign posts = site.posts | where:"lang",page.lang | where_exp: "post", "post.draft != true" %}
   {% for post in posts limit: 10 %}
     <entry{% if post.lang %}{{" "}}xml:lang="{{ post.lang }}"{% endif %}>
       <title type="html">{{ post.title | smartify | strip_html | normalize_whitespace | xml_escape }}</title>

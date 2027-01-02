@@ -1,0 +1,5 @@
+{%- if page.lang and page.lang != "en" -%}
+  /{{ page.lang }}/feed.xml
+{%- else -%}
+  /feed.xml
+{%- endif -%}
