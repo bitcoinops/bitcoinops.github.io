@@ -110,6 +110,9 @@ test-after-build: build
 	  | sed "s|.*|Duplicate anchor in $$file: #&|" ; \
 	done | grep .
 
+	## Check numeric newsletter redirects in every language
+	bundle exec ruby _contrib/check-newsletter-aliases.rb
+
 	## Check for broken links
 	bundle exec htmlproofer --disable-external --no-enforce-https --ignore-urls '/^\/bin/.*/' ./_site
 
