@@ -32,6 +32,24 @@ Jekyll::Hooks.register :documents, :pre_render do |post|
   end
 end
 
+## Add hover anchor links to headings that already have an id attribute
+Jekyll::Hooks.register [:documents, :pages], :post_render do |doc|
+  next if doc.data["auto_id"] == false || ENV['JEKYLL_ENV'] == 'email'
+  next unless doc.output_ext == ".html"
+
+  doc.output.gsub!(%r{<(h[2-6])\b([^>]*\bid="([^"]+)"[^>]*)>(.*?)</\1>}m) do
+    tag = Regexp.last_match(1)
+    attrs = Regexp.last_match(2)
+    id = Regexp.last_match(3)
+    inner = Regexp.last_match(4)
+    if inner.include?('anchor-heading-link')
+      Regexp.last_match(0)
+    else
+      %(<#{tag}#{attrs}><a href="##{id}" class="anchor-heading-link" aria-label="Link to this section">#</a>#{inner}</#{tag}>)
+    end
+  end
+end
+
 ## Block filter that provides {% auto_anchor %}{% endauto_anchor %} for
 ## use on {% include %} files
 module Jekyll

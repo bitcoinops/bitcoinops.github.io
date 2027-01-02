@@ -210,6 +210,25 @@ div.localization
   margin-left: -13px;
 }
 
+h2[id], h3[id], h4[id], h5[id], h6[id] {
+  position: relative;
+
+  .anchor-heading-link {
+    position: absolute;
+    left: -1em;
+    padding-right: 0.3em;
+    opacity: 0;
+    text-decoration: none;
+    color: inherit;
+    font-weight: normal;
+  }
+
+  &:hover .anchor-heading-link,
+  .anchor-heading-link:focus {
+    opacity: 0.6;
+  }
+}
+
 ul.li {
   list-style: disc;
 }
