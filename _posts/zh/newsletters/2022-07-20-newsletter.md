@@ -12,7 +12,7 @@ lang: zh
 
 ## 新闻
 
-- **<!--longterm-block-reward-ongoing-discussion-->关于长期区块奖励的持续讨论**：延续了关于比特币的区块补贴持续缩减的远景下如何可靠给 PoW 支付的问题，Bitcoin-Dev 邮件组中出现了两个新帖子：
+- **<!--long-term-block-reward-ongoing-discussion-->**{:#longterm-block-reward-ongoing-discussion}**关于长期区块奖励的持续讨论**：延续了关于比特币的区块补贴持续缩减的远景下如何可靠给 PoW 支付的问题，Bitcoin-Dev 邮件组中出现了两个新帖子：
 
   - “[<!--tail-emission-is-not-inflationary-->残币回收并非通胀][todd tail]” 从 Peter Todd 的一个论点出发。他认为，永续地使用新创建的比特币给矿工支付并不会导致流通中的比特币数量永远增加。相反，他认为每年都有一些比特币是永远丢失了的，所以，最终来说，比特币丢失的速度将与新增比特币的速度趋同，从而产生一个大体稳定的流通数量。他也指出，为比特币加入一种永续的区块补贴需要硬分叉。许多人都在 BitcoinTalk 论坛上给[关于这份邮件的帖子][talk tail]回复；我们将仅尝试总结几个我们认为最令人印象深刻的回复。
 
@@ -38,11 +38,11 @@ lang: zh
 
 *在这个每月一次的栏目中，我们会突出比特币钱包和服务领域的有趣升级。*
 
-- **<!--lnpbp-release-storm-beta-software-->LNP/BP 放出 Storm 软件的 Beta 版本**：LNP/BP 标准化协会[发布了][lnpbp tweet] [Storm][storm github] 的 Beta 版本；这是一个使用闪电网络的通讯和存储协议。
+- **<!--lnp-bp-release-storm-beta-software-->**{:#lnpbp-release-storm-beta-software-lnp-bp-storm-beta}**LNP/BP 放出 Storm 软件的 Beta 版本**：LNP/BP 标准化协会[发布了][lnpbp tweet] [Storm][storm github] 的 Beta 版本；这是一个使用闪电网络的通讯和存储协议。
 
-- **<!--robinhood-supports-bech32-->Robinhood 支持 bech32 地址**：交易所 Robinhood 支持[取款][robinhood withdrawals]到 [bech32][topic bech32] 地址。
+- **<!--robinhood-supports-bech32-->**{:#robinhood-supports-bech32-robinhood-bech32}**Robinhood 支持 bech32 地址**：交易所 Robinhood 支持[取款][robinhood withdrawals]到 [bech32][topic bech32] 地址。
 
-- **<!--sphinx-announces-vls-signing-device-->Sphine 宣布支持使用 VLS 签名设备**：Sphinx 团队使用 “[可验证的闪电签名器（VLS）][vls gitlab]” [发布][sphinx vls blog] 一个硬件签名设备接口。
+- **<!--sphinx-announces-vls-signing-device-->**{:#sphinx-announces-vls-signing-device-sphine-vls}**Sphine 宣布支持使用 VLS 签名设备**：Sphinx 团队使用 “[可验证的闪电签名器（VLS）][vls gitlab]” [发布][sphinx vls blog] 一个硬件签名设备接口。
 
 ## 新版本和候选版本
 

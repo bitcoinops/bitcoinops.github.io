@@ -11,7 +11,7 @@ lang: zh
 
 ## 新闻
 
-- **为 LN-penalty 设计的新交易中继策略的提议：**Gloria Zhao 在比特币开发邮件列表中[发表][zhao tx3]了一个提议，允许交易选择一组修改后的交易中继策略。任何将其版本参数设置为 `3` 的交易将会：
+- **<!--proposed-new-transaction-relay-policies-designed-for-ln-penalty-->**{:#ln-penalty}**为 LN-penalty 设计的新交易中继策略的提议：**Gloria Zhao 在比特币开发邮件列表中[发表][zhao tx3]了一个提议，允许交易选择一组修改后的交易中继策略。任何将其版本参数设置为 `3` 的交易将会：
 
     * 在未被支付更高费率和更高总费用的交易所确认时可替换（当前主要的 [RBF][topic rbf] 规则）
 
@@ -29,7 +29,7 @@ lang: zh
 
     - *<!--ephemeral-dust-->短暂粉尘：* 如果任何支付零价值（或其他*不经济*）输出的交易是花费该粉尘输出的包的一部分，则该交易应当豁免[粉尘策略][topic uneconomical outputs]。
 
-    - *标准 OP_TRUE：* 形成一个完全由 `OP_TRUE` 组成的输出的交易应该被默认转发。这样的输出可以被任何人使用——它没有安全性。这使得闪电网络通道的任何一方（甚至第三方）都可以轻松地对花费 `OP_TRUE` 输出的交易提高手续费。无需将数据放入堆栈即可使用 `OP_TRUE` 输出，使得这种花费十分节省成本。
+    - **<!--standard-op-true-->**{:#op-true}*标准 OP_TRUE：* 形成一个完全由 `OP_TRUE` 组成的输出的交易应该被默认转发。这样的输出可以被任何人使用——它没有安全性。这使得闪电网络通道的任何一方（甚至第三方）都可以轻松地对花费 `OP_TRUE` 输出的交易提高手续费。无需将数据放入堆栈即可使用 `OP_TRUE` 输出，使得这种花费十分节省成本。
 
     这些都不需要与实现 v3 交易的中继同时完成，但该讨论的一些回复者似乎倾向于支持所有提议的变更。
 
@@ -77,7 +77,7 @@ lang: zh
 [bolt7 htlc_max]: https://github.com/lightning/bolts/blob/48fed66e26b80031d898c6492434fa9926237d64/07-routing-gossip.md#requirements-3
 [bcc testing]: https://github.com/bitcoin-core/bitcoin-devwiki/wiki/24.0-Release-Candidate-Testing-Guide
 [zhao tx3]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-September/020937.html
-[news167 packages]: /en/newsletters/2021/09/22/#package-mempool-acceptance-and-package-rbf
+[news167 packages]: /zh/newsletters/2021/09/22/#package-mempool-acceptance-and-package-rbf
 [sanders tx3]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-September/020938.html
 [pickhardt ml valve]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-September/003686.html
 [pickhardt bitmex valve]: https://blog.bitmex.com/the-power-of-htlc_maximum_msat-as-a-control-valve-for-better-flow-control-improved-reliability-and-lower-expected-payment-failure-rates-on-the-lightning-network/
@@ -85,5 +85,5 @@ lang: zh
 [news219 ratecards]: /zh/newsletters/2022/09/28/#ln-fee-ratecards
 [towns ratecards]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-September/003695.html
 [zmnscpxj valve]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-September/003703.html
-[news171 async]: /en/newsletters/2021/10/20/#paying-offline-ln-nodes
-[news184 psbt]: /en/newsletters/2022/01/26/#psbt-extension-for-p2c-fields
+[news171 async]: /zh/newsletters/2021/10/20/#paying-offline-ln-nodes
+[news184 psbt]: /zh/newsletters/2022/01/26/#psbt-extension-for-p2c-fields

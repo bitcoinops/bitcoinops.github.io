@@ -27,7 +27,7 @@ lang: zh
 
   Towns 的帖子收到了许多富有洞见的回应。在撰写本文时，讨论仍在进行中。我们将在下周的周报中提供更新。
 
-- **BIP324 消息标识符：** Pieter Wuille 在 Bitcoin-Dev 邮件列表中[发帖][wuille bip324]来回应[第 2 版本 P2P 加密传输协议][topic v2 p2p transport]（v2 传输）的 [BIP324][bips #1378] 草案规范的更新。为了节省带宽，v2 传输允许将现有协议 12 字节的消息名替换为短至 1 字节的标识符。例如，填充为 12 个字节的 `version` 消息名可以替换为 0x00。然而，较短的消息名会增加在以后向网络添加消息的不同提议之间发生冲突的风险。 Wuille 描述了解决此问题的四种不同方法之间的权衡，并请求社区就该话题发表意见。
+- **<!--bip324-message-identifiers-->**{:#bip324}**BIP324 消息标识符：** Pieter Wuille 在 Bitcoin-Dev 邮件列表中[发帖][wuille bip324]来回应[第 2 版本 P2P 加密传输协议][topic v2 p2p transport]（v2 传输）的 [BIP324][bips #1378] 草案规范的更新。为了节省带宽，v2 传输允许将现有协议 12 字节的消息名替换为短至 1 字节的标识符。例如，填充为 12 个字节的 `version` 消息名可以替换为 0x00。然而，较短的消息名会增加在以后向网络添加消息的不同提议之间发生冲突的风险。 Wuille 描述了解决此问题的四种不同方法之间的权衡，并请求社区就该话题发表意见。
 
 - **<!--ln-routing-failure-attribution-->闪电网络路由失败归因：** 闪电网络支付尝试可能最终因多种原因而失败，从最终接收方拒绝释放支付原像到某个路由节点暂时离线。关于哪些节点导致支付失败的信息对支付者在短期内避免使用这些节点进行支付非常有用，但今天的闪电网络协议没有提供路由节点间通信并将该信息传达给支付者的认证方法。
 
@@ -86,18 +86,16 @@ lang: zh
 [news205 rbf]: /zh/newsletters/2022/06/22/#full-replace-by-fee
 [news208 rbf]: /zh/newsletters/2022/07/13/#bitcoin-core-25353
 [news222 rbf]: /zh/newsletters/2022/10/19/#transaction-replacement-option
-[news223 rbf]: /zh/newsletters/2022/10/26/#continued-discussion-about-full-rbf-rbf
+[news223 rbf]: /zh/newsletters/2022/10/26/#continued-discussion-about-full-rbf
 [wuille bip324]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-October/021115.html
-[news72 xonly]: /en/newsletters/2019/11/13/#x-only-pubkeys
+[news72 xonly]: /zh/newsletters/2019/11/13/#x-only-pubkeys
 [compressed pubkeys]: https://developer.bitcoin.org/devguide/wallets.html#public-key-formats
 [blinded payments]: /en/topics/rendez-vous-routing/
-[news104 intercept]: /en/newsletters/2020/07/01/#lnd-4018
-[news51 attrib]: /en/newsletters/2019/06/19/#authenticating-messages-about-ln-delays
+[news104 intercept]: /zh/newsletters/2020/07/01/#lnd-4018
+[news51 attrib]: /zh/newsletters/2019/06/19/#authenticating-messages-about-ln-delays
 [jager attrib]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-October/003723.html
 [russell attrib]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-October/003727.html
 [teinturier fees]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2022-October/003729.html
-[news222 rbf]: /zh/newsletters/2022/10/19/#transaction-replacement-option
-[news223 rbf]: /zh/newsletters/2022/10/26/#continued-discussion-about-full-rbf-rbf
 [lnd 0.15.4-beta]: https://github.com/lightningnetwork/lnd/releases/tag/v0.15.4-beta
 [lnd 0.14.4-beta]: https://github.com/lightningnetwork/lnd/releases/tag/v0.14.5-beta
 [news207 bc22558]: /zh/newsletters/2022/07/06/#bitcoin-core-22558

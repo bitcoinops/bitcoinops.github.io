@@ -12,7 +12,7 @@ lang: zh
 
 ## 新闻
 
-- **<!--continued-discussion-about-full-rbf-->关于全面 RBF 的持续讨论**：在[上一周的周报][news222 rbf]，我们总结了在 Bitcoin-Dev 邮件组中发生的关于纳入一个新的 `mempoolfullrbf` 选项的讨论，这个选项可能会给许多接受零确认交易（“zero conf”）作为支付手段的企业带来问题。讨论在本周继续，既发生在邮件组中，也发生在 #bitcoin-core-dev IRC 频道中。讨论的重点包括：
+- **<!--continued-discussion-about-full-rbf-->**{:#continued-discussion-about-full-rbf-rbf}**关于全面 RBF 的持续讨论**：在[上一周的周报][news222 rbf]，我们总结了在 Bitcoin-Dev 邮件组中发生的关于纳入一个新的 `mempoolfullrbf` 选项的讨论，这个选项可能会给许多接受零确认交易（“zero conf”）作为支付手段的企业带来问题。讨论在本周继续，既发生在邮件组中，也发生在 #bitcoin-core-dev IRC 频道中。讨论的重点包括：
 
   - *<!--free-option-problem-->免费期权问题*：Sergej Kotliar [警告][kotliar free option]说，他认为所有类型的交易替换手段都有一个最大的问题：它们创建了一种免费的美式期权。举个例子，客户 Alice 希望从商家 Bob 处购买一些小工具。Bob 给了 Alice 一张 1 BTC 的发票，此时的比特币美元汇率为 20,000 USD/BTC。Alice 在一笔较低费率的交易中给 Bob 发送了 1 BTC。这笔交易一直没有确认，直到汇率变成了 25000 USD/BTC，意思是现在 Alice 多付了 5000 美元。这时候，她非常理性地选择替换掉这笔交易，换成一笔把多余的 BTC 转回给子集的交易，这本质上是取消了原来的交易。但是，要是汇率变成了对 Alice 有利的情形（例如，变成了 15000 USD/BTC），Bob 没法取消 Alice 的交易，所以他没有办法在正常的链上比特币交易流中行使相同的期权；这就产生了一种不对称的汇率风险。相比之下，如果不能使用交易替换手段，那么 Alice 和 Bob 将承担相同的汇率风险。
 
@@ -22,7 +22,7 @@ lang: zh
 
     Antoine Riard [指出][riard free option]，相同的风险也存在于闪电网络中，因为 Alice 可以一直拖着，拖到不能再拖时才支付给商家 Bob，所以她可以等待汇率改变。不过，在这种情况下，如果 Bob 注意到汇率发生了很大的变化，他可以命令自己的节点拒绝接受这笔支付，将资金返回给 Alice。
 
-  - *<!--bitcoin-core-not-in-charge-of-network-->Bitcoin Core 并没有掌控整个网络*：Gloria Zhao 在 IRC 讨论中[写道][zhao no control]：“我认为，无论我们选择了什么，都应该向用户充分说明：Core 不能决定全面 RBF 的去留。我们可以回滚 [25353][bitcoin core #25353]，但全面 RBF 可能依然会落地 ……。”
+  - **<!--bitcoin-core-not-in-charge-of-network-->**{:#bitcoin-core-not-in-charge-of-network-bitcoin-core}*Bitcoin Core 并没有掌控整个网络*：Gloria Zhao 在 IRC 讨论中[写道][zhao no control]：“我认为，无论我们选择了什么，都应该向用户充分说明：Core 不能决定全面 RBF 的去留。我们可以回滚 [25353][bitcoin core #25353]，但全面 RBF 可能依然会落地 ……。”
 
     在会议之后，Zhao 也为当前的局面作了一份详细的 [说明][zhao overview]。
 
@@ -34,7 +34,7 @@ lang: zh
 
   截至本期通讯撰写之时，还没有出现明确的正式决定。`mempoolfullrbf` 选项依然包含在即将到来的 Bitcoin Core 24.0 的候选版本中。并且，Optech 建议，任何依赖于零确认交易的服务都应该仔细地评估风险。也许你可以从阅读[上周的周报][news222 rbf]中链接的邮件开始。
 
-- **<!--coredevtech-transcripts-->CoreDev.tech 记录稿**：在亚特兰大比特币大会（TabConf）之前，大约 40 位开发者出现在了 CoreDev.tech 活动中。Bryan Bishop 已经提供了活动中大概半数的会议的记录稿。重要的讨论包括：
+- **<!--coredev-tech-transcripts-->**{:#coredevtech-transcripts-coredev-tech}**CoreDev.tech 记录稿**：在亚特兰大比特币大会（TabConf）之前，大约 40 位开发者出现在了 CoreDev.tech 活动中。Bryan Bishop 已经提供了活动中大概半数的会议的记录稿。重要的讨论包括：
 
   - [<!--transport-encryption-->流量加密][p2p encryption]：关于[版本 2 的流量加密协议][topic v2 p2p transport]提案（见[周报 #222][news222 bip324]）的最近升级的一场对话。这套协议将使网络的监听者更难发现一笔交易由哪个 IP 地址发起，而且提升了在诚实节点间侦测和抵抗中间人攻击的能力。
 
@@ -46,9 +46,9 @@ lang: zh
 
   - [GitHub][github chat]：关于把 Bitcoin Core 项目的 git 记录从 Github 迁移到另一种 Issue 和 PR 管理解决方案的讨论，也考虑了继续使用 Github 的好处。
 
-  - [在 BIP 中使用可证明的规范][hacspec chat]：关于在 BIP 中使用 [hacspec][] 详述语言来证明详述正确性的部分讨论。亦可见 TabConf 的一场相关演讲的[记录稿][hacspec preso]。
+  - **<!--provable-specifications-in-bips-->**{:#bip}[在 BIP 中使用可证明的规范][hacspec chat]：关于在 BIP 中使用 [hacspec][] 详述语言来证明详述正确性的部分讨论。亦可见 TabConf 的一场相关演讲的[记录稿][hacspec preso]。
 
-  - [交易包转发与 v3 版本的交易转发][package relay chat]：这场演讲介绍了启用[交易包转发][topic package relay]特性并使用新的交易转发方法，从而消除特定情形下的[钉死攻击][topic transaction pinning]的多种提议。
+  - **<!--package-and-v3-transaction-relay-->**{:#v3}[交易包转发与 v3 版本的交易转发][package relay chat]：这场演讲介绍了启用[交易包转发][topic package relay]特性并使用新的交易转发方法，从而消除特定情形下的[钉死攻击][topic transaction pinning]的多种提议。
 
   - [Stratum v2][stratum v2 chat]：这场讨论从宣布一个新的实现 Stratum v2 矿池协议的开源项目开始。Stratum v2 作出的提升包括带身份验证的连接、个体矿工（即本地拥有挖矿设备的人）可以选择挖掘哪些交易（而不是由矿池来选择）。除了许多其它好处，讨论还提到，允许个体矿工选择自己的区块模板，对于担心政府强制 要求/限制 纳入哪些交易的矿池可能求之不得，就像 [Tornado Cash][] 事件所体现的一样。大部分讨论都围绕着 Bitcoin Core 需要作哪些变更才能原生支持 Stratum v2。亦可见 TabConf 的关于 [Braidpool][braidpool chat]（一种去中心化的矿池协议）的记录稿。
 
@@ -75,15 +75,15 @@ lang: zh
 {% comment %}<!-- https://bitcoin.stackexchange.com/search?tab=votes&q=created%3a1m..%20is%3aanswer -->{% endcomment %}
 {% assign bse = "https://bitcoin.stackexchange.com/a/" %}
 
-- [<!--why-would-someone-use-a-1of1-multisig-->为什么有人会使用 1-of-1 的多签名？]({{bse}}115443) Vojtěch Strnad 询问为什么有人会同通过 P2WPKH 使用 1-of-1 的多签名，因为 P2WPKH 明明更便宜而且匿名集更大。Murch 列出了许多资料，证明了至少有一个实体，在过去几年中花费了几百万个 1-of-1 的 UTXO，但动机不明。
+- **<!--why-would-someone-use-a-1-of-1-multisig-->**{:#why-would-someone-use-a-1of1-multisig-1-of-1}[为什么有人会使用 1-of-1 的多签名？]({{bse}}115443) Vojtěch Strnad 询问为什么有人会同通过 P2WPKH 使用 1-of-1 的多签名，因为 P2WPKH 明明更便宜而且匿名集更大。Murch 列出了许多资料，证明了至少有一个实体，在过去几年中花费了几百万个 1-of-1 的 UTXO，但动机不明。
 
-- [<!--why-would-a-transaction-have-a-locktime-in-the-year-1987-->为什么这笔交易的锁定时间是 1987 年？]({{bse}}115549) 1440000bytes 指出，来自 Christian Decker 的一个评论引用了 BOLT 3 闪电网络规范的[节选][bolt 3 commitment]，该规范将时间锁字段解释为 “高 8 位是 0x20，低 24 位是模糊化的承诺交易号的低 24 位”。
+- **<!--why-would-a-transaction-have-a-locktime-in-the-year-1987-->**{:#why-would-a-transaction-have-a-locktime-in-the-year-1987-1987}[为什么这笔交易的锁定时间是 1987 年？]({{bse}}115549) 1440000bytes 指出，来自 Christian Decker 的一个评论引用了 BOLT 3 闪电网络规范的[节选][bolt 3 commitment]，该规范将时间锁字段解释为 “高 8 位是 0x20，低 24 位是模糊化的承诺交易号的低 24 位”。
 
-- [<!--what-is-the-size-limit-on-the-utxo-set-if-any-->有没有对 UTXO 集体积的限制？]({{bse}}115439) Pieter Wuille 回答了，共识上没有对 UTXO 集体积的限制，但 UTXO 集的增长率受到区块体积的限制，因为区块的体积限制了单个区块内可以创建的 UTXO 的数量。在一个[相关回答][se murch utxo calcs]中，Murch 估计，为地球上的每个人创建一个 UTXO 需要大约 11 年。
+- **<!--what-is-the-size-limit-on-the-utxo-set-if-any-->**{:#what-is-the-size-limit-on-the-utxo-set-if-any-utxo}[有没有对 UTXO 集体积的限制？]({{bse}}115439) Pieter Wuille 回答了，共识上没有对 UTXO 集体积的限制，但 UTXO 集的增长率受到区块体积的限制，因为区块的体积限制了单个区块内可以创建的 UTXO 的数量。在一个[相关回答][se murch utxo calcs]中，Murch 估计，为地球上的每个人创建一个 UTXO 需要大约 11 年。
 
-- [<!--why-is-blockmaxweight-set-to-3996000-by-default-->为什么 `-blockmaxweight` 默认设成 399 6000？]({{bse}}115499) Vojtěch Strnad 指出，Bitcoin Core 中的 `-blockmaxweight` 参数默认设置是 399 6000，小于隔离见证的 400 0000 重量单位（WU）。Pieter Wuille 解释道，这个差值允许矿工加入比区块模板创建的默认 coinbase 交易体积更大的 coinbase 交易。
+- **<!--why-is-blockmaxweight-set-to-3996000-by-default-->**{:#why-is-blockmaxweight-set-to-3996000-by-default-blockmaxweight-399-6000}[为什么 `-blockmaxweight` 默认设成 399 6000？]({{bse}}115499) Vojtěch Strnad 指出，Bitcoin Core 中的 `-blockmaxweight` 参数默认设置是 399 6000，小于隔离见证的 400 0000 重量单位（WU）。Pieter Wuille 解释道，这个差值允许矿工加入比区块模板创建的默认 coinbase 交易体积更大的 coinbase 交易。
 
-- [<!--can-a-miner-open-a-lightning-channel-with-a-coinbase-output-->矿工可以使用 coinbase 交易的输出来开启闪电通道吗？]({{bse}}115588) Murch 指出，一个矿工如果想使用自己的 coinbase 交易的输出来创建一条闪电通道，那么通道的开关时延就要加入 coinbase 交易的成熟期，而且，需要持续不断地沟通通道开启事宜，因为 coinbase 交易的哈希值在挖矿期间是不断变化的。
+- **<!--can-a-miner-open-a-lightning-channel-with-a-coinbase-output-->**{:#can-a-miner-open-a-lightning-channel-with-a-coinbase-output-coinbase}[矿工可以使用 coinbase 交易的输出来开启闪电通道吗？]({{bse}}115588) Murch 指出，一个矿工如果想使用自己的 coinbase 交易的输出来创建一条闪电通道，那么通道的开关时延就要加入 coinbase 交易的成熟期，而且，需要持续不断地沟通通道开启事宜，因为 coinbase 交易的哈希值在挖矿期间是不断变化的。
 
 - [<!--what-is-the-history-on-how-previous-soft-forks-were-tested-prior-to-being-considered-for-activation-->之前的软分叉在被考虑激活之前，是如何做测试的？]({{bse}}115434) Michael Folkson 引用了来自 Anthony Towns 的[最近的一份邮件][aj soft fork testing]，该帖子介绍了围绕 P2SH、CLTV、CSV、隔离见证，[taproot][topic taproot] 和 [Drivechain][topic sidechains] 提议的测试。
 
@@ -122,7 +122,7 @@ lang: zh
 [zumsande option]: https://www.erisian.com.au/bitcoin-core-dev/log-2022-10-20.html#l-493
 [coredev xs]: https://diyhpl.us/wiki/transcripts/bitcoin-core-dev-tech/
 [p2p encryption]: https://diyhpl.us/wiki/transcripts/bitcoin-core-dev-tech/2022-10-10-p2p-encryption/
-[news222 bip324]: /zh/newsletters/2022/10/19/#bip324
+[news222 bip324]: /zh/newsletters/2022/10/19/#bip324-update
 [fee chat]: https://diyhpl.us/wiki/transcripts/bitcoin-core-dev-tech/2022-10-11-fee-market/
 [frost]: https://diyhpl.us/wiki/transcripts/bitcoin-core-dev-tech/2022-10-11-frost/
 [roast]: https://diyhpl.us/wiki/transcripts/tabconf/2022/roast/

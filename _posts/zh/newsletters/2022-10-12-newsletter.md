@@ -83,6 +83,6 @@ lang: zh
 [law pdf]: https://raw.githubusercontent.com/JohnLaw2/ln-watchtower-free/main/watchtowerfree10.pdf
 [somsen post]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-September/020952.html
 [somsen gist]: https://gist.github.com/RubenSomsen/960ae7eb52b79cc826d5b6eaa61291f6
-[news113 witasym]: /en/newsletters/2020/09/02/#witness-asymmetric-payment-channels
+[news113 witasym]: /zh/newsletters/2020/09/02/#witness-asymmetric-payment-channels
 [lnd v0.15.2-beta]: https://github.com/lightningnetwork/lnd/releases/tag/v0.15.2-beta
 [fixed seeds]: https://github.com/bitcoin/bitcoin/tree/master/contrib/seeds
