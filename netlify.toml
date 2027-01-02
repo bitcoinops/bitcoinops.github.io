@@ -1,0 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Temporary trial for the existing Optech preview. Keep all make checks.
+[context.deploy-preview]
+  command = '''
+  if [ "${REVIEW_ID:-}" = "2931" ]; then
+    export RUBYOPT="-ropenssl${RUBYOPT:+ $RUBYOPT}"
+  fi
+  make && rm -f _site/netlify.toml
+  '''
