@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[context.deploy-preview]
+  command = '''
+  case "${REVIEW_ID:-}" in
+    2930|2931|2933|2934|2935|2936|2937|2938|2939|2940|2942)
+      export RUBYOPT="-ropenssl${RUBYOPT:+ $RUBYOPT}"
+      ;;
+  esac
+  make && rm -f _site/netlify.toml
+  '''
